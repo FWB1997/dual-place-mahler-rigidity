@@ -8,6 +8,7 @@ import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 import Mathlib.LinearAlgebra.Matrix.Block
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.NumberTheory.Padics.PadicNorm
+import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.PowerSeries.Derivative
 import Mathlib.RingTheory.PowerSeries.Expand
@@ -1098,19 +1099,239 @@ theorem derivative_mahler_det {R : Type*} [CommRing R] {ν m : ℕ}
   rw [Matrix.det_fromBlocks_zero₁₂, Matrix.det_one, one_mul]
   exact blockLowerTriangular_det c A Atilde hlower hdiag
 
-/-- Instantiation of `derivative_mahler_det` over `RatFunc ℚ` with `c = k * X^(k - 1)`. -/
-theorem derivative_mahler_det_ratFunc {k ν m : ℕ}
-    (A : Matrix (Fin m) (Fin m) (RatFunc ℚ))
-    (Atilde : Matrix (Fin (ν + 1) × Fin m) (Fin (ν + 1) × Fin m) (RatFunc ℚ))
-    (hlower : ∀ (j t : Fin (ν + 1)) (a b : Fin m), j < t → Atilde (j, a) (t, b) = 0)
-    (hdiag : ∀ (j : Fin (ν + 1)) (a b : Fin m),
-      Atilde (j, a) (j, b) =
-        (algebraMap (Polynomial ℚ) (RatFunc ℚ) (Polynomial.C (k : ℚ) * Polynomial.X ^ (k - 1))) ^ j.1 *
-          A a b) :
-    (Matrix.fromBlocks (1 : Matrix (Fin 1) (Fin 1) (RatFunc ℚ)) 0 0 Atilde).det =
+/-!
+## 7. Formal Derivation on `RatFunc ℚ` and Explicit Derivative Mahler Matrix `Ã(z)`
+-/
+
+/-- Quotient-rule formula on the canonical representation `f = f.num / f.denom` in `RatFunc ℚ`. -/
+private noncomputable def ratFuncDerivFun (f : RatFunc ℚ) : RatFunc ℚ :=
+  algebraMap (Polynomial ℚ) (RatFunc ℚ)
+      (Polynomial.derivative f.num * f.denom - f.num * Polynomial.derivative f.denom) /
+    (algebraMap (Polynomial ℚ) (RatFunc ℚ) f.denom) ^ 2
+
+private lemma algebraMap_poly_ratFunc_ne_zero {q : Polynomial ℚ} (hq : q ≠ 0) :
+    algebraMap (Polynomial ℚ) (RatFunc ℚ) q ≠ 0 := by
+  intro h0
+  exact hq (IsFractionRing.injective (Polynomial ℚ) (RatFunc ℚ) (by simpa using h0))
+
+/-- Well-definedness of `ratFuncDerivFun`: the quotient rule holds on **every** fraction
+representation `p / q` with `q ≠ 0`. -/
+private lemma ratFuncDerivFun_div (p q : Polynomial ℚ) (hq : q ≠ 0) :
+    ratFuncDerivFun
+        (algebraMap (Polynomial ℚ) (RatFunc ℚ) p / algebraMap (Polynomial ℚ) (RatFunc ℚ) q) =
+      algebraMap (Polynomial ℚ) (RatFunc ℚ)
+          (Polynomial.derivative p * q - p * Polynomial.derivative q) /
+        (algebraMap (Polynomial ℚ) (RatFunc ℚ) q) ^ 2 := by
+  set f : RatFunc ℚ :=
+    algebraMap (Polynomial ℚ) (RatFunc ℚ) p / algebraMap (Polynomial ℚ) (RatFunc ℚ) q
+  have hfd_ne : f.denom ≠ 0 := RatFunc.denom_ne_zero f
+  have hq_ne : algebraMap (Polynomial ℚ) (RatFunc ℚ) q ≠ 0 := algebraMap_poly_ratFunc_ne_zero hq
+  have hfd_ne' : algebraMap (Polynomial ℚ) (RatFunc ℚ) f.denom ≠ 0 :=
+    algebraMap_poly_ratFunc_ne_zero hfd_ne
+  have hfrac :
+      algebraMap (Polynomial ℚ) (RatFunc ℚ) f.num /
+        algebraMap (Polynomial ℚ) (RatFunc ℚ) f.denom =
+      algebraMap (Polynomial ℚ) (RatFunc ℚ) p /
+        algebraMap (Polynomial ℚ) (RatFunc ℚ) q := by
+    rw [RatFunc.num_div_denom]
+  have hcross_rf :
+      algebraMap (Polynomial ℚ) (RatFunc ℚ) (f.num * q) =
+        algebraMap (Polynomial ℚ) (RatFunc ℚ) (p * f.denom) := by
+    rw [map_mul, map_mul]
+    exact (div_eq_div_iff hfd_ne' hq_ne).mp hfrac
+  have hcross : f.num * q = p * f.denom :=
+    IsFractionRing.injective (Polynomial ℚ) (RatFunc ℚ) hcross_rf
+  have hderiv :
+      Polynomial.derivative f.num * q + f.num * Polynomial.derivative q =
+        Polynomial.derivative p * f.denom + p * Polynomial.derivative f.denom := by
+    have h := congr_arg Polynomial.derivative hcross
+    simpa [Polynomial.derivative_mul] using h
+  have hpoly_id :
+      (Polynomial.derivative f.num * f.denom - f.num * Polynomial.derivative f.denom) * q ^ 2 =
+        (Polynomial.derivative p * q - p * Polynomial.derivative q) * f.denom ^ 2 := by
+    linear_combination
+      (f.denom * q) * hderiv -
+        (q * Polynomial.derivative f.denom + f.denom * Polynomial.derivative q) * hcross
+  dsimp only [ratFuncDerivFun]
+  rw [div_eq_div_iff (pow_ne_zero 2 hfd_ne') (pow_ne_zero 2 hq_ne)]
+  rw [← map_pow, ← map_pow, ← map_mul, ← map_mul, hpoly_id]
+
+private lemma ratFuncDerivFun_add (f g : RatFunc ℚ) :
+    ratFuncDerivFun (f + g) = ratFuncDerivFun f + ratFuncDerivFun g := by
+  have hfd : f.denom ≠ 0 := RatFunc.denom_ne_zero f
+  have hgd : g.denom ≠ 0 := RatFunc.denom_ne_zero g
+  have hfd' : algebraMap (Polynomial ℚ) (RatFunc ℚ) f.denom ≠ 0 :=
+    algebraMap_poly_ratFunc_ne_zero hfd
+  have hgd' : algebraMap (Polynomial ℚ) (RatFunc ℚ) g.denom ≠ 0 :=
+    algebraMap_poly_ratFunc_ne_zero hgd
+  have hadd :
+      f + g =
+        algebraMap (Polynomial ℚ) (RatFunc ℚ) (f.num * g.denom + g.num * f.denom) /
+          algebraMap (Polynomial ℚ) (RatFunc ℚ) (f.denom * g.denom) := by
+    conv_lhs => rw [← RatFunc.num_div_denom f, ← RatFunc.num_div_denom g]
+    rw [map_add, map_mul, map_mul, map_mul]
+    field_simp [hfd', hgd']
+  rw [hadd, ratFuncDerivFun_div _ _ (mul_ne_zero hfd hgd)]
+  dsimp only [ratFuncDerivFun]
+  simp only [Polynomial.derivative_mul, map_add, map_sub, map_mul]
+  field_simp [hfd', hgd']
+  ring
+
+private lemma ratFuncDerivFun_const_mul (c : ℚ) (f : RatFunc ℚ) :
+    ratFuncDerivFun (algebraMap ℚ (RatFunc ℚ) c * f) =
+      algebraMap ℚ (RatFunc ℚ) c * ratFuncDerivFun f := by
+  have hfd : f.denom ≠ 0 := RatFunc.denom_ne_zero f
+  have hfd' : algebraMap (Polynomial ℚ) (RatFunc ℚ) f.denom ≠ 0 :=
+    algebraMap_poly_ratFunc_ne_zero hfd
+  have hC : algebraMap ℚ (RatFunc ℚ) c =
+      algebraMap (Polynomial ℚ) (RatFunc ℚ) (Polynomial.C c) := by
+    rw [IsScalarTower.algebraMap_apply ℚ (Polynomial ℚ) (RatFunc ℚ), Polynomial.algebraMap_eq]
+  rw [hC]
+  have hmul :
+      algebraMap (Polynomial ℚ) (RatFunc ℚ) (Polynomial.C c) * f =
+        algebraMap (Polynomial ℚ) (RatFunc ℚ) (Polynomial.C c * f.num) /
+          algebraMap (Polynomial ℚ) (RatFunc ℚ) f.denom := by
+    conv_lhs => rw [← RatFunc.num_div_denom f]
+    rw [map_mul, mul_div_assoc]
+  rw [hmul, ratFuncDerivFun_div _ _ hfd]
+  dsimp only [ratFuncDerivFun]
+  simp only [Polynomial.derivative_mul, Polynomial.derivative_C, zero_mul, zero_add,
+    map_sub, map_mul]
+  field_simp [hfd']
+
+private lemma ratFuncDerivFun_one : ratFuncDerivFun 1 = 0 := by
+  have hone :
+      (1 : RatFunc ℚ) =
+        algebraMap (Polynomial ℚ) (RatFunc ℚ) 1 / algebraMap (Polynomial ℚ) (RatFunc ℚ) 1 := by
+    simp
+  rw [hone, ratFuncDerivFun_div 1 1 one_ne_zero]
+  simp
+
+private lemma ratFuncDerivFun_mul (f g : RatFunc ℚ) :
+    ratFuncDerivFun (f * g) = f * ratFuncDerivFun g + g * ratFuncDerivFun f := by
+  have hfd : f.denom ≠ 0 := RatFunc.denom_ne_zero f
+  have hgd : g.denom ≠ 0 := RatFunc.denom_ne_zero g
+  have hfd' : algebraMap (Polynomial ℚ) (RatFunc ℚ) f.denom ≠ 0 :=
+    algebraMap_poly_ratFunc_ne_zero hfd
+  have hgd' : algebraMap (Polynomial ℚ) (RatFunc ℚ) g.denom ≠ 0 :=
+    algebraMap_poly_ratFunc_ne_zero hgd
+  have hmul :
+      f * g =
+        algebraMap (Polynomial ℚ) (RatFunc ℚ) (f.num * g.num) /
+          algebraMap (Polynomial ℚ) (RatFunc ℚ) (f.denom * g.denom) := by
+    conv_lhs => rw [← RatFunc.num_div_denom f, ← RatFunc.num_div_denom g]
+    rw [map_mul, map_mul, div_mul_div_comm]
+  rw [hmul, ratFuncDerivFun_div _ _ (mul_ne_zero hfd hgd)]
+  dsimp only [ratFuncDerivFun]
+  conv_rhs =>
+    lhs; lhs; rw [← RatFunc.num_div_denom f]
+  conv_rhs =>
+    rhs; lhs; rw [← RatFunc.num_div_denom g]
+  simp only [Polynomial.derivative_mul, map_add, map_sub, map_mul]
+  field_simp [hfd', hgd']
+  ring
+
+/-- The canonical `ℚ`-derivation `d/dz` on the rational function field `RatFunc ℚ`, bundling
+well-definedness, `ℚ`-linearity, `d(1) = 0`, and the Leibniz rule. -/
+noncomputable def ratFuncDerivation : Derivation ℚ (RatFunc ℚ) (RatFunc ℚ) where
+  toFun := ratFuncDerivFun
+  map_add' := ratFuncDerivFun_add
+  map_smul' c f := by
+    rw [RingHom.id_apply, Algebra.smul_def, Algebra.smul_def]
+    exact ratFuncDerivFun_const_mul c f
+  map_one_eq_zero' := ratFuncDerivFun_one
+  leibniz' f g := by
+    simpa [smul_eq_mul] using ratFuncDerivFun_mul f g
+
+/-- Formal derivative `d/dz : RatFunc ℚ → RatFunc ℚ` (underlying map of `ratFuncDerivation`). -/
+noncomputable def ratFuncDeriv : RatFunc ℚ → RatFunc ℚ :=
+  ratFuncDerivation
+
+lemma ratFuncDeriv_div (p q : Polynomial ℚ) (hq : q ≠ 0) :
+    ratFuncDeriv
+        (algebraMap (Polynomial ℚ) (RatFunc ℚ) p / algebraMap (Polynomial ℚ) (RatFunc ℚ) q) =
+      algebraMap (Polynomial ℚ) (RatFunc ℚ)
+          (Polynomial.derivative p * q - p * Polynomial.derivative q) /
+        (algebraMap (Polynomial ℚ) (RatFunc ℚ) q) ^ 2 :=
+  ratFuncDerivFun_div p q hq
+
+lemma ratFuncDeriv_algebraMap (p : Polynomial ℚ) :
+    ratFuncDeriv (algebraMap (Polynomial ℚ) (RatFunc ℚ) p) =
+      algebraMap (Polynomial ℚ) (RatFunc ℚ) (Polynomial.derivative p) := by
+  have h := ratFuncDeriv_div p 1 one_ne_zero
+  simpa using h
+
+lemma ratFuncDeriv_add (f g : RatFunc ℚ) :
+    ratFuncDeriv (f + g) = ratFuncDeriv f + ratFuncDeriv g :=
+  ratFuncDerivFun_add f g
+
+lemma ratFuncDeriv_const_mul (c : ℚ) (f : RatFunc ℚ) :
+    ratFuncDeriv ((c : RatFunc ℚ) * f) = (c : RatFunc ℚ) * ratFuncDeriv f := by
+  rw [← eq_ratCast (algebraMap ℚ (RatFunc ℚ)) c]
+  exact ratFuncDerivFun_const_mul c f
+
+lemma ratFuncDeriv_mul (f g : RatFunc ℚ) :
+    ratFuncDeriv (f * g) = f * ratFuncDeriv g + g * ratFuncDeriv f :=
+  ratFuncDerivFun_mul f g
+
+/-- **Theorem 2 Step D (Explicit Derivative Mahler Matrix `Ã(z)`)**:
+Given any `m × m` Mahler transition matrix `A(z) ∈ M_m(ℚ(z))`, explicitly construct the
+`((ν + 1) * m) × ((ν + 1) * m)` block matrix whose `(j, t)` block (`0 ≤ j, t ≤ ν`) is
+`Ã_{j,t}(z) = ∑_{r=t}^j C(j, r) U_{r,t}^{(k)}(z) A^{(j-r)}(z)` for `t ≤ j` and `0` for `t > j`. -/
+noncomputable def derivativeMahlerMatrix (k ν : ℕ) {m : ℕ}
+    (A : Matrix (Fin m) (Fin m) (RatFunc ℚ)) :
+    Matrix (Fin (ν + 1) × Fin m) (Fin (ν + 1) × Fin m) (RatFunc ℚ) :=
+  fun (j, a) (t, b) =>
+    if t.1 ≤ j.1 then
+      ∑ r ∈ Finset.Icc t.1 j.1,
+        ((Nat.choose j.1 r : ℚ) : RatFunc ℚ) *
+          algebraMap (Polynomial ℚ) (RatFunc ℚ)
+            ((chainRulePoly k r t.1).map (Int.castRingHom ℚ)) *
+          (ratFuncDeriv^[j.1 - r] (A a b))
+    else 0
+
+/-- Block lower-triangularity of the explicitly constructed derivative Mahler matrix `Ã(z)`. -/
+theorem derivativeMahlerMatrix_lower (k ν : ℕ) {m : ℕ}
+    (A : Matrix (Fin m) (Fin m) (RatFunc ℚ)) :
+    ∀ (j t : Fin (ν + 1)) (a b : Fin m), j < t →
+      derivativeMahlerMatrix k ν A (j, a) (t, b) = 0 := by
+  intro j t a b hjt
+  have hnot : ¬ t.1 ≤ j.1 := Nat.not_le_of_gt hjt
+  simp [derivativeMahlerMatrix, hnot]
+
+/-- Diagonal-block formula for the explicitly constructed derivative Mahler matrix `Ã(z)`:
+its `(j, j)` block equals `(k * z^(k - 1))^j * A(z)`. -/
+theorem derivativeMahlerMatrix_diag (k ν : ℕ) {m : ℕ}
+    (A : Matrix (Fin m) (Fin m) (RatFunc ℚ)) :
+    ∀ (j : Fin (ν + 1)) (a b : Fin m),
+      derivativeMahlerMatrix k ν A (j, a) (j, b) =
+        (algebraMap (Polynomial ℚ) (RatFunc ℚ)
+            (Polynomial.C (k : ℚ) * Polynomial.X ^ (k - 1))) ^ j.1 *
+          A a b := by
+  intro j a b
+  simp only [derivativeMahlerMatrix, le_rfl, ↓reduceIte, Finset.Icc_self, Finset.sum_singleton,
+    Nat.choose_self, Nat.cast_one, Rat.cast_one, one_mul, Nat.sub_self, Function.iterate_zero,
+    id_eq, chainRulePoly_diag]
+  have hmap :
+      ((Polynomial.C (k : ℤ) * Polynomial.X ^ (k - 1)) ^ j.1).map (Int.castRingHom ℚ) =
+        (Polynomial.C (k : ℚ) * Polynomial.X ^ (k - 1)) ^ j.1 := by
+    rw [Polynomial.map_pow, Polynomial.map_mul, Polynomial.map_C, Polynomial.map_pow,
+      Polynomial.map_X]
+    simp only [Int.coe_castRingHom, Int.cast_natCast]
+  rw [hmap, map_pow]
+
+/-- **Theorem 2 Step D (Assumption-Free Determinant of `diag(1, Ã(z))` over `RatFunc ℚ`)**:
+For any `A : Matrix (Fin m) (Fin m) (RatFunc ℚ)`, the explicitly constructed augmented derivative
+Mahler matrix `diag(1, derivativeMahlerMatrix k ν A)` has determinant
+`(k * z^(k - 1)) ^ (m * ν * (ν + 1) / 2) * A.det ^ (ν + 1)`. -/
+theorem derivative_mahler_matrix_det_ratFunc (k ν : ℕ) {m : ℕ}
+    (A : Matrix (Fin m) (Fin m) (RatFunc ℚ)) :
+    (Matrix.fromBlocks (1 : Matrix (Fin 1) (Fin 1) (RatFunc ℚ)) 0 0
+        (derivativeMahlerMatrix k ν A)).det =
       (algebraMap (Polynomial ℚ) (RatFunc ℚ) (Polynomial.C (k : ℚ) * Polynomial.X ^ (k - 1))) ^
           (m * ν * (ν + 1) / 2) *
         A.det ^ (ν + 1) :=
-  derivative_mahler_det _ A Atilde hlower hdiag
+  derivative_mahler_det _ A (derivativeMahlerMatrix k ν A)
+    (derivativeMahlerMatrix_lower k ν A) (derivativeMahlerMatrix_diag k ν A)
 
 end DualPlaceMahler

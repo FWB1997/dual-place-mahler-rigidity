@@ -1,23 +1,21 @@
-module
-
-public import Mathlib.Algebra.Field.Subfield.Basic
-public import Mathlib.Algebra.MvPolynomial.CommRing
-public import Mathlib.Algebra.MvPolynomial.Degrees
-public import Mathlib.Algebra.Polynomial.AlgebraMap
-public import Mathlib.Algebra.Polynomial.BigOperators
-public import Mathlib.Analysis.Normed.Field.Basic
-public import Mathlib.Analysis.Normed.Group.Ultra
-public import Mathlib.Analysis.Normed.Ring.Ultra
-public import Mathlib.Data.Matrix.Basic
-public import Mathlib.LinearAlgebra.Basis.VectorSpace
-public import Mathlib.LinearAlgebra.Dimension.Constructions
-public import Mathlib.LinearAlgebra.Dimension.DivisionRing
-public import Mathlib.LinearAlgebra.Dimension.Finrank
-public import Mathlib.LinearAlgebra.Dimension.RankNullity
-public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
-public import Mathlib.LinearAlgebra.FiniteDimensional.Defs
-public import Mathlib.LinearAlgebra.Projection
-public import Mathlib.RingTheory.PowerSeries.Basic
+import Mathlib.Algebra.Field.Subfield.Basic
+import Mathlib.Algebra.MvPolynomial.CommRing
+import Mathlib.Algebra.MvPolynomial.Degrees
+import Mathlib.Algebra.Polynomial.AlgebraMap
+import Mathlib.Algebra.Polynomial.BigOperators
+import Mathlib.Analysis.Normed.Field.Basic
+import Mathlib.Analysis.Normed.Group.Ultra
+import Mathlib.Analysis.Normed.Ring.Ultra
+import Mathlib.Data.Matrix.Basic
+import Mathlib.LinearAlgebra.Basis.VectorSpace
+import Mathlib.LinearAlgebra.Dimension.Constructions
+import Mathlib.LinearAlgebra.Dimension.DivisionRing
+import Mathlib.LinearAlgebra.Dimension.Finrank
+import Mathlib.LinearAlgebra.Dimension.RankNullity
+import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
+import Mathlib.LinearAlgebra.FiniteDimensional.Defs
+import Mathlib.LinearAlgebra.Projection
+import Mathlib.RingTheory.PowerSeries.Basic
 
 /-!
 # Core Algebraic and Ultrametric Lemmas for the p-Adic Mahler Lifting Theorem
@@ -28,7 +26,7 @@ Theorem 1 (p-Adic Univariate Linear Mahler Lifting Theorem) and Corollary 1.1:
 1. `subfield_descent_linear_form` (Corollary 1.1 — Subfield Descent)
 2. `coeff_field_index_bound` & `mahler_coeff_mem_subfield`
    (Lemma 2.1 — Finite Generation of Coefficient Field)
-3. `eventual_linearity_subspace_chain`
+3. `eventual_linearity_subspace_chain` & `eventual_linearity_of_poly_embed`
    (Lemma 2.3 — Exact Eventual Linearity of `d(δ₁, δ₂)`)
 4. `multideg_doubling_bound` & `multideg_doubling_iter`
    (Lemma 2.4 — Doubling Bound)
@@ -39,8 +37,6 @@ Theorem 1 (p-Adic Univariate Linear Mahler Lifting Theorem) and Corollary 1.1:
 7. `gaussNorm` properties: `gauss_norm_nonneg`, `gauss_norm_cauchy`, `gauss_norm_add_le`,
    `gauss_norm_mul_le`, `gauss_norm_xi_plus_u_pow` (Step (UB) Core)
 -/
-
-@[expose] public section
 
 namespace DualPlaceMahler
 
@@ -266,26 +262,28 @@ section EventualLinearity
 
 /-- **Lemma 2.3 (Exact Eventual Linearity of Subspace Chain Dimensions)**:
 If `V₀ ≤ V₁ ≤ ...` is a chain of finite-dimensional `K`-subspaces with `V (n + 1) = V n + μ(V n)`
-and strictly increasing dimensions, then `finrank (V n)` is eventually an affine linear function
-`c1 * n + b1` with slope `c1 ≥ 1`. -/
+whose union `⨆ n, V n` is not finite-dimensional over `K`, then `finrank (V n)` is strictly
+increasing and eventually an affine linear function `c1 * n + b1` with slope `c1 ≥ 1`. -/
 theorem eventual_linearity_subspace_chain {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
     (μ : M →ₗ[K] M) (V : ℕ → Submodule K M)
     (hfin : ∀ n, FiniteDimensional K (V n))
     (hstep : ∀ n, V (n + 1) = V n ⊔ (V n).map μ)
-    (hstrict : ∀ n, Module.finrank K (V n) < Module.finrank K (V (n + 1))) :
+    (hinf : ¬ FiniteDimensional K ↥(⨆ n, V n)) :
     ∃ (c1 : ℕ) (b1 : ℤ) (N1 : ℕ), 1 ≤ c1 ∧
       ∀ n ≥ N1, (Module.finrank K (V n) : ℤ) = (c1 : ℤ) * (n : ℤ) + b1 := by
   have hmono : ∀ n, V n ≤ V (n + 1) := fun n => by
     rw [hstep n]
     exact le_sup_left
+  have hmono_le : ∀ {a b : ℕ}, a ≤ b → V a ≤ V b := by
+    intro a b hab
+    induction hab with
+    | refl => exact le_rfl
+    | step _ ih => exact le_trans ih (hmono _)
   let W : ∀ n, Submodule K (V (n + 1)) := fun n => (V n).comap (V (n + 1)).subtype
   let Δ : ℕ → ℕ := fun n => Module.finrank K (V (n + 1)) - Module.finrank K (V n)
-  -- Identify Δ n with finrank K (V (n + 1) ⧸ W n)
-  have hΔ_eq : ∀ n, Module.finrank K (V (n + 1) ⧸ W n) = Δ n := by
+  -- Linear equivalence V n ≃ W n and rank-nullity identification Δ n = finrank (V (n + 1) ⧸ W n)
+  have hW_finrank : ∀ n, Module.finrank K (W n) = Module.finrank K (V n) := by
     intro n
-    have : FiniteDimensional K (V (n + 1)) := hfin (n + 1)
-    have hadd := Submodule.finrank_quotient_add_finrank (W n)
-    -- LinearEquiv between V n and W n
     let e : V n ≃ₗ[K] W n :=
       { toFun := fun x => ⟨⟨x.1, hmono n x.2⟩, x.2⟩
         map_add' := fun _ _ => rfl
@@ -293,10 +291,58 @@ theorem eventual_linearity_subspace_chain {K M : Type*} [Field K] [AddCommGroup 
         invFun := fun y => ⟨y.1.1, y.2⟩
         left_inv := fun _ => rfl
         right_inv := fun _ => rfl }
-    have hW : Module.finrank K (W n) = Module.finrank K (V n) := e.finrank_eq.symm
-    rw [hW] at hadd
+    exact e.finrank_eq.symm
+  have hΔ_eq : ∀ n, Module.finrank K (V (n + 1) ⧸ W n) = Δ n := by
+    intro n
+    have : FiniteDimensional K (V (n + 1)) := hfin (n + 1)
+    have hadd := Submodule.finrank_quotient_add_finrank (W n)
+    rw [hW_finrank n] at hadd
     dsimp only [Δ]
     omega
+  -- Derive strict dimension growth from ¬ FiniteDimensional K ↥(⨆ n, V n):
+  -- if finrank (V n) = finrank (V (n + 1)), the chain stabilizes at V n, forcing ⨆ k, V k = V n.
+  have hstrict : ∀ n, Module.finrank K (V n) < Module.finrank K (V (n + 1)) := by
+    intro n
+    have : FiniteDimensional K (V (n + 1)) := hfin (n + 1)
+    have : FiniteDimensional K (V (n + 1) ⧸ W n) :=
+      Module.Finite.of_surjective (W n).mkQ (Submodule.mkQ_surjective (W n))
+    have hadd := Submodule.finrank_quotient_add_finrank (W n)
+    rw [hW_finrank n] at hadd
+    have hle : Module.finrank K (V n) ≤ Module.finrank K (V (n + 1)) := by omega
+    refine lt_of_le_of_ne hle fun heq => ?_
+    have hq0 : Module.finrank K (V (n + 1) ⧸ W n) = 0 := by omega
+    have hVn_eq : V (n + 1) = V n := by
+      refine le_antisymm ?_ (hmono n)
+      intro x hx
+      by_contra hxnot
+      let q : V (n + 1) ⧸ W n := (W n).mkQ ⟨x, hx⟩
+      have hq_ne : q ≠ 0 := by
+        intro h0
+        exact hxnot ((Submodule.Quotient.mk_eq_zero (W n)).mp h0)
+      have hli : LinearIndependent K (fun _ : Fin 1 => q) := by
+        rw [Fintype.linearIndependent_iff]
+        intro c hc i
+        have hc0 : c 0 • q = 0 := by simpa using hc
+        rcases smul_eq_zero.mp hc0 with hcz | hqz
+        · exact (Fin.eq_zero i).symm ▸ hcz
+        · exact absurd hqz hq_ne
+      have hcard := hli.fintype_card_le_finrank
+      rw [Fintype.card_fin, hq0] at hcard
+      omega
+    have hstab : ∀ j : ℕ, V (n + j) = V n := by
+      intro j
+      induction j with
+      | zero => rfl
+      | succ j ih =>
+        rw [← Nat.add_assoc, hstep (n + j), ih, ← hstep n, hVn_eq]
+    have hsup_eq : (⨆ k, V k) = V n := by
+      refine le_antisymm (iSup_le fun k => ?_) (le_iSup V n)
+      by_cases hkn : k ≤ n
+      · exact hmono_le hkn
+      · have hnk : n ≤ k := Nat.le_of_not_ge hkn
+        rw [← Nat.add_sub_of_le hnk, hstab (k - n)]
+    rw [hsup_eq] at hinf
+    exact hinf (hfin n)
   -- Prove Δ (n + 1) ≤ Δ n via the induced surjection V (n + 1) / W n → V (n + 2) / W (n + 1)
   have hΔ_anti : ∀ n, Δ (n + 1) ≤ Δ n := by
     intro n
@@ -372,6 +418,50 @@ theorem eventual_linearity_subspace_chain {K M : Type*} [Field K] [AddCommGroup 
     push_cast at iht'
     push_cast [hstep_fr]
     linarith
+
+/-- **Lemma 2.3 (Polynomial-Embedding Specialization)**:
+Directly matching `K[z] ↪ M_{δ₁}` from Lemma 2.3: if `K[X]` embeds `K`-linearly into `⨆ n, V n`,
+then `⨆ n, V n` is infinite-dimensional and `finrank (V n)` is eventually affine linear with
+positive slope `c1 ≥ 1`. -/
+theorem eventual_linearity_of_poly_embed {K M : Type*} [Field K] [AddCommGroup M] [Module K M]
+    (μ : M →ₗ[K] M) (V : ℕ → Submodule K M)
+    (hfin : ∀ n, FiniteDimensional K (V n))
+    (hstep : ∀ n, V (n + 1) = V n ⊔ (V n).map μ)
+    (ι : Polynomial K →ₗ[K] M) (hι : Function.Injective ι)
+    (hrange : Set.range ι ⊆ (↑(⨆ n, V n) : Set M)) :
+    ∃ (c1 : ℕ) (b1 : ℤ) (N1 : ℕ), 1 ≤ c1 ∧
+      ∀ n ≥ N1, (Module.finrank K (V n) : ℤ) = (c1 : ℤ) * (n : ℤ) + b1 := by
+  refine eventual_linearity_subspace_chain μ V hfin hstep ?_
+  intro hfin_sup
+  have : FiniteDimensional K ↥(⨆ n, V n) := hfin_sup
+  let N : ℕ := Module.finrank K ↥(⨆ n, V n) + 1
+  let v : Fin N → ↥(⨆ n, V n) := fun i =>
+    ⟨ι (Polynomial.X ^ i.1), hrange ⟨Polynomial.X ^ i.1, rfl⟩⟩
+  have hli : LinearIndependent K v := by
+    rw [Fintype.linearIndependent_iff]
+    intro c hc j
+    have hval : ∑ i : Fin N, c i • ι (Polynomial.X ^ i.1) = 0 := by
+      have := congr_arg Subtype.val hc
+      simpa [v] using this
+    have hpoly : ∑ i : Fin N, c i • (Polynomial.X ^ i.1 : Polynomial K) = 0 := by
+      apply hι
+      rw [map_sum, map_zero]
+      simpa only [map_smul] using hval
+    have hcoeff := congr_arg (fun p : Polynomial K => p.coeff j.1) hpoly
+    rw [Polynomial.coeff_zero, ← Polynomial.lcoeff_apply, map_sum] at hcoeff
+    simp only [Polynomial.lcoeff_apply, Polynomial.smul_eq_C_mul, Polynomial.coeff_C_mul_X_pow] at hcoeff
+    have hsingle : (∑ i : Fin N, if j.1 = i.1 then c i else 0) = c j := by
+      rw [Finset.sum_eq_single j]
+      · simp
+      · intro i _ hij
+        have hne : j.1 ≠ i.1 := fun h => hij (Fin.ext h.symm)
+        simp [hne]
+      · intro hnot
+        exact absurd (Finset.mem_univ j) hnot
+    exact hsingle.symm.trans hcoeff
+  have hcard := hli.fintype_card_le_finrank
+  rw [Fintype.card_fin] at hcard
+  omega
 
 end EventualLinearity
 

@@ -32,13 +32,16 @@ Lean kernel axiom footprint (`#print axioms`) of every major exported theorem.
 #print axioms DualPlaceMahler.formal_deriv_substPow
 #print axioms DualPlaceMahler.blockLowerTriangular_det
 #print axioms DualPlaceMahler.derivative_mahler_det
-#print axioms DualPlaceMahler.derivative_mahler_det_ratFunc
+#print axioms DualPlaceMahler.derivativeMahlerMatrix_lower
+#print axioms DualPlaceMahler.derivativeMahlerMatrix_diag
+#print axioms DualPlaceMahler.derivative_mahler_matrix_det_ratFunc
 
 -- Module 3: LiftingCore
 #print axioms DualPlaceMahler.subfield_descent_linear_form
 #print axioms DualPlaceMahler.coeff_field_index_bound
 #print axioms DualPlaceMahler.mahler_coeff_mem_subfield
 #print axioms DualPlaceMahler.eventual_linearity_subspace_chain
+#print axioms DualPlaceMahler.eventual_linearity_of_poly_embed
 #print axioms DualPlaceMahler.multideg_doubling_bound
 #print axioms DualPlaceMahler.multideg_doubling_iter
 #print axioms DualPlaceMahler.column_wise_degree_bound
