@@ -1,0 +1,27 @@
+# Lean 4 build artifacts & local caches
+lean/.lake/
+*.olean
+*.ilean
+*.trace
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# LaTeX build outputs
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc
+paper/*.pdf
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/

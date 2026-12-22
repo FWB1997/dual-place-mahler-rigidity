@@ -1,0 +1,1229 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+
+\theoremstyle{definition}
+\newtheorem{definition}[lemma]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[lemma]{Remark}
+
+\newcommand{\QQ}{\mathbb{Q}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Cp}{\mathbb{C}_p}
+\newcommand{\Qp}{\mathbb{Q}_p}
+\newcommand{\Ql}{\mathbb{Q}_\ell}
+\newcommand{\Qbar}{\overline{\mathbb{Q}}}
+\newcommand{\KK}{\mathbb{K}}
+\newcommand{\kk}{\mathbf{k}}
+\newcommand{\bfY}{\mathbf{Y}}
+\newcommand{\bfX}{\mathbf{X}}
+\newcommand{\bff}{\mathbf{f}}
+\newcommand{\bfF}{\mathbf{F}}
+\newcommand{\bfG}{\mathbf{G}}
+\newcommand{\bfg}{\mathbf{g}}
+\newcommand{\bfc}{\mathbf{c}}
+\newcommand{\bfw}{\mathbf{w}}
+\newcommand{\bftau}{\boldsymbol{\tau}}
+\newcommand{\bfnu}{\boldsymbol{\nu}}
+\newcommand{\bfphi}{\boldsymbol{\phi}}
+\newcommand{\bfTheta}{\boldsymbol{\Theta}}
+\newcommand{\bfkappa}{\boldsymbol{\kappa}}
+\newcommand{\bfbeta}{\boldsymbol{\beta}}
+\newcommand{\calI}{\mathcal{I}}
+\newcommand{\calA}{\mathcal{A}}
+\newcommand{\calE}{\mathcal{E}}
+\newcommand{\calF}{\mathcal{F}}
+\newcommand{\calK}{\mathcal{K}}
+\newcommand{\calO}{\mathcal{O}}
+\newcommand{\calR}{\mathcal{R}}
+\newcommand{\calS}{\mathcal{S}}
+\newcommand{\calV}{\mathcal{V}}
+\newcommand{\frE}{\mathfrak{E}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\Frac}{\operatorname{Frac}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Img}{\operatorname{Im}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ch}{\operatorname{char}}
+\newcommand{\ceil}[1]{\lceil #1 \rceil}
+\newcommand{\floor}[1]{\lfloor #1 \rfloor}
+
+\title[Dual-Place Mahler--Bernstein Value-Rigidity]{Dual-Place Mahler--Bernstein Value-Rigidity: $p$-Adic Lifting, Singular Points, and Applications to $(p,q)$-Affine and Generalized Collatz Dynamics}
+
+\author{FWB1997}
+\thanks{Authorship disclosure: The mathematical proofs, numerical verification suite, Lean~4 formalization, and manuscript were predominantly developed by Gemini~4 Neon under human direction by the author.}
+
+\subjclass[2020]{Primary 11J81, 11B85; Secondary 11J61, 11B37, 37P99}
+\keywords{Mahler's method, $p$-adic lifting, $k$-regular sequences, $k$-automatic sequences, rational base number systems, Mahler's $3/2$ problem, generalized Collatz maps}
+
+\begin{document}
+
+\begin{abstract}
+We establish a dual-place value-rigidity principle for scalar $k$-Mahler functions over $\QQ$ evaluated simultaneously at a non-archimedean place $v = p$ and at the archimedean place $v = \infty$. First, we prove a self-contained $p$-adic univariate linear Mahler lifting theorem (Theorem~\ref{thm:lifting}), transposing the complex lifting method of Adamczewski and Faverjon (2023) to $\Cp$ while resolving two technical obstructions in the printed argument (left-multiplication degree control in the auxiliary function and free-module descent over a PID) as well as the two-field issue in the Liouville lower bound. Second, by combining minimal-order reduction with derivative-system augmentation, we remove all regularity assumptions on the evaluation point and prove our conceptual centerpiece (Theorem~\ref{thm:dual-place}): if $f(z) \in \QQ[[z]]$ is a scalar $k$-Mahler series converging on both $D_p(0, R_p)$ and $D_\infty(0, R_\infty)$, and $\alpha \in \QQ^\times$ satisfies $0 < |\alpha|_p < \min(R_p, 1)$ and $0 < |\alpha|_\infty < \min(R_\infty, 1)$, then $f_p(\alpha) = c \in \QQ$ in $\Qp$ forces $f_\infty(\alpha) = c$ in $\RR$.
+
+Pairing Theorem~\ref{thm:dual-place} with Becker's Mahler embedding for $k$-regular sequences and universal unit-disk convergence at all places yields a sharp value-rigidity theorem for supercritical $(p,q)$-affine recurrences $d_n = p m_{n+1} - q m_n$ under the necessary and sufficient condition $p < q$ and $p \nmid q$ (Theorem~\ref{thm:pq-affine}). As immediate consequences: (i) the digit sequences of arbitrary rounding maps $m_n = x(q/p)^n + o((q/p)^n)$ ($x \neq 0$)---including Mahler $Z_{q/p}$-numbers and the $(3/2)^n$ nearest-integer steering word---are not $k$-regular for any $k \ge 2$; (ii) the ceiling recurrence $m_{n+1} = \ceil{q m_n / p}$ and floor recurrence $m_{n+1} = \floor{q m_n / p}$ admit exact fixed-point dichotomies, unconditionally resolving R.~Stephan's automaticity question for the base-$3/2$ minimal word $g_{3/2}$ regardless of whether $\omega_{3/2}$ is algebraic or transcendental; and (iii) for generalized Collatz maps $T_{q,b}$ ($q \ge 3$ and $b$ odd), any supercritical $k$-automatic parity orbit of bounded odd-step discrepancy is uniformly bounded and eventually periodic, and no such orbit exists when $m_0 b > 0$ (Theorem~\ref{thm:collatz}). We accompany the proofs with five non-tautological numerical litmus controls and a partial Lean~4 formalization with an explicit verification boundary.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Motivation and Dual-Place Rigidity}\label{subsec:motivation}
+A recurring phenomenon in arithmetic dynamics and Diophantine approximation is that the same formal power series $G(z) = \sum_{n=0}^\infty d_n z^n \in \QQ[[z]]$, evaluated at a single rational point $\alpha = p/q$ that is simultaneously contractive at a finite prime $\ell$ ($|\alpha|_\ell < 1$) and at the archimedean place ($|\alpha|_\infty < 1$), can converge to an explicit rational number in $\Ql$ while converging to a completely different real number in $\RR$.
+
+The prototypical instance arises from a telescoping recurrence $p m_{n+1} - q m_n = d_n$ with $m_n \in \ZZ$, $0 < p < q$, and $p \nmid q$. Choosing a prime $\ell$ with $v_\ell(p) > v_\ell(q)$, the partial sums satisfy the exact identity
+\[
+\sum_{n=0}^{N-1} d_n \left(\frac{p}{q}\right)^n = q\left(m_N \left(\frac{p}{q}\right)^N - m_0\right)
+\]
+simultaneously in $\Ql$ and in $\RR$. Whenever $(d_n)$ has at most polynomial growth at both places, the $\ell$-adic limit collapses unconditionally to $G_\ell(p/q) = -q m_0 \in \QQ$ because $|m_N (p/q)^N|_\ell \le |p/q|_\ell^N \to 0$. Over $\RR$, however, the limit $G_\infty(p/q) = q(K - m_0)$ records the asymptotic growth constant $K := \lim_{N \to \infty} m_N (p/q)^N$. Whenever $K \neq 0$, the two specializations disagree:
+\[
+G_\ell(p/q) = -q m_0 \neq q(K - m_0) = G_\infty(p/q).
+\]
+This tension underlies Mahler's $3/2$ problem~\cite{Mah68}, the rational base-$3/2$ numeration system of Akiyama, Frougny, and Sakarovitch~\cite{AFS08}, recent investigations by Stephan on the $(3/2)^n$ steering word~\cite{Ste26a} and the minimal word $g_{3/2}$~\cite{Ste26b}, and Bernstein's $2$-adic conjugacy for the $3n+1$ problem~\cite{Ber94,BL96,Lag85}.
+
+In Mahler's transcendence method~\cite{Nis96,Phi15,AF17,AF23}, algebraic and linear relations among special values of Mahler functions at algebraic points are lifted to functional relations over $\Qbar[z]$. Because a formal functional identity in $\QQ[[z]]$ specializes coherently at \emph{every} place where the series converges, a $p$-adic linear lifting theorem immediately forces a sharp \emph{dual-place specialization consistency}: a scalar $k$-Mahler function over $\QQ$ cannot take a rational value $c$ at $v = p$ and a different real value at $v = \infty$. In particular, any discrepancy $G_\ell(\alpha) \neq G_\infty(\alpha)$ with $G_\ell(\alpha) \in \QQ$ acts as an unconditional obstruction to $(d_n)$ being $k$-regular (and hence $k$-automatic) for every integer $k \ge 2$, regardless of whether the real limit $G_\infty(\alpha)$ is rational, algebraic irrational, or transcendental.
+
+\subsection{Main Results}\label{subsec:main-results}
+Let $p$ be a rational prime and let $\Cp$ be the completion of an algebraic closure of $\Qp$, equipped with the ultrametric absolute value $|\cdot|_p$ normalized by $|p|_p = p^{-1}$. Fix an embedding $\Qbar \hookrightarrow \Cp$ and identify $\Qbar$ with its image in $\Cp$. For $R > 0$, write $D_p(0, R) := \{z \in \Cp : |z|_p < R\}$ and $D_\infty(0, R) := \{z \in \CC : |z|_\infty < R\}$. If $g(z) = \sum_{s=0}^\infty g_s z^s \in \Qbar[[z]]$ converges on $D_p(0, R)$ (meaning $\lim_{s \to \infty} |g_s|_p r^s = 0$ for every $0 < r < R$), we write $g_p(z) \in \Cp$ for its analytic sum at $z \in D_p(0, R)$, and similarly $g_\infty(z) \in \CC$ on $D_\infty(0, R)$.
+
+Our first result is a self-contained $p$-adic univariate linear Mahler lifting theorem. We position it transparently as a $p$-adic transposition of the complex relation-matrix lifting framework of Adamczewski and Faverjon~\cite{AF23} (building on~\cite{Nis96,Phi15,AF17}, alongside earlier $p$-adic Mahler-method developments discussed in~\cite{Bec94,Nis96}), engineered to close two printed gaps in~\cite{AF23}---namely the degree bound under left matrix multiplication in the auxiliary function and the free-module descent over a PID avoiding denominator blow-up---and to eliminate the two-field obstruction in the height lower bound by working over a single fixed number field $\kk_0$.
+
+\begin{theorem}[$p$-Adic Univariate Linear Mahler Lifting Theorem]\label{thm:lifting}
+Let $k \ge 2$ and $m \ge 1$ be integers, let $A(z) \in \GL_m(\Qbar(z))$, and let $\bff(z) = (f_1(z), \dots, f_m(z))^\top \in \Qbar[[z]]^m$ be a vector of formal power series converging on $D_p(0, R)$ ($R > 0$) and solving the $k$-Mahler system
+\[
+\bff(z) = A(z)\bff(z^k) \quad \text{in } \Qbar((z))^m.
+\]
+Let $\alpha \in \Qbar^\times$ satisfy $0 < |\alpha|_p < \min(R, 1)$ and assume that $\alpha$ is \emph{regular} with respect to $A(z)$, meaning that for every integer $n \ge 0$, $\alpha^{k^n}$ is neither a pole of any entry of $A(z)$ nor a zero of $\det A(z)$. Let $L(\bfX) = \bftau \bfX \in \Qbar[X_1, \dots, X_m]$ ($\bftau = (\tau_1, \dots, \tau_m) \in \Qbar^m$) be a linear form such that
+\[
+L(\bff_p(\alpha)) = 0 \quad \text{in } \Cp.
+\]
+Then there exists $\overline{L}(z, \bfX) \in \Qbar[z, X_1, \dots, X_m]$, linear in $X_1, \dots, X_m$, such that
+\[
+\overline{L}(z, \bff(z)) = 0 \quad \text{in } \Qbar[[z]] \qquad \text{and} \qquad \overline{L}(\alpha, \bfX) = L(\bfX).
+\]
+\end{theorem}
+
+\begin{corollary}[Subfield Descent]\label{cor:descent}
+In the setting of Theorem~\ref{thm:lifting}, if $K_f \subset \Qbar$ is a subfield (for instance $K_f = \QQ$) such that $\bff(z) \in K_f[[z]]^m$, $\alpha \in K_f^\times$, and $L(\bfX) \in K_f[\bfX]$, then $\overline{L}(z, \bfX)$ may be chosen in $K_f[z, \bfX]$.
+\end{corollary}
+
+The conceptual centerpiece of this paper is the following singularity-free dual-place consistency principle. Crucially, no regularity hypothesis on $\alpha$ is assumed: any singularity along the forward Mahler orbit $\{\alpha^{k^n}\}_{n \ge 0}$ is absorbed by shifting to a regular iterate $\beta = \alpha^{k^M}$ and lifting through the $(\nu + 1)m$-dimensional derivative Mahler system.
+
+\begin{theorem}[Dual-Place Specialization Consistency at $v = p$ vs.\ $v = \infty$]\label{thm:dual-place}
+Let $p$ be a rational prime and $k \ge 2$ an integer. Let $f(z) \in \QQ[[z]]$ satisfy a nontrivial scalar linear $k$-Mahler equation
+\[
+p_0(z) f(z) + p_1(z) f(z^k) + \dots + p_m(z) f(z^{k^m}) = 0 \quad \text{in } \QQ[[z]],
+\]
+where $p_0, \dots, p_m \in \QQ[z]$ are not all zero. Suppose that $f(z)$ converges on both a $p$-adic disk $D_p(0, R_p) \subset \Cp$ and a complex disk $D_\infty(0, R_\infty) \subset \CC$ with $R_p, R_\infty > 0$, with respective sums $f_p$ and $f_\infty$. Let $\alpha \in \QQ^\times$ satisfy
+\[
+0 < |\alpha|_p < \min(R_p, 1) \qquad \text{and} \qquad 0 < |\alpha|_\infty < \min(R_\infty, 1).
+\]
+Then for every $c \in \QQ$,
+\[
+f_p(\alpha) = c \text{ in } \Qp \quad \Longrightarrow \quad f_\infty(\alpha) = c \text{ in } \RR.
+\]
+\end{theorem}
+
+\begin{corollary}[Dual-Place Consistency of Arbitrary $\QQ$-Linear Relations]\label{cor:multi}
+Let $p$ be a rational prime and $k \ge 2$ a common integer. Let $f_1(z), \dots, f_r(z) \in \QQ[[z]]$ be scalar $k$-Mahler functions all converging on both $D_p(0, R_p)$ and $D_\infty(0, R_\infty)$ ($R_p, R_\infty > 0$), and let $\alpha \in \QQ^\times$ satisfy $0 < |\alpha|_p < \min(R_p, 1)$ and $0 < |\alpha|_\infty < \min(R_\infty, 1)$. Then for all $\gamma_0, \gamma_1, \dots, \gamma_r \in \QQ$,
+\[
+\sum_{t=1}^r \gamma_t f_{t, p}(\alpha) = \gamma_0 \text{ in } \Qp \quad \Longrightarrow \quad \sum_{t=1}^r \gamma_t f_{t, \infty}(\alpha) = \gamma_0 \text{ in } \RR.
+\]
+\end{corollary}
+
+\begin{remark}[Dependent Bases, Independent Bases, Converse Direction, and $\Qbar$-Coefficients]\label{rem:multi-ext}
+Corollary~\ref{cor:multi} extends immediately to scalar $k_t$-Mahler functions $f_1, \dots, f_r$ whose bases $k_1, \dots, k_r \ge 2$ are \emph{pairwise multiplicatively dependent}: choosing positive integers $e_1, \dots, e_r$ with a common power $k = k_1^{e_1} = \dots = k_r^{e_r}$, iterating each companion system $e_t$ times shows that every $f_t$ is $k$-Mahler, reducing to Corollary~\ref{cor:multi}. By contrast, multiplicatively \emph{independent} bases $k_t$ are not covered by a single block-diagonal Mahler system (for independent bases over $\CC$, see~\cite{AF26}). Note also that the archimedean-to-$p$-adic converse $f_\infty(\alpha) = c \implies f_p(\alpha) = c$ holds by the identical singular-point reduction applied to the complex lifting theorem of~\cite{AF17,AF23}. Finally, the proofs of Theorem~\ref{thm:dual-place} and Corollary~\ref{cor:multi} carry over verbatim over $\Qbar$ for any fixed pair of embeddings $\iota_p : \Qbar \hookrightarrow \Cp$ and $\iota_\infty : \Qbar \hookrightarrow \CC$ (dropping Corollary~\ref{cor:descent} and evaluating $\overline{L} \in \Qbar[z, X_0, \bfX]$ via $\iota_\infty$).
+\end{remark}
+
+Combining Theorem~\ref{thm:dual-place} with Becker's Mahler embedding for $k$-regular sequences~\cite{Bec94} and universal unit-disk convergence at all places (Lemma~\ref{lem:B}), we obtain a sharp rigidity theorem for supercritical $(p,q)$-affine recurrences. Here we use $p, q \in \ZZ_{>0}$ for the recurrence parameters and $\ell$ for a witnessing prime divisor.
+
+\begin{theorem}[Supercritical $(p,q)$-Affine Value-Rigidity]\label{thm:pq-affine}
+Let $p, q \in \ZZ_{>0}$ satisfy $p < q$ and $p \nmid q$, and fix a prime $\ell$ such that $v_\ell(p) > v_\ell(q)$. Let $(m_n)_{n \ge 0}$ be a sequence in $\ZZ_{(\ell)}$ (in particular, any integer sequence), and define the discrepancy sequence
+\[
+d_n := p m_{n+1} - q m_n \qquad (n \ge 0).
+\]
+If $(d_n)_{n \ge 0}$ is $k$-regular over $\QQ$ for some integer $k \ge 2$ (in particular, if $(d_n)_{n \ge 0}$ is $k$-automatic), then the limit
+\[
+K := \lim_{n \to \infty} m_n \left(\frac{p}{q}\right)^n
+\]
+exists in $\RR$ and equals $0$.
+\end{theorem}
+
+The divisibility hypothesis $p \nmid q$ in Theorem~\ref{thm:pq-affine} is sharp: if $p \mid q$, say $q/p = r \in \ZZ_{\ge 2}$, then the recurrence $m_{n+1} = r m_n + t_n$ with Thue--Morse digits $t_n \in \{0, 1\}$ has $2$-automatic digits $d_n = p t_n$ and strictly positive limit $K > 0$ (see Control~5b in Section~\ref{sec:controls}).
+
+Three sharp corollaries follow directly from Theorem~\ref{thm:pq-affine}.
+
+\begin{corollary}[Arbitrary Rounding, Steering Words, and Mahler $Z_{q/p}$-Numbers]\label{cor:rounding}
+Let $p, q \in \ZZ_{>0}$ satisfy $p < q$ and $p \nmid q$, let $x \in \RR \setminus \{0\}$, and let $(m_n)_{n \ge 0} \subset \ZZ$ satisfy $m_n = x (q/p)^n + o((q/p)^n)$ (in particular, $m_n = \floor{x (q/p)^n + \theta}$ for any $\theta \in \RR$). Then the discrepancy/steering word $d_n := p m_{n+1} - q m_n$ (which is bounded whenever $m_n = x(q/p)^n + O(1)$, unlike the exponentially growing orbit $(m_n)$) is not $k$-regular (and hence not $k$-automatic) for any integer $k \ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{Mahler $Z_{q/p}$-numbers:} If $x > 0$ is a $Z_{q/p}$-number, meaning $\{x (q/p)^n\} \in [0, 1/p)$ for all $n \ge 0$ (including $0 < x < 1$, where $m_0 = 0$ and no shifting is required), then $m_n = \floor{x (q/p)^n}$ has digits $d_n \in \{0, \dots, \floor{(q-1)/p}\}$ (for $q/p = 3/2$, $d_n = m_n \bmod 2 \in \{0, 1\}$) that are not $k$-regular for any $k \ge 2$.
+\item \emph{$(3/2)^n$ nearest-integer steering word~\cite{Ste26a}:} Taking $(p, q) = (2, 3)$, $x = 1$, and $\theta = 1/2$, the sequence $m_n = \floor{(3/2)^n + 1/2}$ has signed steering digits $d_n = 2 m_{n+1} - 3 m_n \in \{-2, -1, 0, 1, 2\}$ with $G_2(2/3) = -3 \neq 0 = G_\infty(2/3)$, and $(d_n)$ is not $k$-regular for any $k \ge 2$.
+\end{enumerate}
+\end{corollary}
+
+In Corollary~\ref{cor:rounding}(ii), non-$k$-regularity for all $k \ge 2$ is \emph{orthogonal} to (rather than strictly stronger than) R.~Stephan's superlinear subword complexity bound $p_T(n)/n \to \infty$ in~\cite{Ste26a}: a word can have linear complexity without being $k$-automatic (e.g., Sturmian words) and conversely our result gives a Subspace-Theorem-free proof of non-$k$-regularity across all $k \ge 2$ that simultaneously covers every Mahler $Z_{q/p}$-number.
+
+\begin{corollary}[Sharp Dichotomy for the Ceiling Map $m_{n+1} = \ceil{q m_n / p}$]\label{cor:ceiling}
+Let $2 \le p < q$ be integers with $p \nmid q$ (equivalently, $p, q \in \ZZ_{>0}$ with $p < q$ and $p \nmid q$). For $m_0 \in \ZZ$, define $m_{n+1} := \ceil{q m_n / p}$ and $d_n := p m_{n+1} - q m_n \in \{0, \dots, p-1\}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $-\frac{p-1}{q-p} \le m_0 \le 0$, then $m_n \equiv m_0$ is a fixed point, $d_n \equiv -(q-p)m_0$ is constant, and $K = 0$.
+\item For every other integer $m_0 \in \ZZ$ (in particular, every $m_0 \ge 1$), one has $K \neq 0$, and $(d_n)_{n \ge 0}$ is not $k$-regular (hence not $k$-automatic) for any integer $k \ge 2$.
+\end{enumerate}
+\end{corollary}
+
+Taking $(p, q) = (2, 3)$ and $m_0 = 1$ in Corollary~\ref{cor:ceiling} yields the minimal word $g_{3/2} = (d_n)_{n \ge 0} \in \{0, 1\}^\NN$ of the rational base-$3/2$ numeration system~\cite{AFS08}. Corollary~\ref{cor:ceiling} unconditionally resolves R.~Stephan's automaticity question~\cite[Remark~1.5]{Ste26b} without assuming anything about the algebraicity or transcendence of the associated constant $\omega_{3/2} = \lim_{n \to \infty} m_n (2/3)^n \approx 1.6222705$, and upgrades non-automaticity to non-$k$-regularity for every $k \ge 2$.
+
+\begin{corollary}[Sharp Dichotomy for the Floor Map $m_{n+1} = \floor{q m_n / p}$]\label{cor:floor}
+Let $2 \le p < q$ be integers with $p \nmid q$ (equivalently, $p, q \in \ZZ_{>0}$ with $p < q$ and $p \nmid q$). For $m_0 \in \ZZ$, define $m_{n+1} := \floor{q m_n / p}$ and $d_n := p m_{n+1} - q m_n \in \{-(p-1), \dots, 0\}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $0 \le m_0 \le \frac{p-1}{q-p}$, then $m_n \equiv m_0$ is a fixed point, $d_n \equiv -(q-p)m_0$ is constant, and $K = 0$.
+\item For every other integer $m_0 \in \ZZ$ (in particular, every $m_0 > \frac{p-1}{q-p}$ and every $m_0 \le -1$), one has $K \neq 0$, and $(d_n)_{n \ge 0}$ is not $k$-regular (hence not $k$-automatic) for any integer $k \ge 2$.
+\end{enumerate}
+\end{corollary}
+
+Note that in Corollary~\ref{cor:floor}(ii) when $m_0 > \frac{p-1}{q-p}$, both $G_\ell(p/q) = -q m_0 < 0$ and $G_\infty(p/q) = q(K - m_0) < 0$ share the same sign, yet remain strictly distinct ($K > 0$), illustrating that Theorem~\ref{thm:pq-affine} operates strictly beyond sign-comparison arguments.
+
+Finally, we apply dual-place value-rigidity and our $k$-kernel partial-sum lemma (Lemma~\ref{lem:A}) to generalized compressed Collatz maps. Let $q \ge 3$ and $b \in \ZZ$ be \emph{odd} integers (in particular, $b \neq 0$), and define $T_{q,b} : \ZZ \to \ZZ$ by
+\begin{equation}\label{eq:Tqb}
+T_{q,b}(m) := \begin{cases}
+m/2 & \text{if } m \equiv 0 \pmod{2}, \\
+(qm + b)/2 & \text{if } m \equiv 1 \pmod{2}.
+\end{cases}
+\end{equation}
+For $m_0 \in \ZZ$, let $m_{n+1} := T_{q,b}(m_n)$, let $\omega_n := m_n \bmod 2 \in \{0, 1\}$ be the parity word, and let $S(n) := \sum_{j=0}^{n-1} \omega_j$ be the odd-step count.
+
+\begin{theorem}[Supercritical Bounded-Discrepancy Rigidity for Generalized Collatz Maps]\label{thm:collatz}
+Let $q \ge 3$ and $b \in \ZZ$ be odd integers, and let $(m_n)_{n \ge 0}$ be an orbit of $T_{q,b}$ with parity word $(\omega_n)_{n \ge 0}$ and odd-step count $S(n) = \sum_{j=0}^{n-1} \omega_j$. Suppose there exist integers $1 \le a \le L$ and $E \in \NN$ such that:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Supercriticality:} $2^L < q^a$ (equivalently, $\alpha := 2^L / q^a \in (0, 1)$, i.e., rational odd-step density $a/L > \log 2 / \log q$);
+\item \emph{Bounded discrepancy:} $|S(Ln) - a n| \le E$ for all $n \ge 0$ (equivalently, $|S(N) - \frac{a}{L} N| = O(1)$);
+\item \emph{$k$-automaticity:} $(\omega_n)_{n \ge 0}$ is $k$-automatic for some integer $k \ge 2$.
+\end{enumerate}
+Then:
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For any odd $b \in \ZZ$ (including $3n-1$, $5n-1$, and $3n+1$ on $\ZZ_{<0}$), the orbit $(m_n)_{n \ge 0}$ is uniformly bounded and eventually periodic; in particular, no divergent or aperiodic orbit satisfies \textup{(1)}--\textup{(3)}.
+\item If $m_0 b > 0$ (including $3n+1$ and $5n+1$ on $\ZZ_{>0}$), no orbit satisfies \textup{(1)}--\textup{(3)} at all (neither divergent nor periodic).
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Scope of Theorem~\ref{thm:collatz}]\label{rem:collatz-scope}
+Theorem~\ref{thm:collatz} should be read soberly as a sharp rigidity theorem for \emph{bounded-discrepancy $k$-automatic} supercritical orbits. For $T_{5,1}$ ($5n+1$), the critical density $\log 2 / \log 5 \approx 0.43068 < 1/2$ makes generic orbits supercritical, yet generic divergent orbits of $5n+1$---as well as any hypothetical divergent orbit of $3n+1$---are heuristically expected to exhibit diffusive $\Omega(\sqrt{n})$ odd-step discrepancy rather than $O(1)$ discrepancy. By shift invariance of $k$-automaticity, Theorem~\ref{thm:collatz} applies identically to any orbit whose tail eventually satisfies (1)--(3), and the same proof extends verbatim to any divisor $p \ge 2$ coprime to $q$ via any prime $\ell \mid p$.
+\end{remark}
+
+\subsection{Organization and Authorship Disclosure}\label{subsec:org}
+Section~\ref{sec:lifting} gives the complete self-contained proof of Theorem~\ref{thm:lifting} and Corollary~\ref{cor:descent}. Section~\ref{sec:dual-place} proves Theorem~\ref{thm:dual-place} and Corollary~\ref{cor:multi}. Section~\ref{sec:automata} develops the choice-free $k$-kernel partial-sum lemma (Lemma~\ref{lem:A}), the $k$-regular Mahler and universal dual-place convergence lemma (Lemma~\ref{lem:B}), and arithmetic-progression closure (Lemma~\ref{lem:ap-closure}). Section~\ref{sec:applications} proves Theorem~\ref{thm:pq-affine}, Corollaries~\ref{cor:rounding}--\ref{cor:floor}, and Theorem~\ref{thm:collatz}. Section~\ref{sec:controls} presents five non-tautological numerical litmus controls executed in exact rational, $2$-adic, and high-precision arithmetic. Section~\ref{sec:lean} documents the companion Lean~4 formalization and states its exact verification boundary.
+
+In the interest of full scientific transparency, we note that the mathematical proofs, numerical verification suite, Lean~4 formalization, and manuscript text were predominantly developed by Gemini~4 Neon under human direction by \texttt{FWB1997}.
+
+%======================================================================
+\section{Proof of Theorem~\ref{thm:lifting} and Corollary~\ref{cor:descent}}\label{sec:lifting}
+%======================================================================
+
+\subsection{Proof of Corollary~\ref{cor:descent} from Theorem~\ref{thm:lifting}}\label{subsec:descent}
+\begin{proof}[Proof of Corollary~\ref{cor:descent}]
+Let $\overline{L}(z, \bfX) \in \Qbar[z, \bfX]$ be given by Theorem~\ref{thm:lifting}. Its finitely many coefficients span a finite-dimensional $K_f$-subspace $V \subset \Qbar$ containing $1$. Extend $\{1\}$ to a $K_f$-basis $\{1 = \theta_1, \theta_2, \dots, \theta_s\}$ of $V$ and write uniquely
+\[
+\overline{L}(z, \bfX) = \sum_{t=1}^s \theta_t \overline{L}_t(z, \bfX), \qquad \overline{L}_t \in K_f[z, \bfX] \text{ linear in } \bfX.
+\]
+For every $N \ge 0$, equating the coefficient of $z^N$ in $\overline{L}(z, \bff(z)) = 0$ gives
+\[
+\sum_{t=1}^s \theta_t \bigl([z^N]\overline{L}_t(z, \bff(z))\bigr) = 0.
+\]
+Since $\bff(z) \in K_f[[z]]^m$, each $[z^N]\overline{L}_t(z, \bff(z))$ lies in $K_f$; $K_f$-linear independence of $\theta_1, \dots, \theta_s$ forces $\overline{L}_1(z, \bff(z)) = 0$ in $K_f[[z]]$. Likewise, since $\alpha \in K_f$ and $L \in K_f[\bfX]$, evaluating at $z = \alpha$ gives $\sum_{t=1}^s \theta_t \overline{L}_t(\alpha, \bfX) = \theta_1 L(\bfX)$, whence $\overline{L}_1(\alpha, \bfX) = L(\bfX)$.
+\end{proof}
+
+\subsection{Denominators, Iterated System, and Fixed Coefficient Field}\label{subsec:denominators}
+We now begin the proof of Theorem~\ref{thm:lifting}. Let $b(z) \in \Qbar[z] \setminus \{0\}$ be the monic least common multiple of the denominators of the entries of $A(z)$ (each written in lowest terms), so that $B(z) := b(z) A(z) \in M_m(\Qbar[z])$. The zeros of $b(z)$ are precisely the poles of the entries of $A(z)$; hence by regularity of $\alpha$,
+\[
+b(\alpha^{k^n}) \neq 0 \qquad \forall n \ge 0.
+\]
+The system reads $b(z)\bff(z) = B(z)\bff(z^k)$ in $\Qbar[[z]]^m$. For every $z \in D_p(0, \min(R, 1))$, we have $|z^k|_p < |z|_p < R$, so termwise evaluation in $\Cp$ yields $b(z)\bff_p(z) = B(z)\bff_p(z^k)$. Setting $A_0(z) := I_m$ and
+\[
+A_n(z) := A(z) A(z^k) \cdots A(z^{k^{n-1}}) \in \GL_m(\Qbar(z)) \qquad (n \ge 1),
+\]
+we have $A_{n+\ell}(z) = A_n(z) A_\ell(z^{k^n})$, $\bff(z) = A_n(z)\bff(z^{k^n})$ in $\Qbar((z))^m$, and since $b(\alpha^{k^j}) \neq 0$ for all $j \ge 0$,
+\begin{equation}\label{eq:iter-eval}
+\bff_p(\alpha) = A_n(\alpha) \bff_p(\alpha^{k^n}) \quad \text{in } \Cp^m, \qquad \forall n \ge 0.
+\end{equation}
+
+\begin{lemma}[Finite Generation of the Coefficient Field of $\bff$]\label{lem:coeff-field}
+There exists a number field $\kk_1 \subset \Qbar$ containing the coefficients of $b(z)$ and $B(z)$ such that $\bff(z) \in \kk_1[[z]]^m$.
+\end{lemma}
+
+\begin{proof}
+Write $b(z) = z^v \tilde{b}(z)$ with $v = \ord_{z=0} b(z) \ge 0$ and $\tilde{b}(z) = \sum_{r=0}^{d_b} \tilde{b}_r z^r$ ($\tilde{b}_0 \neq 0$), $B(z) = \sum_{r=0}^{d_B} B_r z^r$, and $\bff(z) = \sum_{s=0}^\infty \bfc_s z^s$ ($\bfc_s \in \Qbar^m$). Let $\kk_A \subset \Qbar$ be the number field generated over $\QQ$ by the coefficients of $b(z)$ and of all entries of $B(z)$. Put $s_0 := \floor{v / (k-1)} \ge 0$ and let $\kk_1 := \kk_A(\{\text{coordinates of } \bfc_s : 0 \le s \le s_0\})$. We prove $\bfc_s \in \kk_1^m$ by strong induction on $s \ge 0$. The cases $0 \le s \le s_0$ hold by definition. For $s > s_0$, equating $[z^{s+v}]$ in $z^v \tilde{b}(z)\bff(z) = B(z)\bff(z^k)$ gives
+\[
+\tilde{b}_0 \bfc_s + \sum_{r=1}^{\min(d_b, s)} \tilde{b}_r \bfc_{s-r} = \sum_{\substack{0 \le r \le d_B,\; \ell \ge 0 \\ r + k\ell = s + v}} B_r \bfc_\ell.
+\]
+Since $s \ge \floor{v/(k-1)} + 1 > v/(k-1)$, we have $(k-1)s > v$, i.e., $s + v < ks$. Thus every $\ell$ in the right-hand sum satisfies $k\ell = s + v - r \le s + v < ks$, so $\ell < s$, and every index in the left-hand sum also satisfies $s - r < s$. Because $\tilde{b}_0 \in \kk_A^\times \subset \kk_1^\times$, solving for $\bfc_s$ yields $\bfc_s \in \kk_1^m$.
+\end{proof}
+
+\subsection{Relation Ideal, Eventual Linearity, Doubling, and Left Multiplication}\label{subsec:ideal}
+Let $\bfY = (y_{i,j})_{1 \le i,j \le m}$ be a matrix of $m^2$ indeterminates. For a field $\KK$ and integers $\delta_1, \delta_2 \ge 0$, let $\KK[\bfY]_{\delta_1}$ denote the space of polynomials of degree at most $\delta_1$ in each variable $y_{i,j}$ separately, and let $\KK[\bfY, z]_{\delta_1, \delta_2}$ denote the space of polynomials in $\KK[\bfY, z]$ of degree at most $\delta_1$ in each $y_{i,j}$ and at most $\delta_2$ in $z$. For $\bfnu = (\nu_{i,j}) \in M_m(\ZZ_{\ge 0})$, write $\bfY^{\bfnu} := \prod_{i,j} y_{i,j}^{\nu_{i,j}}$ and $|\bfnu| := \sum_{i,j} \nu_{i,j}$.
+
+Since $0 < |\alpha|_p < 1$ and $k \ge 2$, the sequence $|\alpha^{k^n}|_p = |\alpha|_p^{k^n}$ strictly decreases to $0$, so the points $\alpha^{k^n}$ ($n \ge 0$) are pairwise distinct. Consequently, any nonzero polynomial in $\Qbar[z]$ vanishes at $\alpha^{k^n}$ for only finitely many $n$; in particular, every $P \in \Qbar(z)[\bfY]$ is well-defined at $(A_n(\alpha), \alpha^{k^n})$ for all sufficiently large $n$. Define
+\[
+\calI := \bigl\{P \in \Qbar(z)[\bfY] : P(A_n(\alpha), \alpha^{k^n}) = 0 \text{ for all } n \gg 1\bigr\}.
+\]
+
+\begin{lemma}[Ideal Structure]\label{lem:ideal}
+\leavevmode
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\calI$ is a proper radical ideal of $\Qbar(z)[\bfY]$.
+\item $\Qbar[z] \cap \calI = \{0\}$, and $\det \bfY \notin \calI$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) If $P_1, P_2 \in \calI$ and $Q \in \Qbar(z)[\bfY]$, then for $n \gg 1$ all three are well-defined at $(A_n(\alpha), \alpha^{k^n})$ and $P_1, P_2$ vanish there, whence $P_1 + P_2 \in \calI$ and $Q P_1 \in \calI$. If $P^r \in \calI$ ($r \ge 1$), then $P(A_n(\alpha), \alpha^{k^n})^r = 0$ forces $P(A_n(\alpha), \alpha^{k^n}) = 0$ for $n \gg 1$, so $P \in \calI$.
+
+(ii) Any nonzero $q(z) \in \Qbar[z]$ has finitely many roots, so $q(\alpha^{k^n}) \neq 0$ for $n \gg 1$, hence $q \notin \calI$ (in particular $1 \notin \calI$, so $\calI$ is proper). By regularity of $\alpha$, $\det A_n(\alpha) = \prod_{j=0}^{n-1} \det A(\alpha^{k^j}) \neq 0$ for all $n \ge 0$, so $\det \bfY \notin \calI$.
+\end{proof}
+
+For integers $\delta_1, \delta_2 \ge 0$, set $\calI(\delta_1, \delta_2) := \calI \cap \Qbar[\bfY, z]_{\delta_1, \delta_2}$ and
+\[
+d(\delta_1, \delta_2) := \dim_{\Qbar}\bigl(\Qbar[\bfY, z]_{\delta_1, \delta_2} / \calI(\delta_1, \delta_2)\bigr).
+\]
+Immediately, $\delta_1 \le \delta_1'$ implies $d(\delta_1, \delta_2) \le d(\delta_1', \delta_2)$, since the inclusion $\Qbar[\bfY, z]_{\delta_1, \delta_2} \hookrightarrow \Qbar[\bfY, z]_{\delta_1', \delta_2}$ induces an injection modulo $\calI$.
+
+\begin{lemma}[Exact Eventual Linearity of $d(\delta_1, \cdot)$]\label{lem:linearity}
+For every integer $\delta_1 \ge 0$, there exist integers $c_1(\delta_1) \ge 1$, $b_1(\delta_1)$, and $N_1(\delta_1) \ge 0$ such that
+\[
+d(\delta_1, \delta_2) = c_1(\delta_1)\delta_2 + b_1(\delta_1) \qquad \forall \delta_2 \ge N_1(\delta_1).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $\calR_{\delta_1} := \bigcup_{\delta_2 \ge 0} \Qbar[\bfY, z]_{\delta_1, \delta_2}$ and consider the $\Qbar[z]$-module $M_{\delta_1} := \calR_{\delta_1} / (\calI \cap \calR_{\delta_1})$. Identifying $V_{\delta_2} := \Qbar[\bfY, z]_{\delta_1, \delta_2} / \calI(\delta_1, \delta_2)$ with its canonical image in $M_{\delta_1}$ gives an ascending chain $V_0 \subset V_1 \subset V_2 \subset \cdots \subset M_{\delta_1}$ with $\dim_{\Qbar} V_{\delta_2} = d(\delta_1, \delta_2)$ and $\bigcup_{\delta_2 \ge 0} V_{\delta_2} = M_{\delta_1}$. Every $P \in \Qbar[\bfY, z]_{\delta_1, \delta_2 + 1}$ decomposes as $P(\bfY, z) = P(\bfY, 0) + z Q(\bfY, z)$ with $P(\bfY, 0), Q(\bfY, z) \in \Qbar[\bfY, z]_{\delta_1, \delta_2}$, so
+\[
+V_{\delta_2 + 1} = V_{\delta_2} + z V_{\delta_2} \qquad \forall \delta_2 \ge 0.
+\]
+Put $\Delta(\delta_2) := d(\delta_1, \delta_2+1) - d(\delta_1, \delta_2) = \dim_{\Qbar}(V_{\delta_2+1}/V_{\delta_2}) \ge 0$. Multiplication by $z$ sends $V_{\delta_2}$ into $V_{\delta_2+1}$ and thus induces a $\Qbar$-linear map
+\[
+\bar{\mu}_z : V_{\delta_2+1}/V_{\delta_2} \longrightarrow V_{\delta_2+2}/V_{\delta_2+1}, \qquad x + V_{\delta_2} \longmapsto z x + V_{\delta_2+1},
+\]
+which is surjective because $V_{\delta_2+2} = V_{\delta_2+1} + z V_{\delta_2+1}$. Hence $\Delta(\delta_2 + 1) \le \Delta(\delta_2)$ for all $\delta_2 \ge 0$. Moreover, $\Delta(\delta_2) \ge 1$ for every $\delta_2 \ge 0$: if $\Delta(\delta_2) = 0$, then $V_{\delta_2+1} = V_{\delta_2}$, so $z V_{\delta_2} \subset V_{\delta_2}$ and by induction $M_{\delta_1} = V_{\delta_2}$ is finite-dimensional over $\Qbar$, contradicting the injectivity of $\Qbar[z] \hookrightarrow M_{\delta_1}$ guaranteed by Lemma~\ref{lem:ideal}(ii). Thus $(\Delta(\delta_2))_{\delta_2 \ge 0}$ is a non-increasing sequence of positive integers, hence eventually equal to a constant $c_1(\delta_1) \ge 1$ for all $\delta_2 \ge N_1(\delta_1)$. Summing gives the desired linear formula.
+\end{proof}
+
+\begin{lemma}[Doubling Bound]\label{lem:doubling}
+For all integers $\delta_1, \delta_2 \ge 0$,
+\[
+d(2\delta_1, \delta_2) \le 2^{m^2} d(\delta_1, \delta_2).
+\]
+Consequently, $d(2^r \delta_1, \delta_2) \le 2^{r m^2} d(\delta_1, \delta_2)$ for every integer $r \ge 0$.
+\end{lemma}
+
+\begin{proof}
+Every integer $a \in \{0, \dots, 2\delta_1\}$ can be written $a = \varepsilon \delta_1 + b$ with $\varepsilon \in \{0, 1\}$ and $b \in \{0, \dots, \delta_1\}$. Letting $e_1(\bfY), \dots, e_{2^{m^2}}(\bfY)$ denote the $2^{m^2}$ monomials of degree at most $1$ in each $y_{i,j}$, every $P \in \Qbar[\bfY, z]_{2\delta_1, \delta_2}$ decomposes as $P(\bfY, z) = \sum_{\ell=1}^{2^{m^2}} e_\ell(\bfY)^{\delta_1} P_\ell(\bfY, z)$ with $P_\ell \in \Qbar[\bfY, z]_{\delta_1, \delta_2}$. Since $P_\ell \in \calI(\delta_1, \delta_2)$ for all $\ell$ implies $P \in \calI(2\delta_1, \delta_2)$, the assignment $(P_\ell \bmod \calI(\delta_1, \delta_2))_{\ell=1}^{2^{m^2}} \mapsto \sum_\ell e_\ell(\bfY)^{\delta_1} P_\ell \bmod \calI(2\delta_1, \delta_2)$ defines a surjective $\Qbar$-linear map from $(\Qbar[\bfY, z]_{\delta_1, \delta_2}/\calI(\delta_1, \delta_2))^{2^{m^2}}$ onto $\Qbar[\bfY, z]_{2\delta_1, \delta_2}/\calI(2\delta_1, \delta_2)$. Iteration gives the second inequality.
+\end{proof}
+
+\begin{lemma}[Column-Wise Degree Bound under Left Multiplication]\label{lem:left-mult}
+For any matrix $M = (M_{i,t}) \in M_m(\Qbar)$ and any $P \in \Qbar[\bfY, z]_{\delta_1, \delta_2}$, one has $P(M\bfY, z) \in \Qbar[\bfY, z]_{m\delta_1, \delta_2}$.
+\end{lemma}
+
+\begin{proof}
+Because $M$ has constant entries, the $z$-degree of $P(M\bfY, z)$ is at most $\delta_2$. For any monomial $\bfY^{\bfnu}$ with $0 \le \nu_{i,j} \le \delta_1$,
+\[
+(M\bfY)^{\bfnu} = \prod_{j=1}^m \left[\prod_{i=1}^m \left(\sum_{t=1}^m M_{i,t} y_{t,j}\right)^{\nu_{i,j}}\right].
+\]
+A fixed variable $y_{t_0, j_0}$ appears only in the $j_0$-th bracket, whose total degree in $y_{1, j_0}, \dots, y_{m, j_0}$ is $\sum_{i=1}^m \nu_{i, j_0} \le m\delta_1$. Thus the degree in each $y_{t_0, j_0}$ is at most $m\delta_1$.
+\end{proof}
+
+\subsection{Relation Matrix and $p$-Adic Analytic Branch at $\xi = \alpha^{k^{n_0}}$}\label{subsec:branch}
+Let $\Omega$ be an algebraic closure of $\Qbar(z)$.
+
+\begin{lemma}[Existence and Mahler Shift Invariance of a Relation Matrix]\label{lem:rel-matrix}
+There exists $\bfphi = (\phi_{i,j}) \in \GL_m(\Omega)$ such that
+\[
+P\bigl(\bfphi A_j(z), z^{k^j}\bigr) = 0 \qquad \forall P \in \calI,\; \forall j \ge 0.
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:ideal} and Hilbert's Nullstellensatz over the algebraically closed field $\Omega$, the zero locus $\calV(\calI) \subset M_m(\Omega)$ is nonempty; if $\det \bfphi = 0$ for all $\bfphi \in \calV(\calI)$, then $\det \bfY \in \sqrt{\calI} = \calI$, contradicting Lemma~\ref{lem:ideal}(ii). Hence there exists $\bfphi \in \GL_m(\Omega) \cap \calV(\calI)$. For any $P \in \calI$ and $j \ge 0$, set $Q(\bfY, z) := P(\bfY A_j(z), z^{k^j}) \in \Qbar(z)[\bfY]$. For all $\ell \gg 1$,
+\[
+Q(A_\ell(\alpha), \alpha^{k^\ell}) = P\bigl(A_\ell(\alpha) A_j(\alpha^{k^\ell}), \alpha^{k^{\ell+j}}\bigr) = P(A_{\ell+j}(\alpha), \alpha^{k^{\ell+j}}) = 0,
+\]
+so $Q \in \calI$, whence $P(\bfphi A_j(z), z^{k^j}) = Q(\bfphi, z) = 0$.
+\end{proof}
+
+Fix such a matrix $\bfphi \in \GL_m(\Omega)$ and set $K := \Qbar(z)(\{\phi_{i,j} : 1 \le i,j \le m\}) \subset \Omega$. Since $\ch(\Qbar(z)) = 0$ and $d := [K : \Qbar(z)] < \infty$, the Primitive Element Theorem yields $\varphi \in K$ with $K = \Qbar(z)(\varphi)$. Clearing denominators in $\Qbar[z]$ if necessary, we assume $\varphi$ is integral over $\Qbar[z]$, so its minimal polynomial over $\Qbar(z)$ is monic in $\Qbar[z][T]$:
+\[
+P(z, T) = T^d + a_{d-1}(z) T^{d-1} + \dots + a_0(z) \in \Qbar[z][T],
+\]
+irreducible in $\Qbar(z)[T]$. Since $\ch(\Qbar(z)) = 0$, $P(z, T)$ is separable in $T$ and its discriminant $\Delta(z) := \Disc_T(P(z, T)) \in \Qbar[z]$ is nonzero.
+
+Since every $\phi_{i,j}$ and $(\det \bfphi)^{-1}$ lie in $K = \Qbar(z)(\varphi)$, there exist nonzero polynomials $q_\phi(z), q_{\det}(z) \in \Qbar[z]$ and polynomials $c_{i,j,r}(z), \tilde{c}_r(z) \in \Qbar[z]$ ($0 \le r \le d-1$) such that
+\begin{equation}\label{eq:phi-repr}
+\phi_{i,j} = \frac{1}{q_\phi(z)} \sum_{r=0}^{d-1} c_{i,j,r}(z) \varphi^r, \qquad (\det \bfphi)^{-1} = \frac{1}{q_{\det}(z)} \sum_{r=0}^{d-1} \tilde{c}_r(z) \varphi^r.
+\end{equation}
+Because the points $\alpha^{k^n}$ ($n \ge 0$) are pairwise distinct while $\Delta(z) q_\phi(z) q_{\det}(z) \not\equiv 0$ has finitely many roots, we fix an integer $n_0 \ge 0$ such that $\xi := \alpha^{k^{n_0}} \in \Qbar^\times$ satisfies
+\[
+\Delta(\xi) \neq 0, \qquad q_\phi(\xi) \neq 0, \qquad q_{\det}(\xi) \neq 0.
+\]
+Note that $0 < |\xi|_p = |\alpha|_p^{k^{n_0}} \le |\alpha|_p < \min(R, 1)$.
+
+Let $\Cp\{\{u\}\}$ denote the ring of power series in $u$ over $\Cp$ with positive $p$-adic radius of convergence, and let $\calO_\xi := \{g(z)/h(z) \in \Qbar(z) : h(\xi) \neq 0\}$ be the localization of $\Qbar[z]$ at $(z - \xi)$.
+
+\begin{lemma}[$p$-Adic Analytic Branch of $\bfphi$ at $\xi$]\label{lem:branch}
+There exist a root $\eta_0 \in \Qbar$ of $P(\xi, T) = 0$, a power series $\tilde{\varphi}(u) = \sum_{n=0}^\infty \eta_n u^n \in \Qbar[[u]] \cap \Cp\{\{u\}\}$ with $\tilde{\varphi}(0) = \eta_0$ and $P(\xi+u, \tilde{\varphi}(u)) = 0$, and an injective ring homomorphism
+\[
+\sigma : \calO_\xi[\varphi] \hookrightarrow \Cp\{\{u\}\}, \qquad z \longmapsto \xi + u, \quad \varphi \longmapsto \tilde{\varphi}(u).
+\]
+Moreover, every entry of $\bfphi$ and $(\det \bfphi)^{-1}$ lies in $\calO_\xi[\varphi]$, so $\bfphi^{\mathrm{an}}(u) := \sigma(\bfphi) \in M_m(\Cp\{\{u\}\})$ satisfies $\bfphi(\xi) := \bfphi^{\mathrm{an}}(0) \in \GL_m(\Qbar)$.
+\end{lemma}
+
+\begin{proof}
+Since $P(\xi, T) \in \Qbar[T]$ is monic of degree $d$ with $\Delta(\xi) \neq 0$, it has a simple root $\eta_0 \in \Qbar$: $P(\xi, \eta_0) = 0$ and $\partial_T P(\xi, \eta_0) \neq 0$. Expanding the polynomial
+\[
+R(u, W) := P(\xi + u, \eta_0 + W) = \sum_{i, j \ge 0} c_{i,j} u^i W^j \in \Qbar[u, W]
+\]
+(a finite sum), we have $c_{0,0} = 0$ and $c_{0,1} = \partial_T P(\xi, \eta_0) \neq 0$. Setting $a_{i,j} := -c_{i,j}/c_{0,1} \in \Qbar$, the equation $R(u, w(u)) = 0$ for $w(u) = \sum_{n=1}^\infty \eta_n u^n \in u\Qbar[[u]]$ is equivalent to
+\[
+\eta_n = a_{n, 0} + \sum_{\substack{i \ge 0,\; j \ge 1 \\ (i,j) \neq (0,1)}} a_{i,j} \sum_{\substack{n_1, \dots, n_j \ge 1 \\ i + n_1 + \dots + n_j = n}} \eta_{n_1} \cdots \eta_{n_j} \qquad (n \ge 1).
+\]
+For $j = 1$ we have $i \ge 1$ so $n_1 = n - i < n$; for $j \ge 2$ each $n_r \le n - (j - 1) \le n - 1 < n$. Hence this recurrence uniquely determines $\eta_n \in \Qbar$ for all $n \ge 1$.
+
+Set $M_0 := \max\bigl(1, \max_{i,j} |a_{i,j}|_p\bigr) \ge 1$. We show $|\eta_n|_p \le M_0^{2n-1}$ for all $n \ge 1$ by strong induction. For $n = 1$, $\eta_1 = a_{1,0}$, so $|\eta_1|_p \le M_0 = M_0^{2(1)-1}$. For $n \ge 2$, assuming $|\eta_r|_p \le M_0^{2r-1}$ for $1 \le r < n$:
+\begin{itemize}
+\item $|a_{n,0}|_p \le M_0 \le M_0^{2n-1}$;
+\item for $j = 1, i \ge 1$: $|a_{i,1} \eta_{n-i}|_p \le M_0 \cdot M_0^{2(n-i)-1} = M_0^{2n - 2i} \le M_0^{2n-1}$;
+\item for $j \ge 2, i \ge 0$: $|a_{i,j} \eta_{n_1} \cdots \eta_{n_j}|_p \le M_0 \prod_{r=1}^j M_0^{2n_r - 1} = M_0^{2n - 2i - j + 1} \le M_0^{2n-1}$ since $2i + j - 1 \ge 1$.
+\end{itemize}
+By the ultrametric triangle inequality, $|\eta_n|_p \le M_0^{2n-1}$ for all $n \ge 1$. Hence $\tilde{\varphi}(u) := \eta_0 + \sum_{n=1}^\infty \eta_n u^n$ converges on $\{u \in \Cp : |u|_p < M_0^{-2}\}$, so $\tilde{\varphi}(u) \in \Cp\{\{u\}\}$ and $P(\xi+u, \tilde{\varphi}(u)) = 0$.
+
+For any $h(z) \in \Qbar[z]$ with $h(\xi) \neq 0$, writing $h(\xi+u) = h(\xi)(1 + \tilde{h}(u))$ with $\tilde{h}(0) = 0$ shows that $h(\xi+u)$ is a unit in $\Cp\{\{u\}\}$ via the geometric series $h(\xi)^{-1}\sum_{s=0}^\infty (-\tilde{h}(u))^s$. Thus $z \mapsto \xi + u$ embeds $\calO_\xi \hookrightarrow \Cp\{\{u\}\}$ and extends to an $\calO_\xi$-algebra homomorphism $\widetilde{\sigma} : \calO_\xi[T] \to \Cp\{\{u\}\}$ sending $T \mapsto \tilde{\varphi}(u)$ with $\widetilde{\sigma}(P(z, T)) = 0$. Because $P(z, T)$ is monic in $T$ and irreducible in $\Qbar(z)[T]$, Euclidean division in $\calO_\xi[T]$ shows $\ker(\calO_\xi[T] \to \calO_\xi[\varphi]) = (P(z, T))$, so $\widetilde{\sigma}$ descends to $\sigma : \calO_\xi[\varphi] \to \Cp\{\{u\}\}$. To check injectivity, if $x \in \calO_\xi[\varphi] \setminus \{0\}$ satisfied $\sigma(x) = 0$, then taking a minimal algebraic relation $\sum_{r=0}^s b_r(z) x^r = 0$ ($b_r \in \Qbar[z]$, $b_0 \not\equiv 0$) and applying $\sigma$ would force $b_0(\xi+u) = 0$ in $\Cp\{\{u\}\}$, contradicting $b_0 \not\equiv 0$.
+
+Finally, $q_\phi(\xi) \neq 0$ and $q_{\det}(\xi) \neq 0$ imply by~\eqref{eq:phi-repr} that all entries of $\bfphi$ and $(\det \bfphi)^{-1}$ lie in $\calO_\xi[\varphi]$. Evaluating $\sigma(\det \bfphi)\sigma((\det \bfphi)^{-1}) = 1$ at $u = 0$ gives $\det(\bfphi(\xi)) \neq 0$, and~\eqref{eq:phi-repr} shows $\bfphi(\xi) \in \GL_m(\Qbar)$.
+\end{proof}
+
+\subsection{Single Fixed Number Field $\kk_0$, $F(\bfY, z)$, and $\bfTheta_n(u)$}\label{subsec:k0}
+Let $\kk_0 \subset \Qbar$ be the number field generated over $\kk_1$ (Lemma~\ref{lem:coeff-field}) by $\alpha$, $\tau_1, \dots, \tau_m$, and all entries of $\bfphi(\xi)$. Crucially, $\kk_0$ is a \emph{single fixed number field} independent of all auxiliary parameters $\delta_1, \delta_2, n$ below. Set
+\[
+M := A_{n_0}(\alpha) \bfphi(\xi)^{-1} \in \GL_m(\kk_0).
+\]
+
+\begin{lemma}[$\kk_0$-Structure of $\calI(\delta_1, \delta_2)$]\label{lem:k0-struct}
+For all $\delta_1, \delta_2 \ge 0$, putting $\calI_{\kk_0}(\delta_1, \delta_2) := \calI \cap \kk_0[\bfY, z]_{\delta_1, \delta_2}$, we have $\calI(\delta_1, \delta_2) = \calI_{\kk_0}(\delta_1, \delta_2) \otimes_{\kk_0} \Qbar$. Consequently, any $\kk_0$-linear complement $\calI_{\kk_0}^\perp(\delta_1, \delta_2)$ of $\calI_{\kk_0}(\delta_1, \delta_2)$ in $\kk_0[\bfY, z]_{\delta_1, \delta_2}$ satisfies
+\[
+\dim_{\kk_0} \calI_{\kk_0}^\perp(\delta_1, \delta_2) = \dim_{\kk_0}\bigl(\kk_0[\bfY, z]_{\delta_1, \delta_2} / \calI_{\kk_0}(\delta_1, \delta_2)\bigr) = d(\delta_1, \delta_2).
+\]
+\end{lemma}
+
+\begin{proof}
+For each $N \ge 0$, set $W_N := \{P \in \kk_0[\bfY, z]_{\delta_1, \delta_2} : P(A_n(\alpha), \alpha^{k^n}) = 0 \text{ for all } n \ge N\}$. Because all entries of $A_n(\alpha)$ and $\alpha^{k^n}$ lie in $\kk_0$ for all $n \ge 0$, the vanishing conditions are $\kk_0$-linear equations, so $W_N \otimes_{\kk_0} \Qbar = \{P \in \Qbar[\bfY, z]_{\delta_1, \delta_2} : P(A_n(\alpha), \alpha^{k^n}) = 0 \text{ for all } n \ge N\}$. Since $\dim_{\kk_0} \kk_0[\bfY, z]_{\delta_1, \delta_2} < \infty$, the chain $W_0 \subset W_1 \subset \cdots$ stabilizes at some $N_0$, yielding $\calI_{\kk_0}(\delta_1, \delta_2) = W_{N_0}$ and $\calI(\delta_1, \delta_2) = W_{N_0} \otimes_{\kk_0} \Qbar$.
+\end{proof}
+
+Define the linear form in $\bfY$:
+\[
+F(\bfY, z) := \bftau \bfY \bff(z) = \sum_{a, b = 1}^m \tau_a f_b(z) y_{a,b} \in \kk_0[\bfY][[z]].
+\]
+By~\eqref{eq:iter-eval} and $L(\bff_p(\alpha)) = 0$, we have for every $n \ge 0$:
+\begin{equation}\label{eq:F-vanish}
+F(A_n(\alpha), \alpha^{k^n}) = \bftau A_n(\alpha) \bff_p(\alpha^{k^n}) = \bftau \bff_p(\alpha) = 0 \quad \text{in } \Cp.
+\end{equation}
+
+For any $g(z) = \sum_{s=0}^\infty g_s z^s \in \Qbar[[z]]$ converging on $D_p(0, R)$ and any $\zeta \in D_p(0, R)$, fix $|\zeta|_p < r_1 < R$ so $|g_s|_p \le C r_1^{-s}$. Since $|\binom{s}{t}|_p \le 1$, each $b_t := \sum_{s=t}^\infty \binom{s}{t} g_s \zeta^{s-t}$ converges in $\Cp$ with $|b_t|_p \le C r_1^{-t}$, and for $|u|_p < r_1$ the double family $\binom{s}{t} g_s \zeta^{s-t} u^t$ tends to $0$ as $(s, t) \to \infty$; hence the Taylor re-expansion
+\[
+g_\zeta(u) := \sum_{t=0}^\infty b_t u^t \in \Cp\{\{u\}\}
+\]
+converges on $|u|_p < R$ and satisfies $g_\zeta(u) = g_p(\zeta + u)$ for all $|u|_p < R$.
+
+Applying this at $\zeta = \xi$ (with $|\xi|_p < \min(R, 1)$), the identity $b(z)\bff(z) = B(z)\bff(z^k)$ yields $b(\xi+u)\bff_\xi(u) = B(\xi+u)\bff_{\xi^k}((\xi+u)^k - \xi^k)$ in $\Cp\{\{u\}\}^m$, which we abbreviate as $\bff_p(\xi+u) = A(\xi+u)\bff_p((\xi+u)^k)$ in $\Cp\{\{u\}\}^m$ (since $b(\xi) \neq 0$ makes $b(\xi+u)$ a unit in $\Cp\{\{u\}\}$). Iterating gives, for every $n \ge n_0$,
+\begin{equation}\label{eq:local-iter}
+\bff_p(\xi + u) = A_{n - n_0}(\xi + u) \bff_p\bigl((\xi + u)^{k^{n - n_0}}\bigr) \quad \text{in } \Cp\{\{u\}\}^m.
+\end{equation}
+Since $\alpha$ is regular, every entry of $A_{n - n_0}(z)$ lies in $\calO_\xi$. For $n \ge n_0$, set
+\[
+\bfTheta_n(u) := \sigma\bigl(M \bfphi A_{n - n_0}(z)\bigr) = M \bfphi^{\mathrm{an}}(u) A_{n - n_0}(\xi + u) \in M_m(\Cp\{\{u\}\}).
+\]
+Then $\bfTheta_n(0) = M \bfphi(\xi) A_{n - n_0}(\xi) = A_{n_0}(\alpha) A_{n - n_0}(\alpha^{k^{n_0}}) = A_n(\alpha)$, and by~\eqref{eq:local-iter},
+\begin{equation}\label{eq:F-invariance}
+F\bigl(\bfTheta_n(u), (\xi + u)^{k^{n - n_0}}\bigr) = \bftau M \bfphi^{\mathrm{an}}(u) A_{n-n_0}(\xi+u) \bff_p\bigl((\xi+u)^{k^{n-n_0}}\bigr) = F\bigl(\bfTheta_{n_0}(u), \xi + u\bigr)
+\end{equation}
+in $\Cp\{\{u\}\}$.
+
+\subsection{The Key Lemma}\label{subsec:key-lemma}
+
+\begin{lemma}[Key Lemma]\label{lem:key}
+One has $F(\bfTheta_{n_0}(u), \xi + u) = 0$ in $\Cp\{\{u\}\}$.
+\end{lemma}
+
+We argue by contradiction, assuming $F(\bfTheta_{n_0}(u), \xi + u) \neq 0$ in $\Cp\{\{u\}\}$, via four steps: \textbf{(AF)}, \textbf{(UB)}, \textbf{(NV)}, and \textbf{(LB)}.
+
+\subsubsection*{Step (AF): Auxiliary Function over $\kk_0$}
+Set $r := \ceil{\log_2(m + 1)} \ge 1$ and $K_m := 2^{r m^2} \ge 2$. For any $E(\bfY, z) = \sum_{\lambda=0}^\infty e_\lambda(\bfY) z^\lambda \in \kk_0[\bfY][[z]]$ and integer $T \ge 1$, denote its order-$T$ truncation in $z$ by $E_T(\bfY, z) := \sum_{\lambda=0}^{T-1} e_\lambda(\bfY) z^\lambda \in \kk_0[\bfY, z]$.
+
+\begin{lemma}[Auxiliary Function]\label{lem:aux}
+For every integer $\delta_1 \ge 1$ and every integer $\delta_2 \gg \delta_1$, setting $T := \floor{\frac{\delta_1 \delta_2}{4 K_m}} \ge 1$, there exist polynomials $P_0, \dots, P_{\delta_1} \in \calI_{\kk_0}^\perp(\delta_1, \delta_2)$, not all zero, such that
+\[
+E(\bfY, z) := \sum_{j=0}^{\delta_1} P_j(\bfY, z) F(\bfY, z)^j \in \kk_0[\bfY]_{2\delta_1}[[z]]
+\]
+satisfies $\widehat{E}_T(\bfY, z) := E_T(M\bfY, z) \in \calI_{\kk_0}((m+1)\delta_1, T-1)$, and consequently
+\begin{equation}\label{eq:ET-vanish}
+E_T\bigl(\bfTheta_n(u), (\xi + u)^{k^{n - n_0}}\bigr) = 0 \quad \text{in } \Cp\{\{u\}\}, \qquad \forall n \ge n_0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Given $(P_0, \dots, P_{\delta_1}) \in (\calI_{\kk_0}^\perp(\delta_1, \delta_2))^{\delta_1 + 1}$, define $E(\bfY, z) := \sum_{j=0}^{\delta_1} P_j(\bfY, z) F(\bfY, z)^j$. Substituting $\bfY \mapsto M\bfY$ \emph{before} truncating in $z$ gives
+\[
+\widehat{E}(\bfY, z) := E(M\bfY, z) = \sum_{j=0}^{\delta_1} P_j(M\bfY, z) F(M\bfY, z)^j \in \kk_0[\bfY][[z]].
+\]
+By Lemma~\ref{lem:left-mult}, each $P_j(M\bfY, z)$ lies in $\kk_0[\bfY, z]_{m\delta_1, \delta_2}$ (degree at most $m\delta_1$ in each $y_{a,b}$). Meanwhile, $F(M\bfY, z) = (\bftau M)\bfY \bff(z)$ remains linear (total degree $1$) in $\bfY$, so $F(M\bfY, z)^j$ has total degree at most $j \le \delta_1$ in $\bfY$ and hence degree at most $\delta_1$ in each $y_{a,b}$. Thus every $z$-coefficient of $\widehat{E}(\bfY, z)$ has degree at most $m\delta_1 + \delta_1 = (m+1)\delta_1$ in each $y_{a,b}$ (while $E(\bfY, z) \in \kk_0[\bfY]_{2\delta_1}[[z]]$ directly). Since $M \in \GL_m(\kk_0)$ is independent of $z$, substituting $\bfY \mapsto M\bfY$ commutes with $z$-truncation at order $T$, yielding
+\[
+\widehat{E}_T(\bfY, z) = E_T(M\bfY, z) \in \kk_0[\bfY, z]_{(m+1)\delta_1, T-1}.
+\]
+
+Consider the $\kk_0$-linear map
+\begin{align*}
+\Phi : \bigl(\calI_{\kk_0}^\perp(\delta_1, \delta_2)\bigr)^{\delta_1 + 1} &\longrightarrow \kk_0[\bfY, z]_{(m+1)\delta_1, T-1} / \calI_{\kk_0}((m+1)\delta_1, T-1), \\
+(P_0, \dots, P_{\delta_1}) &\longmapsto \widehat{E}_T \bmod \calI_{\kk_0}.
+\end{align*}
+By Lemmas~\ref{lem:k0-struct} and~\ref{lem:linearity}, for $\delta_2 \gg \delta_1$ (making both $\delta_2$ and $T - 1$ sufficiently large relative to $\delta_1$, with $T \ge 1$),
+\[
+d(\delta_1, \delta_2) \ge \frac{1}{2} c_1(\delta_1) \delta_2, \qquad d(\delta_1, T - 1) \le 2 c_1(\delta_1) T.
+\]
+By monotonicity and Lemma~\ref{lem:doubling} (using $m + 1 \le 2^r$),
+\[
+d\bigl((m+1)\delta_1, T - 1\bigr) \le d(2^r \delta_1, T - 1) \le 2^{r m^2} d(\delta_1, T - 1) = K_m d(\delta_1, T - 1) \le 2 K_m c_1(\delta_1) T.
+\]
+Since $T \le \frac{\delta_1 \delta_2}{4 K_m}$ and $c_1(\delta_1) \ge 1$,
+\begin{align*}
+\dim_{\kk_0}(\operatorname{codomain}(\Phi)) &\le \frac{1}{2} c_1(\delta_1) \delta_1 \delta_2 < \frac{1}{2} c_1(\delta_1)(\delta_1 + 1)\delta_2 \\
+&\le (\delta_1 + 1) d(\delta_1, \delta_2) = \dim_{\kk_0}(\operatorname{domain}(\Phi)).
+\end{align*}
+Hence $\ker(\Phi) \neq \{0\}$, providing $(P_0, \dots, P_{\delta_1}) \neq 0$ with $\widehat{E}_T \in \calI_{\kk_0}((m+1)\delta_1, T-1) \subset \calI$. By Lemma~\ref{lem:rel-matrix}, $\widehat{E}_T(\bfphi A_{n-n_0}(z), z^{k^{n-n_0}}) = 0$ in $K$ for all $n \ge n_0$. Since all entries of $\bfphi A_{n-n_0}(z)$ lie in $\calO_\xi[\varphi]$, applying $\sigma : \calO_\xi[\varphi] \to \Cp\{\{u\}\}$ yields $E_T(\bfTheta_n(u), (\xi+u)^{k^{n-n_0}}) = \widehat{E}_T(\bfphi^{\mathrm{an}}(u) A_{n-n_0}(\xi+u), (\xi+u)^{k^{n-n_0}}) = 0$ in $\Cp\{\{u\}\}$.
+\end{proof}
+
+Let $v_0 \in \{0, \dots, \delta_1\}$ be the least index with $P_{v_0} \neq 0$, and set
+\[
+\frE(\bfY, z) := \sum_{j=v_0}^{\delta_1} P_j(\bfY, z) F(\bfY, z)^{j - v_0} \in \kk_0[\bfY][[z]],
+\]
+so that $\frE(\bfY, z) F(\bfY, z)^{v_0} = E(\bfY, z)$.
+
+\subsubsection*{Step (UB): Single-Disk $p$-Adic Gauss Norm Upper Bound}
+For any $\rho > 0$, consider the ultrametric Banach algebra
+\[
+\calA_\rho := \left\{g(u) = \sum_{s=0}^\infty g_s u^s \in \Cp[[u]] : \lim_{s \to \infty} |g_s|_p \rho^s = 0\right\}, \qquad \|g\|_\rho := \sup_{s \ge 0} |g_s|_p \rho^s.
+\]
+We use four elementary properties of $\|\cdot\|_\rho$:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\|g_1 + g_2\|_\rho \le \max(\|g_1\|_\rho, \|g_2\|_\rho)$ and $\|g_1 g_2\|_\rho \le \|g_1\|_\rho \|g_2\|_\rho$.
+\item \emph{Cauchy bound:} $|g_s|_p \le \rho^{-s} \|g\|_\rho$ for all $s \ge 0$.
+\item \emph{Neumann inversion:} if $h \in \calA_\rho$ has $\|h\|_\rho < 1$, then $(1 + h)^{-1} = \sum_{t=0}^\infty (-1)^t h^t \in \calA_\rho$ with $\|(1 + h)^{-1}\|_\rho \le 1$.
+\item \emph{Powers of $\xi + u$ for $0 < \rho < |\xi|_p$:} since $|\binom{s}{t}|_p \le 1$ and $\rho < |\xi|_p$, every integer $s \ge 0$ satisfies
+\[
+\|(\xi + u)^s\|_\rho = \max_{0 \le t \le s} \left|\binom{s}{t}\right|_p |\xi|_p^{s-t} \rho^t = |\xi|_p^s,
+\]
+and $\|(\xi + u)^s - \xi^s\|_\rho \le |\xi|_p^{s-1} \rho < |\xi|_p^s$ ($s \ge 1$). Writing $(\xi+u)^s = \xi^s(1 + \xi^{-s}((\xi+u)^s - \xi^s))$ and applying~(3) gives $(\xi+u)^{-s} \in \calA_\rho$ with
+\begin{equation}\label{eq:inv-pow}
+\|(\xi + u)^{-s}\|_\rho \le |\xi|_p^{-s} \qquad \forall s \ge 0.
+\end{equation}
+\end{enumerate}
+For a matrix $W = (w_{a,b}) \in M_m(\calA_\rho)$, set $\|W\|_\rho := \max_{a,b} \|w_{a,b}\|_\rho$; by the ultrametric triangle inequality, $\|W_1 W_2\|_\rho \le \|W_1\|_\rho \|W_2\|_\rho$.
+
+Fix a real radius $r_1$ with $|\xi|_p < r_1 < \min(R, 1)$. Observe that for \emph{any} $0 < \rho < |\xi|_p$ and any $n \ge n_0$, we have $\|(\xi + u)^{k^{n-n_0}}\|_\rho = |\xi|_p^{k^{n-n_0}} \le |\xi|_p < r_1$. Hence for every $g(z) = \sum_{s=0}^\infty g_s z^s \in \calA_{r_1}$,
+\[
+\|g_s (\xi + u)^{s k^{n-n_0}}\|_\rho = |g_s|_p |\xi|_p^{s k^{n-n_0}} \le |g_s|_p r_1^s \left(\frac{|\xi|_p^{k^{n-n_0}}}{r_1}\right)^s \longrightarrow 0 \quad (s \to \infty),
+\]
+and the substitution $g(z) \mapsto g((\xi+u)^{k^{n-n_0}}) := \sum_{s=0}^\infty g_s (\xi + u)^{s k^{n-n_0}}$ is a continuous (in fact norm-contracting) Banach-algebra homomorphism $\calA_{r_1} \to \calA_\rho$ that agrees with Taylor re-expansion at $\xi^{k^{n-n_0}}$. Since every entry of $\bff(z)$ converges on $D_p(0, R)$ and therefore lies in $\calA_{r_1}$, this homomorphism directly justifies~\eqref{eq:F-invariance}, the decomposition $E = E_T + G$, and the factorization~\eqref{eq:factor-Arho} below inside $\calA_\rho$.
+
+Recall $b(z) = z^v \tilde{b}(z)$ with $\tilde{b}(z) = c_0 + \sum_{r=1}^{d_b} c_r z^r \in \kk_0[z]$, $c_0 \neq 0$, and $B(z) = \sum_{r=0}^{d_B} B_r z^r \in M_m(\kk_0[z])$.
+\begin{itemize}
+\item Since $|\xi|_p < 1$ and $k \ge 2$, choose $j_1 \ge 0$ such that $\max_{1 \le r \le d_b} |c_r/c_0|_p |\xi|_p^{r k^j} < 1$ for all $j \ge j_1$. Then for any $\rho \in (0, |\xi|_p)$ and $j \ge j_1$, writing $\tilde{b}((\xi+u)^{k^j}) = c_0(1 + h_j(u))$ gives $\|h_j\|_\rho < 1$, whence $\tilde{b}((\xi+u)^{k^j})^{-1} \in \calA_\rho$ with $\|\tilde{b}((\xi+u)^{k^j})^{-1}\|_\rho \le |c_0|_p^{-1}$.
+\item For each $0 \le j < j_1$, regularity gives $\tilde{b}(\xi^{k^j}) \neq 0$, so $\tilde{b}((\xi+u)^{k^j}) = \tilde{b}(\xi^{k^j})(1 + \tilde{h}_j(u))$ with $\tilde{h}_j(0) = 0$. Likewise, $q_\phi(\xi+u) = q_\phi(\xi)(1 + \tilde{q}(u))$ with $\tilde{q}(0) = 0$.
+\item Fix a \emph{single radius} $\rho > 0$ (independent of $\delta_1, \delta_2, n$) such that $0 < \rho < \min(|\xi|_p, M_0^{-2})$ (so $\tilde{\varphi}(u) \in \calA_\rho$ by Lemma~\ref{lem:branch}), $\|\tilde{q}\|_\rho < 1$ (so $\bfphi^{\mathrm{an}}(u), \bfTheta_{n_0}(u) \in M_m(\calA_\rho)$), and $\|\tilde{h}_j\|_\rho < 1$ for all $0 \le j < j_1$.
+\end{itemize}
+Putting $C_{\tilde{b}} := \max\bigl(|c_0|_p^{-1}, \max_{0 \le j < j_1} |\tilde{b}(\xi^{k^j})|_p^{-1}\bigr)$ and $C_B := \max_{0 \le r \le d_B} \max_{a,b} |(B_r)_{a,b}|_p$, we obtain for all $j \ge 0$ (using $|\xi|_p < 1$ and~\eqref{eq:inv-pow}):
+\[
+\bigl\|A\bigl((\xi+u)^{k^j}\bigr)\bigr\|_\rho \le |\xi|_p^{-v k^j} C_{\tilde{b}} C_B \le C_A^{k^j}, \qquad C_A := \max(1, C_{\tilde{b}} C_B) |\xi|_p^{-v} \ge 1.
+\]
+With $C_0 := \max(1, \|\bfTheta_{n_0}\|_\rho)$ and $C_1 := C_0 C_A^{1/(k-1)} \ge 1$ (both independent of $\delta_1, \delta_2, n$), since $\bfTheta_n(u) = \bfTheta_{n_0}(u) \prod_{j=0}^{n-n_0-1} A((\xi+u)^{k^j})$ and $\sum_{j=0}^{n-n_0-1} k^j < k^{n-n_0}/(k-1)$, submultiplicativity yields
+\begin{equation}\label{eq:Theta-bound}
+\|\bfTheta_n\|_\rho \le C_0 C_A^{\sum_{j=0}^{n-n_0-1} k^j} \le C_1^{k^{n-n_0}} \qquad \forall n \ge n_0.
+\end{equation}
+
+Set $G(\bfY, z) := E(\bfY, z) - E_T(\bfY, z) \in \kk_0[\bfY]_{2\delta_1}[[z]]$. Enumerating the $s := (2\delta_1 + 1)^{m^2}$ exponent matrices $\bfnu_1, \dots, \bfnu_s \in M_m(\{0, \dots, 2\delta_1\})$, write
+\[
+G(\bfY, z) = \sum_{i=1}^s G_i(z) \bfY^{\bfnu_i}, \qquad G_i(z) = \sum_{\lambda = T}^\infty g_{\lambda, i} z^\lambda \in \kk_0[[z]] \cap \calA_{r_1}.
+\]
+Let $\gamma_1(\delta_1, \delta_2) := \max_{1 \le i \le s} \sup_{\lambda \ge T} (|g_{\lambda, i}|_p r_1^\lambda) < \infty$. For every $n \ge n_0$ and $\lambda \ge T$, because $r_1 < 1$ gives $r_1^{-1} \le r_1^{-k^{n-n_0}}$ and $|\xi|_p < r_1$,
+\begin{align*}
+\bigl\|g_{\lambda, i} (\xi+u)^{\lambda k^{n-n_0}}\bigr\|_\rho &= |g_{\lambda, i}|_p |\xi|_p^{\lambda k^{n-n_0}} \\
+&\le \gamma_1(\delta_1, \delta_2) \left(\frac{|\xi|_p}{r_1}\right)^{\lambda k^{n-n_0}} \le \gamma_1(\delta_1, \delta_2) \left(\frac{|\xi|_p}{r_1}\right)^{T k^{n-n_0}},
+\end{align*}
+whence $\|G_i((\xi+u)^{k^{n-n_0}})\|_\rho \le \gamma_1(\delta_1, \delta_2) (|\xi|_p/r_1)^{T k^{n-n_0}}$. By~\eqref{eq:ET-vanish} and the Banach-algebra homomorphism $\calA_{r_1} \to \calA_\rho$, we have $E(\bfTheta_n(u), (\xi+u)^{k^{n-n_0}}) = G(\bfTheta_n(u), (\xi+u)^{k^{n-n_0}})$ in $\calA_\rho$. Since $|\bfnu_i| \le 2 m^2 \delta_1$, combining with~\eqref{eq:Theta-bound} gives
+\begin{equation}\label{eq:E-bound}
+\bigl\|E\bigl(\bfTheta_n(u), (\xi+u)^{k^{n-n_0}}\bigr)\bigr\|_\rho \le \gamma_1(\delta_1, \delta_2) C_1^{2m^2 \delta_1 k^{n-n_0}} \left(\frac{|\xi|_p}{r_1}\right)^{T k^{n-n_0}} \qquad \forall n \ge n_0.
+\end{equation}
+
+Put $\kappa := \log(r_1 / |\xi|_p) > 0$ and $\kappa_1 := 2 m^2 \log C_1 \ge 0$ (independent of $\delta_1, \delta_2, n$). For $\delta_2 \gg \delta_1 \ge 1$, we have $T = \floor{\frac{\delta_1 \delta_2}{4 K_m}} \ge \frac{\delta_1 \delta_2}{8 K_m}$ and $\kappa T - \kappa_1 \delta_1 \ge \frac{\kappa}{16 K_m} \delta_1 \delta_2$.
+
+By~\eqref{eq:F-invariance} and the homomorphism $\calA_{r_1} \to \calA_\rho$, we have the factorization in $\calA_\rho$:
+\begin{equation}\label{eq:factor-Arho}
+\frE\bigl(\bfTheta_n(u), (\xi+u)^{k^{n-n_0}}\bigr) \cdot F\bigl(\bfTheta_{n_0}(u), \xi+u\bigr)^{v_0} = E\bigl(\bfTheta_n(u), (\xi+u)^{k^{n-n_0}}\bigr).
+\end{equation}
+Expand the three factors in $u$ as $\sum_{\lambda=0}^\infty e_{\lambda, n} u^\lambda$, $\sum_{\lambda=0}^\infty a_\lambda u^\lambda$, and $\sum_{\lambda=0}^\infty \epsilon_{\lambda, n} u^\lambda$. Under our contradiction hypothesis $F(\bfTheta_{n_0}(u), \xi+u) \neq 0$, its $v_0$-th power is nonzero (including $v_0 = 0$, where it equals $1$), so there is a least $\lambda_0 \ge 0$ with $a_{\lambda_0} \neq 0$; both $\lambda_0$ and $a_{\lambda_0}$ are independent of $n$. Comparing $[u^{\lambda_0}]$ in~\eqref{eq:factor-Arho} gives $e_{0, n} a_{\lambda_0} = \epsilon_{\lambda_0, n}$. Since $e_{0, n} = \frE(\bfTheta_n(0), \xi^{k^{n-n_0}}) = \frE(A_n(\alpha), \alpha^{k^n})$, Cauchy's bound and~\eqref{eq:E-bound} yield
+\[
+\bigl|\frE(A_n(\alpha), \alpha^{k^n})\bigr|_p = \frac{|\epsilon_{\lambda_0, n}|_p}{|a_{\lambda_0}|_p} \le \frac{\rho^{-\lambda_0} \gamma_1(\delta_1, \delta_2)}{|a_{\lambda_0}|_p} \exp\left(-\frac{\kappa}{16 K_m} \delta_1 \delta_2 k^{n-n_0}\right).
+\]
+Setting $c_2 := \frac{\kappa}{32 K_m k^{n_0}} > 0$ (independent of $\delta_1, \delta_2, n$) and absorbing the $n$-independent prefactor for $n \gg \delta_2 \gg \delta_1 \ge 1$ yields
+\begin{equation}\label{eq:UB}
+\bigl|\frE(A_n(\alpha), \alpha^{k^n})\bigr|_p \le \exp\bigl(-c_2 \delta_1 \delta_2 k^n\bigr) \qquad \forall n \gg \delta_2 \gg \delta_1 \ge 1.
+\end{equation}
+
+\subsubsection*{Step (NV): Non-Vanishing on an Infinite Set}
+By~\eqref{eq:F-vanish}, $F(A_n(\alpha), \alpha^{k^n}) = 0$ for all $n \ge 0$, so $\frE(A_n(\alpha), \alpha^{k^n}) = P_{v_0}(A_n(\alpha), \alpha^{k^n})$ for all $n \ge 0$. Since $P_{v_0} \in \calI_{\kk_0}^\perp(\delta_1, \delta_2) \setminus \{0\}$, we have $P_{v_0} \notin \calI$, so the set
+\[
+\calE := \bigl\{n \ge n_0 : P_{v_0}(A_n(\alpha), \alpha^{k^n}) \neq 0\bigr\}
+\]
+is infinite.
+
+\subsubsection*{Step (LB): $p$-Adic Liouville Lower Bound over $\kk_0$}
+Let $M_{\kk_0}$ be a complete set of inequivalent places of $\kk_0$. For $w \in M_{\kk_0}$ lying over $v \in \{\infty\} \cup \{\text{primes}\}$, let $|\cdot|_w$ be the unique absolute value extending the standard $|\cdot|_v$ on $\QQ$, and $d_w := [\kk_{0,w} : \QQ_v]$. By the product formula $\prod_{w \in M_{\kk_0}} |\beta|_w^{d_w} = 1$ ($\beta \in \kk_0^\times$), the absolute logarithmic Weil height
+\[
+h(\beta) := \frac{1}{[\kk_0 : \QQ]} \sum_{w \in M_{\kk_0}} d_w \log\max(1, |\beta|_w)
+\]
+satisfies $h(\beta^{-1}) = h(\beta)$ for $\beta \in \kk_0^\times$, $h(\beta_1 \beta_2) \le h(\beta_1) + h(\beta_2)$, and $h(\beta^s) = |s| h(\beta)$ ($s \in \ZZ$).
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{$p$-Adic Liouville inequality:} Letting $w_0 \in M_{\kk_0}$ be the place induced by $\kk_0 \hookrightarrow \Cp$ (so $|\cdot|_{w_0} = |\cdot|_p$ and $d_{w_0} \ge 1$), every $\beta \in \kk_0^\times$ satisfies
+\begin{align*}
+[\kk_0 : \QQ] h(\beta) &= [\kk_0 : \QQ] h(\beta^{-1}) = \sum_{w \in M_{\kk_0}} d_w \log\max(1, |\beta^{-1}|_w) \\
+&\ge d_{w_0} \log\max(1, |\beta|_p^{-1}) \ge -\log|\beta|_p,
+\end{align*}
+i.e., $\log|\beta|_p \ge -[\kk_0 : \QQ] h(\beta)$.
+
+\item \emph{Polynomial evaluation height bound:} For $Q(\bfX) = \sum_{\bfkappa \in \Lambda} c_{\bfkappa} \bfX^{\bfkappa} \in \kk_0[X_1, \dots, X_N]$ of degree at most $D_i$ in $X_i$ and $\beta_1, \dots, \beta_N \in \kk_0$, at every non-archimedean $w$ we have $\max(1, |Q(\bfbeta)|_w) \le (\prod_{\bfkappa} \max(1, |c_{\bfkappa}|_w)) \prod_{i=1}^N \max(1, |\beta_i|_w)^{D_i}$, while at every archimedean $w$ an extra factor $|\Lambda| \le \prod_{i=1}^N (1 + D_i)$ enters. Summing $d_w \log(\cdot) / [\kk_0 : \QQ]$ over $w \in M_{\kk_0}$ (using $\sum_{w \mid \infty} d_w = [\kk_0 : \QQ]$) yields
+\begin{equation}\label{eq:height-poly}
+h\bigl(Q(\beta_1, \dots, \beta_N)\bigr) \le \sum_{i=1}^N \log(1 + D_i) + \sum_{\bfkappa \in \Lambda} h(c_{\bfkappa}) + \sum_{i=1}^N D_i h(\beta_i).
+\end{equation}
+
+\item \emph{Height bound for $A_n(\alpha)$:} For $W = (W_{a,b}) \in M_m(\kk_0)$ and $w \in M_{\kk_0}$, define $\|W\|_w := \max_{1 \le a,b \le m} |W_{a,b}|_w$. Every pair $M_1, M_2 \in M_m(\kk_0)$ satisfies the place-by-place local matrix norm inequality
+\[
+\|M_1 M_2\|_w \le \varepsilon_w(m) \|M_1\|_w \|M_2\|_w, \qquad \varepsilon_w(m) := \begin{cases} m & \text{if } w \mid \infty, \\ 1 & \text{if } w \nmid \infty. \end{cases}
+\]
+Let $\calS \subset M_{\kk_0}$ be a finite set of places containing all archimedean places such that $\alpha$ and all coefficients of $B(z)$ and $b(z)$ are $\calS$-integers ($|\cdot|_w \le 1$ for $w \notin \calS$). Set $B_0(z) := I_m$, $B_n(z) := B(z)B(z^k)\cdots B(z^{k^{n-1}})$, and $b_n(z) := \prod_{j=0}^{n-1} b(z^{k^j})$, so $B_n(z) = b_n(z) A_n(z)$. For every $w \notin \calS$, we have $\varepsilon_w(m) = 1$ and $\|B(\alpha^{k^j})\|_w \le 1$ for all $j \ge 0$, whence $\|B_n(\alpha)\|_w \le 1$ for all $n \ge 0$ (avoiding any $m^n$ blow-up outside $\calS$). For each $w \in \calS$, pick $\gamma_1(w) \ge 0$ such that $\|B(\alpha^{k^j})\|_w \le e^{\gamma_1(w) k^j}$ for all $j \ge 0$; set $\gamma_1 := \max_{w \in \calS} \gamma_1(w)$ and $\gamma_2 := \gamma_1 + \log m$. By induction on $n \ge 0$, $\|B_n(\alpha)\|_w \le e^{\gamma_2 k^n}$ for all $w \in \calS$: for $n \to n+1$, using $\varepsilon_w(m) \le m$ and $k^n \ge 1$,
+\begin{align*}
+\|B_{n+1}(\alpha)\|_w &\le \varepsilon_w(m) \|B_n(\alpha)\|_w \|B(\alpha^{k^n})\|_w \\
+&\le m e^{(\gamma_2 + \gamma_1) k^n} \le e^{(\gamma_2 + \gamma_1 + \log m) k^n} \le e^{\gamma_2 k^{n+1}},
+\end{align*}
+since $k \ge 2$ gives $\gamma_2 k \ge 2\gamma_2 = \gamma_2 + \gamma_1 + \log m$. Hence $h((B_n(\alpha))_{a,b}) \le \gamma_3 k^n$ with $\gamma_3 := \frac{\gamma_2}{[\kk_0 : \QQ]} \sum_{w \in \calS} d_w$. Likewise, by~\eqref{eq:height-poly}, $h(b(\alpha^{k^j})) \le \gamma_4 k^j$, so $h(b_n(\alpha)) \le \gamma_4 \sum_{j=0}^{n-1} k^j \le \gamma_4 k^n$. Since $A_n(\alpha) = b_n(\alpha)^{-1} B_n(\alpha)$, every entry $a_{i,j}^{(n)}(\alpha)$ of $A_n(\alpha)$ lies in $\kk_0$ and satisfies
+\[
+h\bigl(a_{i,j}^{(n)}(\alpha)\bigr) \le (\gamma_3 + \gamma_4) k^n =: \gamma_5 k^n \qquad \forall n \ge 0.
+\]
+
+\item \emph{Lower bound for $P_{v_0}(A_n(\alpha), \alpha^{k^n})$:} Writing $P_{v_0}(\bfY, z) = \sum_{\bfkappa} c_{\bfkappa} \bfY^{\bfnu_{\bfkappa}} z^{\lambda_{\bfkappa}} \in \kk_0[\bfY, z]_{\delta_1, \delta_2}$ and defining $H(P_{v_0}) := \sum_{\bfkappa} h(c_{\bfkappa})$ (independent of $n$), applying~\eqref{eq:height-poly} gives
+\[
+h\bigl(P_{v_0}(A_n(\alpha), \alpha^{k^n})\bigr) \le m^2 \log(1 + \delta_1) + \log(1 + \delta_2) + H(P_{v_0}) + m^2 \delta_1 \gamma_5 k^n + \delta_2 k^n h(\alpha).
+\]
+For $\delta_2 \ge \delta_1 \ge 1$ and $n \gg \delta_2, \delta_1$, the first three terms are bounded by $k^n$, so
+\[
+h\bigl(P_{v_0}(A_n(\alpha), \alpha^{k^n})\bigr) \le \bigl(1 + m^2 \gamma_5 + h(\alpha)\bigr) \delta_2 k^n.
+\]
+Since $P_{v_0}(A_n(\alpha), \alpha^{k^n}) \in \kk_0^\times$ for every $n \in \calE$, the $p$-adic Liouville inequality yields
+\begin{equation}\label{eq:LB}
+\bigl|\frE(A_n(\alpha), \alpha^{k^n})\bigr|_p = \bigl|P_{v_0}(A_n(\alpha), \alpha^{k^n})\bigr|_p \ge \exp\bigl(-c_3 \delta_2 k^n\bigr) \qquad \forall n \in \calE,\; n \gg \delta_2 \ge \delta_1 \ge 1,
+\end{equation}
+where $c_3 := [\kk_0 : \QQ](1 + m^2 \gamma_5 + h(\alpha)) > 0$ is independent of $\delta_1, \delta_2, n$.
+\end{enumerate}
+
+\begin{proof}[Conclusion of Lemma~\ref{lem:key}]
+Fix $\delta_1 := \floor{c_3 / c_2} + 1 \ge 1$, then fix $\delta_2 \gg \delta_1$ (with $\delta_2 \ge \delta_1$ and satisfying Lemma~\ref{lem:aux} and~\eqref{eq:UB}), and choose $n \in \calE$ large enough that both~\eqref{eq:UB} and~\eqref{eq:LB} hold. Then $\exp(-c_3 \delta_2 k^n) \le \exp(-c_2 \delta_1 \delta_2 k^n)$, forcing $c_2 \delta_1 \le c_3$ and contradicting our choice of $\delta_1$. Thus $F(\bfTheta_{n_0}(u), \xi+u) = 0$ in $\Cp\{\{u\}\}$.
+\end{proof}
+
+\subsection{Free-Module Descent, $p$-Adic Identity Theorem, and Completion}\label{subsec:end-lifting}
+Let $v := z - \alpha$ be a local indeterminate at $\alpha$, and set $u(v) := (\alpha + v)^{k^{n_0}} - \xi \in v \Qbar[v]$. Since $u(0) = \alpha^{k^{n_0}} - \xi = 0$, the composition $g(u) \mapsto g(u(v))$ is guaranteed to converge in $\Cp\{\{v\}\}$ for every $g \in \Cp\{\{u\}\}$; moreover, $u'(0) = k^{n_0} \alpha^{k^{n_0}-1} \neq 0$ implies that $g(u) \mapsto g(u(v))$ is an injective ring homomorphism $\Cp\{\{u\}\} \hookrightarrow \Cp\{\{v\}\}$. Put $\psi(v) := \tilde{\varphi}(u(v)) \in \Cp\{\{v\}\}$, so $\psi(0) = \eta_0 \in \Qbar$ and $P((\alpha+v)^{k^{n_0}}, \psi(v)) = 0$.
+
+Composing Lemma~\ref{lem:key} with $u = u(v)$ gives
+\[
+\bftau M \bfphi^{\mathrm{an}}(u(v)) \bff_\xi(u(v)) = 0 \quad \text{in } \Cp\{\{v\}\}.
+\]
+By regularity of $\alpha$, $A_{n_0}(z)$ and $A_{n_0}(z)^{-1}$ have no pole at $z = \alpha$, so iterating the local functional equation at $\alpha$ yields $\bff_\xi(u(v)) = A_{n_0}(\alpha + v)^{-1} \bff_\alpha(v)$ in $\Cp\{\{v\}\}^m$, where $\bff_\alpha(v) = (f_{1,\alpha}(v), \dots, f_{m,\alpha}(v))^\top$ is the Taylor re-expansion of $\bff(z)$ at $\alpha$. Let $q_1(z) \in \Qbar[z]$ be a common denominator of the entries of $A_{n_0}(z)^{-1}$ with $q_1(\alpha) \neq 0$, and define the row vector
+\[
+\bfw(v) = (w_1(v), \dots, w_m(v)) := \frac{q_\phi\bigl((\alpha+v)^{k^{n_0}}\bigr) q_1(\alpha+v)}{q_\phi(\xi) q_1(\alpha)} \, \bftau M \bfphi^{\mathrm{an}}(u(v)) A_{n_0}(\alpha+v)^{-1} \in \Cp\{\{v\}\}^m.
+\]
+Then:
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item $\bfw(v) \cdot \bff_\alpha(v) = 0$ in $\Cp\{\{v\}\}$;
+\item $\bfw(0) = \bftau M \bfphi(\xi) A_{n_0}(\alpha)^{-1} = \bftau A_{n_0}(\alpha) A_{n_0}(\alpha)^{-1} = \bftau$;
+\item by~\eqref{eq:phi-repr}, every entry of $q_\phi((\alpha+v)^{k^{n_0}}) \bfphi^{\mathrm{an}}(u(v))$ belongs to $R_\psi := \Qbar[\alpha + v, \psi(v)] \subset \Cp\{\{v\}\}$, while $q_1(\alpha+v) A_{n_0}(\alpha+v)^{-1} \in M_m(\Qbar[\alpha+v])$, so $w_1(v), \dots, w_m(v) \in R_\psi$.
+\end{enumerate}
+
+\medskip
+\noindent\textbf{Free-module decomposition.}
+Set $A_v := \Qbar[\alpha + v] \cong \Qbar[z]$, a principal ideal domain. Because $P(z, T)$ is monic of degree $d$ in $T$, $\psi(v)$ satisfies the monic relation $\psi(v)^d + \sum_{r=0}^{d-1} a_r((\alpha+v)^{k^{n_0}}) \psi(v)^r = 0$ over $A_v$. Hence $R_\psi = A_v[\psi(v)]$ is a finitely generated torsion-free $A_v$-module, and therefore a \emph{free} $A_v$-module of some finite rank $\delta \ge 1$. Let $e_1(v), \dots, e_\delta(v) \in R_\psi \subset \Cp\{\{v\}\}$ be an $A_v$-basis of $R_\psi$. Every element of $R_\psi = \Qbar[\alpha+v, \psi(v)]$ evaluates at $v = 0$ to an element of $\Qbar[\alpha, \eta_0] \subset \Qbar$, so $e_r(0) \in \Qbar$ for all $1 \le r \le \delta$ (with no denominators to clear). Expanding each $w_i(v) \in R_\psi$ in this basis gives unique polynomials $\ell_{i,r}(z) \in \Qbar[z]$ such that
+\begin{equation}\label{eq:w-basis}
+w_i(v) = \sum_{r=1}^\delta \ell_{i,r}(\alpha + v) e_r(v) \qquad (1 \le i \le m).
+\end{equation}
+Substituting~\eqref{eq:w-basis} into $\bfw(v) \cdot \bff_\alpha(v) = 0$ gives
+\begin{equation}\label{eq:descent-rel}
+\sum_{r=1}^\delta \left(\sum_{i=1}^m \ell_{i,r}(\alpha + v) f_{i,\alpha}(v)\right) e_r(v) = 0 \quad \text{in } \calF := \Frac(\Cp\{\{v\}\}).
+\end{equation}
+
+\begin{lemma}[$p$-Adic Identity Theorem]\label{lem:identity}
+The $\Qbar$-algebra homomorphism $\Qbar[z, f_1(z), \dots, f_m(z)] \to \Cp\{\{v\}\}$ sending $z \mapsto \alpha + v$ and $f_j(z) \mapsto f_{j,\alpha}(v)$ is injective, and hence induces a field embedding $\iota_\alpha : \Qbar(z)(\bff(z)) \hookrightarrow \calF$.
+\end{lemma}
+
+\begin{proof}
+Let $H(z, \bfX) \in \Qbar[z, \bfX]$ satisfy $H(\alpha + v, \bff_\alpha(v)) = 0$ in $\Cp\{\{v\}\}$, and set $h(z) := H(z, \bff(z)) = \sum_{s=0}^\infty h_s z^s \in \Qbar[[z]]$. Then $h(z)$ converges on $D_p(0, R)$ and its Taylor expansion at $\alpha$, $h_\alpha(v) = H(\alpha+v, \bff_\alpha(v))$, vanishes identically in $\Cp\{\{v\}\}$. Fix $r_1$ with $|\alpha|_p < r_1 < R$; as shown in Section~\ref{subsec:k0}, $h_\alpha(v) = h_p(\alpha + v)$ for all $|v|_p < r_1$. For any $z \in D_p(0, r_1)$, the ultrametric inequality gives $|z - \alpha|_p \le \max(|z|_p, |\alpha|_p) < r_1$, whence $h_p(z) = h_\alpha(z - \alpha) = 0$. If $h(z) \neq 0$, let $s_0 := \min\{s \ge 0 : h_s \neq 0\}$ and pick $C > 0$ with $|h_s|_p \le C r_1^{-s}$. Choosing $z = p^N$ with $N$ large enough that $0 < |z|_p < \min(r_1, r_1 |h_{s_0}|_p r_1^{s_0} / C)$, every $s > s_0$ satisfies $|h_s z^s|_p \le C(|z|_p/r_1)^s < |h_{s_0}|_p |z|_p^{s_0}$, so by the ultrametric triangle inequality $|h_p(z)|_p = |h_{s_0}|_p |z|_p^{s_0} > 0$, contradicting $h_p(z) = 0$. Hence $h(z) = 0$ in $\Qbar[[z]]$.
+\end{proof}
+
+\begin{lemma}[Regularity and Linear Disjointness]\label{lem:disjoint}
+Set $K_0 := \iota_\alpha(\Qbar(z))$, $L_1 := \iota_\alpha(\Qbar(z)(\bff(z)))$, and $L_2 := K_0(\psi(v))$ inside $\calF$. Then:
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $K_0$ is algebraically closed in $L_1$.
+\item $L_1$ and $L_2$ are linearly disjoint over $K_0$ inside $\calF$; in particular, $e_1(v), \dots, e_\delta(v)$ are $L_1$-linearly independent in $\calF$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) It suffices to prove that $\Qbar(z)$ is algebraically closed in $L := \Qbar(z)(\bff(z)) \subset \Qbar((z))$ (cf.\ \cite[Lemme~2.2]{AF17}). Let $L'$ be the algebraic closure of $\Qbar(z)$ in $L$. Choose a transcendence basis $t_1, \dots, t_s$ of $L$ over $\Qbar(z)$. Since $L$ is finitely generated over $\Qbar(z)$, $[L : \Qbar(z)(t_1, \dots, t_s)] < \infty$. Because $L'/\Qbar(z)$ is algebraic, $t_1, \dots, t_s$ remain algebraically independent over $L'$: if $x_1, \dots, x_r \in L'$ satisfy a nontrivial relation $\sum_{j=1}^r P_j(t_1, \dots, t_s) x_j = 0$ with $P_j \in \Qbar(z)[T_1, \dots, T_s]$ not all zero, collecting coefficients of monomials in $t_1, \dots, t_s$ yields a nontrivial $\Qbar(z)$-linear dependence among $x_1, \dots, x_r$. Hence every $\Qbar(z)$-linearly independent subset of $L'$ stays $\Qbar(z)(t_1, \dots, t_s)$-linearly independent, giving
+\[
+d' := [L' : \Qbar(z)] \le [L : \Qbar(z)(t_1, \dots, t_s)] < \infty.
+\]
+
+Consider the field endomorphism $\sigma_k : \Qbar((z)) \to \Qbar((z))$, $h(z) \mapsto h(z^k)$. Since $A(z) \in \GL_m(\Qbar(z))$ and $\bff(z) = A(z)\bff(z^k)$, we have $\bff(z^k) = A(z)^{-1}\bff(z) \in L^m$, so $\sigma_k(L) \subseteq L$. Moreover, applying $\sigma_k$ to any nontrivial polynomial relation $\sum_{i=0}^e c_i(z) g(z)^i = 0$ ($c_i \in \Qbar[z]$) shows that $\sigma_k$ preserves algebraicity over $\Qbar(z)$, whence $\sigma_k(L') \subseteq L'$.
+
+Take any $g(z) \in L' \subset \Qbar((z))$; assume $g \neq 0$. Then $g(z), g(z^k), \dots, g(z^{k^{d'}}) \in L'$. Since $[L' : \Qbar(z)] = d'$, clearing denominators yields polynomials $r_0, \dots, r_{d'} \in \Qbar[z]$, not all zero, such that $\sum_{j=0}^{d'} r_j(z) g(z^{k^j}) = 0$. Pick $N \in \ZZ_{\ge 0}$ such that $\tilde{g}(z) := z^N g(z) \in \Qbar[[z]] \setminus \{0\}$. Multiplying by $z^{N k^{d'}}$ shows that $\tilde{g}(z)$ is algebraic over $\Qbar(z)$ and satisfies a nontrivial $k$-Mahler equation
+\[
+\sum_{j=0}^{d'} z^{N(k^{d'} - k^j)} r_j(z)\, \tilde{g}(z^{k^j}) = 0.
+\]
+Choosing a nontrivial equation $\sum_{j=0}^r \tilde{r}_j(z) \tilde{g}(z^{k^j}) = 0$ ($\tilde{r}_j \in \Qbar[z]$) of minimal order $r \ge 0$, we have $r \ge 1$ and $\tilde{r}_r \not\equiv 0$; furthermore $\tilde{r}_0(z) \not\equiv 0$, because if $\tilde{r}_0 \equiv 0$, decomposing $\tilde{r}_j(z) = \sum_{u=0}^{k-1} z^u q_{j,u}(z^k)$ and extracting exponents congruent to $u \pmod{k}$ for an index $u$ with $q_{r,u} \not\equiv 0$ yields $\sum_{j=1}^r q_{j,u}(w) \tilde{g}(w^{k^{j-1}}) = 0$ of order $r - 1$, contradicting minimality.
+
+Fix any field embedding $\Qbar \hookrightarrow \CC$, viewing $\tilde{g}(z) \in \CC[[z]]$. Because $\tilde{g}(z)$ is algebraic over $\CC(z)$, it automatically has positive complex radius of convergence; in characteristic zero, Nishioka's theorem on algebraic Mahler functions~\cite[Theorem~5.1.7]{Nis96} applies to formal (equivalently, analytic near $0$) $k$-Mahler series algebraic over $\CC(z)$, yielding $\tilde{g}(z) \in \CC(z)$. Writing $\tilde{g}(z) = U(z)/V(z)$ with $U, V \in \CC[z]$ and $V(0) = 1$, equating power-series coefficients in $V(z)\tilde{g}(z) = U(z)$ gives a finite-rank linear system over $\Qbar$ solvable in $\CC$ and therefore solvable in $\Qbar$. Thus $\tilde{g}(z) \in \CC(z) \cap \Qbar[[z]] = \Qbar(z)$, whence $g(z) = z^{-N}\tilde{g}(z) \in \Qbar(z)$. Therefore $L' = \Qbar(z)$.
+
+(ii) Since $\ch(K_0) = 0$ and $L_2 = K_0(\psi(v))$ is finite algebraic over $K_0$, let $P_\psi(T) \in K_0[T]$ and $Q_\psi(T) \in L_1[T]$ be the monic minimal polynomials of $\psi(v)$ over $K_0$ and $L_1$, respectively. Then $Q_\psi(T) \mid P_\psi(T)$ in $L_1[T]$, so every coefficient of $Q_\psi(T)$ is algebraic over $K_0$, hence lies in $K_0$ by~(i). Irreducibility of $P_\psi$ forces $Q_\psi = P_\psi$, so $[L_1 L_2 : L_1] = [L_2 : K_0]$. Therefore any $K_0$-linearly independent subset of $L_2$ is $L_1$-linearly independent in $\calF$. Clearing denominators shows that the $A_v$-basis $e_1(v), \dots, e_\delta(v)$ of $R_\psi$ is $K_0$-linearly independent in $L_2$, and hence $L_1$-linearly independent in $\calF$.
+\end{proof}
+
+\begin{proof}[Completion of the Proof of Theorem~\ref{thm:lifting}]
+In~\eqref{eq:descent-rel}, each coefficient $\sum_{i=1}^m \ell_{i,r}(\alpha + v) f_{i,\alpha}(v)$ lies in $L_1$. By Lemma~\ref{lem:disjoint}(ii),
+\[
+\sum_{i=1}^m \ell_{i,r}(\alpha + v) f_{i,\alpha}(v) = 0 \quad \text{in } \Cp\{\{v\}\}, \qquad \forall r \in \{1, \dots, \delta\}.
+\]
+By Lemma~\ref{lem:identity}, $\sum_{i=1}^m \ell_{i,r}(z) f_i(z) = 0$ in $\Qbar[[z]]$ for every $1 \le r \le \delta$. Define
+\[
+\overline{L}(z, \bfX) := \sum_{i=1}^m \left(\sum_{r=1}^\delta e_r(0) \ell_{i,r}(z)\right) X_i \in \Qbar[z, \bfX].
+\]
+Then $\overline{L}(z, \bff(z)) = \sum_{r=1}^\delta e_r(0)\bigl(\sum_{i=1}^m \ell_{i,r}(z) f_i(z)\bigr) = 0$ in $\Qbar[[z]]$, and by~\eqref{eq:w-basis},
+\[
+\overline{L}(\alpha, \bfX) = \sum_{i=1}^m \left(\sum_{r=1}^\delta \ell_{i,r}(\alpha) e_r(0)\right) X_i = \sum_{i=1}^m w_i(0) X_i = \sum_{i=1}^m \tau_i X_i = L(\bfX). \qedhere
+\]
+\end{proof}
+
+%======================================================================
+\section{Proof of Theorem~\ref{thm:dual-place} and Corollary~\ref{cor:multi}}\label{sec:dual-place}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:dual-place}]
+If $f(z) \equiv 0$ in $\QQ[[z]]$, then $f_p(\alpha) = 0 = f_\infty(\alpha)$, so the assertion is immediate. Assume henceforth that $f(z) \not\equiv 0$ in $\QQ[[z]]$. Set $R'_p := \min(R_p, 1)$ and $R'_\infty := \min(R_\infty, 1)$, so $0 < |\alpha|_p < R'_p \le 1$ and $0 < |\alpha|_\infty < R'_\infty \le 1$.
+
+\medskip
+\noindent\textbf{Step A (Minimal-order equation forces $m \ge 1$, $p_0 \not\equiv 0$, $p_m \not\equiv 0$).}
+Among all nontrivial equations $\sum_{j=0}^m p_j(z) f(z^{k^j}) = 0$ with $p_j \in \QQ[z]$ not all zero, choose one of minimal order $m \ge 0$. Since $f \not\equiv 0$ and $\QQ[[z]]$ is an integral domain, $m \ge 1$, and minimality gives $p_m(z) \not\equiv 0$. We claim $p_0(z) \not\equiv 0$. Indeed, if $p_0(z) \equiv 0$, write $p_j(z) = \sum_{r=0}^{k-1} z^r q_{j,r}(z^k)$ with $q_{j,r}(w) \in \QQ[w]$ for $1 \le j \le m$. Then
+\[
+\sum_{r=0}^{k-1} z^r \left(\sum_{j=1}^m q_{j,r}(z^k) f\bigl((z^k)^{k^{j-1}}\bigr)\right) = 0 \quad \text{in } \QQ[[z]].
+\]
+Because the $r$-th summand contains only exponents congruent to $r \pmod{k}$, each summand vanishes identically; replacing $z^k$ by $w$ gives $\sum_{j=1}^m q_{j,r}(w) f(w^{k^{j-1}}) = 0$ for every $0 \le r \le k-1$. Since $p_m \not\equiv 0$, some $r_0$ satisfies $q_{m, r_0} \not\equiv 0$, yielding a nontrivial $k$-Mahler equation of order $m - 1 < m$, a contradiction. Thus $p_0(z) \not\equiv 0$ and $p_m(z) \not\equiv 0$.
+
+\medskip
+\noindent\textbf{Step B (Companion matrix $A(z) \in \GL_m(\QQ(z))$).}
+Set $F_s(z) := f(z^{k^s}) \in \QQ[[z]]$ ($0 \le s \le m - 1$) and $\bfF(z) := (F_0(z), \dots, F_{m-1}(z))^\top \in \QQ[[z]]^m$. Define the companion matrix $A(z) \in M_m(\QQ(z))$ by
+\[
+A(z) := \begin{pmatrix}
+-p_1(z)/p_0(z) & -p_2(z)/p_0(z) & \cdots & -p_{m-1}(z)/p_0(z) & -p_m(z)/p_0(z) \\
+1 & 0 & \cdots & 0 & 0 \\
+0 & 1 & \cdots & 0 & 0 \\
+\vdots & \vdots & \ddots & \vdots & \vdots \\
+0 & 0 & \cdots & 1 & 0
+\end{pmatrix}
+\]
+(for $m = 1$, $A(z) := (-p_1(z)/p_0(z))$). Directly, $\bfF(z) = A(z)\bfF(z^k)$ in $\QQ((z))^m$. Expanding along the last column gives
+\[
+\det A(z) = (-1)^m \frac{p_m(z)}{p_0(z)} \not\equiv 0,
+\]
+so $A(z) \in \GL_m(\QQ(z))$, and every pole of $A(z)$ or zero of $\det A(z)$ is a root of $p_0(z) p_m(z) \not\equiv 0$. Moreover, for each $0 \le s \le m - 1$, $R_p^{1/k^s} \ge R'_p$ and $R_\infty^{1/k^s} \ge R'_\infty$, so every $F_s(z)$ converges on both $D_p(0, R'_p)$ and $D_\infty(0, R'_\infty)$.
+
+\medskip
+\noindent\textbf{Step C (Shift to a regular point $\beta = \alpha^{k^M}$).}
+Since $0 < |\alpha|_p < 1$ and $k \ge 2$, the points $\alpha^{k^n}$ ($n \ge 0$) are pairwise distinct while $p_0(z) p_m(z)$ has finitely many roots. Fix an integer $M \ge 0$ such that $p_0(\alpha^{k^n}) p_m(\alpha^{k^n}) \neq 0$ for all $n \ge M$, and put $\beta := \alpha^{k^M} \in \QQ^\times$. Then $0 < |\beta|_p \le |\alpha|_p < R'_p \le 1$, $0 < |\beta|_\infty \le |\alpha|_\infty < R'_\infty \le 1$, and $\beta$ is regular for $A(z)$. From the first row of $\bfF(z) = A_M(z)\bfF(z^{k^M})$ in $\QQ((z))^m$ (with $A_0(z) = I_m$), clearing a common denominator gives polynomials $D(z), N_0(z), \dots, N_{m-1}(z) \in \QQ[z]$ with $D(z) \not\equiv 0$ such that
+\begin{equation}\label{eq:shifted-rel}
+D(z) f(z) = \sum_{s=0}^{m-1} N_s(z) F_s(z^{k^M}) \quad \text{in } \QQ[[z]].
+\end{equation}
+
+\medskip
+\noindent\textbf{Step D (Formal $\nu$-th derivative, derivative Mahler system, lifting, and evaluation).}
+Let $\nu := \ord_{z=\alpha} D(z) \ge 0$, so $D(z) = (z - \alpha)^\nu \widetilde{D}(z)$ with $\widetilde{D}(z) \in \QQ[z]$ and $\widetilde{D}(\alpha) \neq 0$.
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Convergence of derivatives at both places:} Let $\partial := \frac{d}{dz}$ be formal differentiation on $\QQ[[z]]$ (extended to $\QQ((z))$ by the quotient rule). For any $g(z) = \sum_{n=0}^\infty g_n z^n \in \QQ[[z]]$ converging on $D_p(0, R'_p)$ and $D_\infty(0, R'_\infty)$ and any $j \ge 0$, the coefficients of $g^{(j)}(z) = \sum_{n=j}^\infty n(n-1)\cdots(n-j+1) g_n z^{n-j}$ satisfy $|n\cdots(n-j+1)g_n|_p r^{n-j} \le r^{-j}|g_n|_p r^n \to 0$ for $0 < r < R'_p$, and $|n\cdots(n-j+1)g_n|_\infty r^{n-j} \le r^{-j} n^j (r/r_2)^n |g_n|_\infty r_2^n \to 0$ for $0 < r < r_2 < R'_\infty$. Hence $g^{(j)}(z)$ converges on both $D_p(0, R'_p)$ and $D_\infty(0, R'_\infty)$.
+
+\item \emph{Universal formal chain-rule polynomials:} For any integer $q \ge 1$ and $j \ge 0$, define $U_{j, t}^{(q)}(z) \in \ZZ[z]$ ($0 \le t \le j$) recursively by $U_{0, 0}^{(q)}(z) := 1$ and
+\[
+U_{j+1, t}^{(q)}(z) := \partial U_{j, t}^{(q)}(z) + q z^{q-1} U_{j, t-1}^{(q)}(z)
+\]
+(with $U_{j, -1}^{(q)} = U_{j, j+1}^{(q)} := 0$). By induction on $j$, $U_{j, j}^{(q)}(z) = (q z^{q-1})^j$, and every $h(z) \in \QQ[[z]]$ satisfies
+\begin{equation}\label{eq:chain-rule}
+\partial^j\bigl(h(z^q)\bigr) = \sum_{t=0}^j U_{j, t}^{(q)}(z) h^{(t)}(z^q) \quad \text{in } \QQ[[z]].
+\end{equation}
+
+\item \emph{Identical evaluation formula at $v = p$ and $v = \infty$:} Apply $\partial^\nu$ formally to~\eqref{eq:shifted-rel}. On the left-hand side, the formal Leibniz rule gives
+\[
+\partial^\nu\bigl((z-\alpha)^\nu \widetilde{D}(z) f(z)\bigr) = \nu! \, \widetilde{D}(z) f(z) + (z - \alpha) H(z),
+\]
+where $H(z) \in \QQ[z, f(z), f'(z), \dots, f^{(\nu)}(z)]$ converges on both $D_p(0, R'_p)$ and $D_\infty(0, R'_\infty)$. On the right-hand side, the Leibniz rule and~\eqref{eq:chain-rule} with $q = k^M$ yield
+\begin{align*}
+\partial^\nu\left(\sum_{s=0}^{m-1} N_s(z) F_s(z^{k^M})\right) &= \sum_{s=0}^{m-1} \sum_{j=0}^\nu R_{s, j}(z) F_s^{(j)}(z^{k^M}), \\
+R_{s, j}(z) &:= \sum_{r=j}^\nu \binom{\nu}{r} N_s^{(\nu-r)}(z) U_{r, j}^{(k^M)}(z) \in \QQ[z].
+\end{align*}
+Evaluating both sides at $z = \alpha$ (where $\alpha^{k^M} = \beta$) with the \emph{same} rational numbers $c_{s, j} := R_{s, j}(\alpha) \in \QQ$ yields
+\begin{equation}\label{eq:dual-eval}
+\begin{aligned}
+\nu! \, \widetilde{D}(\alpha) f_p(\alpha) &= \sum_{s=0}^{m-1} \sum_{j=0}^\nu c_{s, j} F_{s, p}^{(j)}(\beta) \quad \text{in } \Qp, \\
+\nu! \, \widetilde{D}(\alpha) f_\infty(\alpha) &= \sum_{s=0}^{m-1} \sum_{j=0}^\nu c_{s, j} F_{s, \infty}^{(j)}(\beta) \quad \text{in } \RR.
+\end{aligned}
+\end{equation}
+
+\item \emph{The $(\nu+1)m$-dimensional derivative Mahler system:} Set
+\[
+\bfG(z) := \begin{pmatrix} \bfF(z) \\ \bfF'(z) \\ \vdots \\ \bfF^{(\nu)}(z) \end{pmatrix} \in \QQ[[z]]^{(\nu+1)m}, \qquad \widehat{\bfG}(z) := \begin{pmatrix} 1 \\ \bfG(z) \end{pmatrix} \in \QQ[[z]]^{1 + (\nu+1)m}.
+\]
+Applying $\partial^j$ ($0 \le j \le \nu$) to $\bfF(z) = A(z)\bfF(z^k)$ and using~\eqref{eq:chain-rule} with $q = k$ gives
+\[
+\bfF^{(j)}(z) = \sum_{r=0}^j \binom{j}{r} A^{(j-r)}(z) \sum_{t=0}^r U_{r, t}^{(k)}(z) \bfF^{(t)}(z^k) = \sum_{t=0}^j \widetilde{A}_{j, t}(z) \bfF^{(t)}(z^k),
+\]
+where $\widetilde{A}_{j, t}(z) := \sum_{r=t}^j \binom{j}{r} U_{r, t}^{(k)}(z) A^{(j-r)}(z) \in M_m(\QQ(z))$ ($0 \le t \le j \le \nu$). Let $\widetilde{A}(z) \in M_{(\nu+1)m}(\QQ(z))$ be the block lower-triangular matrix with $(j, t)$-block $\widetilde{A}_{j, t}(z)$ ($t \le j$) and $0$ ($t > j$), and put $\widehat{A}(z) := \diag(1, \widetilde{A}(z))$. Then $\widehat{\bfG}(z) = \widehat{A}(z) \widehat{\bfG}(z^k)$ in $\QQ((z))^{1+(\nu+1)m}$. Because the diagonal blocks are $\widetilde{A}_{j, j}(z) = U_{j, j}^{(k)}(z) A(z) = (k z^{k-1})^j A(z)$,
+\[
+\det \widehat{A}(z) = \det \widetilde{A}(z) = \prod_{j=0}^\nu \det\bigl((k z^{k-1})^j A(z)\bigr) = (k z^{k-1})^{m \nu(\nu+1)/2} \bigl(\det A(z)\bigr)^{\nu+1} \not\equiv 0.
+\]
+Differentiation introduces no new poles in entries of $A(z)$ and $U_{r,t}^{(k)}(z) \in \ZZ[z]$ is polynomial, so every pole of $\widehat{A}(z)$ is a pole of $A(z)$, while every zero of $\det \widehat{A}(z)$ is either $0$ or a zero of $\det A(z)$. Since $\beta = \alpha^{k^M} \neq 0$ (so $\beta^{k^n} \neq 0$ for all $n \ge 0$) and $\beta$ is regular for $A(z)$, $\beta$ is regular for $\widehat{A}(z)$.
+
+\item \emph{Lifting at $v = p$ and evaluating at $v = \infty$:} Assume $f_p(\alpha) = c \in \QQ$ in $\Qp$. Define the $\QQ$-linear form
+\[
+L(X_0, \bfX) := \nu! \, \widetilde{D}(\alpha) c \, X_0 - \sum_{s=0}^{m-1} \sum_{j=0}^\nu c_{s, j} X_{s, j} \in \QQ\bigl[X_0, (X_{s, j})_{0 \le s < m,\; 0 \le j \le \nu}\bigr].
+\]
+By the first identity in~\eqref{eq:dual-eval}, $L(1, \bfG_p(\beta)) = \nu! \widetilde{D}(\alpha)(c - f_p(\alpha)) = 0$ in $\Qp$. Applying Theorem~\ref{thm:lifting} and Corollary~\ref{cor:descent} (with $K_f = \QQ$) to $\widehat{\bfG}(z) = \widehat{A}(z)\widehat{\bfG}(z^k)$ at $\beta$ yields $\overline{L}(z, X_0, \bfX) \in \QQ[z, X_0, \bfX]$, linear in $(X_0, \bfX)$, such that
+\[
+\overline{L}\bigl(z, 1, \bfG(z)\bigr) = 0 \quad \text{in } \QQ[[z]] \qquad \text{and} \qquad \overline{L}(\beta, X_0, \bfX) = L(X_0, \bfX).
+\]
+Because every coordinate of $\bfG(z)$ converges on $D_\infty(0, R'_\infty)$ and $|\beta|_\infty < R'_\infty$, evaluating the formal identity $\overline{L}(z, 1, \bfG(z)) = 0$ at $z = \beta$ in $\RR$ gives
+\begin{align*}
+0 &= \overline{L}\bigl(\beta, 1, \bfG_\infty(\beta)\bigr) = L\bigl(1, \bfG_\infty(\beta)\bigr) \\
+&= \nu! \, \widetilde{D}(\alpha) c - \sum_{s=0}^{m-1} \sum_{j=0}^\nu c_{s, j} F_{s, \infty}^{(j)}(\beta).
+\end{align*}
+Comparing with the second identity in~\eqref{eq:dual-eval} gives $\nu! \widetilde{D}(\alpha) f_\infty(\alpha) = \nu! \widetilde{D}(\alpha) c$ in $\RR$. Since $\nu! \ge 1$ and $\widetilde{D}(\alpha) \neq 0$, dividing by $\nu! \widetilde{D}(\alpha) \in \QQ^\times$ gives $f_\infty(\alpha) = c$ in $\RR$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:multi}]
+Discard any $f_t \equiv 0$. For each remaining $f_t$, construct its minimal companion matrix $A^{[t]}(z) \in \GL_{m_t}(\QQ(z))$ via Steps~A--B of Theorem~\ref{thm:dual-place}. Choose a single integer $M \ge 0$ large enough that $\beta := \alpha^{k^M}$ is simultaneously regular for every $A^{[t]}(z)$. For each $t$, obtain $\nu_t \ge 0$, $\widetilde{D}_t(\alpha) \in \QQ^\times$, rational coefficients $c_{t, s, j} \in \QQ$, and the derivative system $\bfG^{[t]}(z) = \widetilde{A}^{[t]}(z) \bfG^{[t]}(z^k)$ as in Steps~C--D. Form the block-diagonal $k$-Mahler system
+\[
+\widehat{\bfG}(z) := \bigl(1, \bfG^{[1]}(z)^\top, \dots, \bfG^{[r]}(z)^\top\bigr)^\top = \diag\bigl(1, \widetilde{A}^{[1]}(z), \dots, \widetilde{A}^{[r]}(z)\bigr) \widehat{\bfG}(z^k),
+\]
+for which $\beta$ is regular and all coordinates converge on both $D_p(0, R'_p)$ and $D_\infty(0, R'_\infty)$. Defining the $\QQ$-linear form
+\[
+L\bigl(X_0, \bfX^{[1]}, \dots, \bfX^{[r]}\bigr) := \gamma_0 X_0 - \sum_{t=1}^r \frac{\gamma_t}{\nu_t! \, \widetilde{D}_t(\alpha)} \sum_{s=0}^{m_t - 1} \sum_{j=0}^{\nu_t} c_{t, s, j} X_{t, s, j},
+\]
+we have $L(1, \bfG_p^{[1]}(\beta), \dots, \bfG_p^{[r]}(\beta)) = \gamma_0 - \sum_{t=1}^r \gamma_t f_{t, p}(\alpha) = 0$ in $\Qp$. Lifting via Theorem~\ref{thm:lifting} and Corollary~\ref{cor:descent} and evaluating at $z = \beta$ in $\RR$ gives $0 = L(1, \bfG_\infty^{[1]}(\beta), \dots, \bfG_\infty^{[r]}(\beta)) = \gamma_0 - \sum_{t=1}^r \gamma_t f_{t, \infty}(\alpha)$ in $\RR$.
+\end{proof}
+
+%======================================================================
+\section{Automata, $k$-Regular Sequences, and Scalar Mahler Equations}\label{sec:automata}
+%======================================================================
+
+Fix an integer $k \ge 2$. For any sequence $c : \NN \to S$ into a set $S$, its \emph{$k$-kernel} is the set of subsequences
+\[
+\calK_k(c) := \bigl\{n \longmapsto c(k^i n + r) : i \ge 0,\; 0 \le r < k^i\bigr\}.
+\]
+A sequence $c$ is \emph{$k$-automatic} if $\calK_k(c)$ is finite; a sequence $c : \NN \to \QQ$ is \emph{$k$-regular over $\QQ$} (see~\cite{AS92}) if the $\QQ$-vector space $W := \Span_{\QQ} \calK_k(c) \subseteq \QQ^\NN$ is finite-dimensional. Every $\QQ$-valued $k$-automatic sequence is $k$-regular.
+
+\begin{lemma}[Bounded-Discrepancy Partial Sums of $k$-Automatic Sequences]\label{lem:A}
+Let $k \ge 2$, let $b : \NN \to \ZZ$ be $k$-automatic, and define its partial-sum sequence $e(n) := \sum_{j=0}^{n-1} b(j)$ (with empty sum $e(0) = 0$). If $|e(n)| \le E$ for all $n \ge 0$ (for some $E \in \NN$), then $e : \NN \to \ZZ$ is $k$-automatic.
+\end{lemma}
+
+\begin{remark}\label{rem:lemA-lit}
+Lemma~\ref{lem:A} can alternatively be deduced from Allouche--Shallit~\cite{AS92} by combining closure of $k$-regular sequences under partial sums with~\cite[Theorem~2.3]{AS92} (a finite-valued $k$-regular sequence is $k$-automatic). Below we give a completely self-contained, elementary, choice-free proof directly via Myhill--Nerode $k$-kernel finiteness with an explicit quantitative bound $|\calK_k(e)| \le (4E+1)^{2|Q|}$.
+\end{remark}
+
+\begin{proof}[Proof of Lemma~\ref{lem:A}]
+Write $g_{i,t}(m) := b(k^i m + t)$ for $i \ge 0$ and $0 \le t < k^i$, so $\calK_k(b) = \{g_{i,t} : i \ge 0,\, 0 \le t < k^i\}$ is finite. Since $|b(n)| = |e(n+1) - e(n)| \le 2E$, the image $\Img(b) \subseteq [-2E, 2E] \cap \ZZ$ is finite.
+
+\begin{enumerate}[label=\textup{(\arabic*)}]
+\item \emph{Myhill--Nerode evaluation map:} Define $\Phi : \NN \to (\calK_k(b) \to \ZZ)$ by $\Phi(m)(g) := g(m)$, and set $Q := \Phi(\NN)$. Since every $g \in \calK_k(b)$ takes values in $\Img(b)$, $Q$ is finite ($|Q| \le |\Img(b)|^{|\calK_k(b)|}$).
+
+\item \emph{Exact block decomposition:} For every $i \ge 0$, $0 \le r < k^i$, and $n \ge 0$, partitioning $\{0, \dots, k^i n + r - 1\}$ into $\{0, \dots, k^i n - 1\}$ (indexed by $j = k^i m + t$ with $0 \le m < n$, $0 \le t < k^i$) and $\{k^i n, \dots, k^i n + r - 1\}$ yields
+\[
+e(k^i n + r) = \sum_{m=0}^{n-1} \left(\sum_{t=0}^{k^i - 1} b(k^i m + t)\right) + \sum_{t=0}^{r-1} b(k^i n + t).
+\]
+
+\item \emph{Choice-free factorization through $Q$:} For each $i \ge 0$ and $0 \le r < k^i$, define $\beta_i, \gamma_{i,r} : Q \to \ZZ$ directly by
+\[
+\beta_i(q) := \sum_{t=0}^{k^i - 1} q(g_{i,t}), \qquad \gamma_{i,r}(q) := \sum_{t=0}^{r-1} q(g_{i,t}).
+\]
+Then for every $m, n \ge 0$, $\beta_i(\Phi(m)) = \sum_{t=0}^{k^i-1} b(k^i m + t) = e(k^i(m+1)) - e(k^i m)$ and $\gamma_{i,r}(\Phi(n)) = \sum_{t=0}^{r-1} b(k^i n + t) = e(k^i n + r) - e(k^i n)$.
+
+\item \emph{Uniform range bound on $Q$:} Because $Q = \Phi(\NN)$ is the exact image of $\NN$, every $q \in Q$ has the form $\Phi(m)$ for some $m \in \NN$, whence $\beta_i(q), \gamma_{i,r}(q) \in [-2E, 2E] \cap \ZZ$. Thus $(\beta_i, \gamma_{i,r}) \in (Q \to [-2E, 2E] \cap \ZZ)^2$.
+
+\item \emph{Finiteness of $\calK_k(e)$:} Define $\Psi : (Q \to [-2E, 2E] \cap \ZZ)^2 \to (\NN \to \ZZ)$ by $\Psi(\beta, \gamma)(n) := \sum_{m=0}^{n-1} \beta(\Phi(m)) + \gamma(\Phi(n))$. By~(2)--(3), the kernel element $n \mapsto e(k^i n + r)$ equals $\Psi(\beta_i, \gamma_{i,r})$. Hence
+\[
+\calK_k(e) \subseteq \Psi\!\bigl((Q \to [-2E, 2E] \cap \ZZ)^2\bigr), \qquad |\calK_k(e)| \le (4E + 1)^{2|Q|} < \infty. \qedhere
+\]
+\end{enumerate}
+\end{proof}
+
+\begin{lemma}[$k$-Regularity Implies Scalar $k$-Mahler and Universal Unit-Disk Convergence]\label{lem:B}
+Let $k \ge 2$ and let $c : \NN \to \QQ$ be a $k$-regular sequence over $\QQ$, with $W := \Span_{\QQ} \calK_k(c) \subseteq \QQ^\NN$ of finite dimension $D := \dim_{\QQ} W < \infty$. Set $F(z) := \sum_{n=0}^\infty c(n) z^n \in \QQ[[z]]$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item \emph{(Becker~\cite{Bec94})} There exist an integer $d \ge 1$ and polynomials $A_0, \dots, A_d \in \QQ[z]$ with $A_0(z) \not\equiv 0$ and $A_d(z) \not\equiv 0$ such that
+\[
+\sum_{\ell=0}^d A_\ell(z)\, F(z^{k^\ell}) = 0 \quad \text{in } \QQ[[z]].
+\]
+More precisely, if $c \not\equiv 0$ then one may take $1 \le d \le D$, whereas if $c \equiv 0$ then $F(z) = 0$ satisfies $1 \cdot F(z) + 1 \cdot F(z^k) = 0$ ($d = 1$).
+\item \emph{(Universal dual-place convergence)} For $v = \infty$ (Allouche--Shallit~\cite[Theorem~2.10]{AS92}) and for \emph{every prime} $v = \ell$ (without any $\ell$-integrality hypothesis on $c$), there exist constants $C_v, \alpha_v \ge 0$ such that $|c(n)|_v \le C_v (n+1)^{\alpha_v}$ for all $n \ge 0$. Consequently, $F(z)$ converges on both $D_\infty(0, 1)$ and $D_\ell(0, 1)$ ($R_\infty \ge 1$ and $R_\ell \ge 1$ for every prime $\ell$).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $c \equiv 0$, then $F(z) = 0$ trivially satisfies $1 \cdot F(z) + 1 \cdot F(z^k) = 0$ (with $A_0 = A_1 = 1$) and $|c(n)|_v = 0$ for all $v$ and $n$. Assume henceforth that $c \not\equiv 0$, so $D \ge 1$.
+
+Choose a $\QQ$-basis $g_1, \dots, g_D$ of $W$ with $g_1 = c$. Since $h(n) = c(k^a n + b)$ implies $h(kn + r) = c(k^{a+1} n + (k^a r + b))$ with $0 \le k^a r + b < k^{a+1}$, each sequence $n \mapsto g_i(kn + r)$ lies in $W$. Hence there exist unique matrices $A_0, \dots, A_{k-1} \in M_D(\QQ)$ (with entries $\gamma_{i,r,j}$) such that the column vector $\bfg(n) := (g_1(n), \dots, g_D(n))^\top$ satisfies
+\begin{equation}\label{eq:reg-linear}
+\bfg(kn + r) = A_r \bfg(n) \qquad \forall n \ge 0,\; \forall r \in \{0, \dots, k-1\}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Proof of \textup{(i)}.}
+Let $G_i(z) := \sum_{n=0}^\infty g_i(n) z^n \in \QQ[[z]]$ ($1 \le i \le D$) and $\bfG(z) := (G_1(z), \dots, G_D(z))^\top$, with $G_1(z) = F(z)$. By~\eqref{eq:reg-linear},
+\[
+G_i(z) = \sum_{r=0}^{k-1} z^r \sum_{m=0}^\infty g_i(km + r) z^{km} = \sum_{j=1}^D M_{i,j}(z)\, G_j(z^k), \qquad M_{i,j}(z) := \sum_{r=0}^{k-1} \gamma_{i,r,j} z^r \in \QQ[z],
+\]
+i.e., $\bfG(z) = M(z)\bfG(z^k)$ with $M(z) \in M_D(\QQ[z])$. Without assuming $M(z)$ is invertible, substituting $z \mapsto z^{k^j}, z^{k^{j+1}}, \dots, z^{k^{D-1}}$ yields the \emph{backward} iteration
+\[
+\bfG(z^{k^j}) = M(z^{k^j}) M(z^{k^{j+1}}) \cdots M(z^{k^{D-1}}) \bfG(z^{k^D}) \qquad (0 \le j \le D)
+\]
+(where the empty product at $j = D$ is $I_D$). Taking the first coordinate shows that all $D + 1$ series $F(z), F(z^k), \dots, F(z^{k^D})$ belong to $\Span_{\QQ(z)}\{G_1(z^{k^D}), \dots, G_D(z^{k^D})\} \subseteq \QQ((z))$, a $\QQ(z)$-vector space of dimension at most $D$. Clearing denominators yields polynomials $P_0, \dots, P_D \in \QQ[z]$, not all zero, such that $\sum_{j=0}^D P_j(z) F(z^{k^j}) = 0$.
+
+Let $s \ge 0$ be minimal with $P_s(z) \not\equiv 0$. Write $P_j(z) = \sum_{u=0}^{k^s - 1} z^u Q_{j,u}(z^{k^s})$ with $Q_{j,u} \in \QQ[X]$, and pick $u$ with $Q_{s,u}(X) \not\equiv 0$. Since every $F(z^{k^j})$ ($j \ge s$) lies in $\QQ[[z^{k^s}]]$, extracting exponents congruent to $u \pmod{k^s}$ gives $\sum_{\ell=0}^{D-s} Q_{s+\ell, u}(X) F(X^{k^\ell}) = 0$. Let $d$ be the largest $\ell$ with $Q_{s+\ell, u} \not\equiv 0$. Since $F \neq 0$ and $\QQ[[X]]$ is an integral domain, $Q_{s,u}(X) F(X) \neq 0$, forcing $1 \le d \le D - s \le D$. Setting $A_\ell := Q_{s+\ell, u}$ ($0 \le \ell \le d$) gives $A_0 \not\equiv 0$ and $A_d \not\equiv 0$.
+
+\smallskip
+\noindent\emph{Proof of \textup{(ii)}.}
+For any integer $n \ge 1$ with base-$k$ expansion $n = \sum_{s=0}^{L-1} d_s k^s$ ($d_s \in \{0, \dots, k-1\}$, $d_{L-1} \neq 0$, so $L \le \log_k(n+1) + 1$), strong induction on $n$ via~\eqref{eq:reg-linear} yields
+\[
+\bfg(n) = A_{d_0} A_{d_1} \cdots A_{d_{L-1}} \bfg(0).
+\]
+\begin{itemize}
+\item At any prime $v = \ell$: the ultrametric matrix norm $\|M\|_\ell := \max_{i,j} |M_{i,j}|_\ell$ is submultiplicative ($\|M_1 M_2\|_\ell \le \|M_1\|_\ell \|M_2\|_\ell$). Setting $B_\ell := \max(1, \max_{0 \le r < k} \|A_r\|_\ell)$ gives
+\[
+|c(n)|_\ell \le \|\bfg(0)\|_\ell B_\ell^L \le \|\bfg(0)\|_\ell B_\ell (n+1)^{\log_k B_\ell}.
+\]
+\item At $v = \infty$: setting $B_\infty := \max(1, D \max_{r, i, j} |(A_r)_{i,j}|_\infty)$ yields the archimedean bound of Allouche--Shallit~\cite[Theorem~2.10]{AS92}:
+\[
+|c(n)|_\infty \le \|\bfg(0)\|_\infty B_\infty^L \le \|\bfg(0)\|_\infty B_\infty (n+1)^{\log_k B_\infty}.
+\]
+\end{itemize}
+(For $n = 0$, the same bounds hold trivially upon adjusting the constant $C_v$ to exceed $|c(0)|_v$.) At every place $v \in \{\infty\} \cup \{\text{primes}\}$, $\limsup_{n \to \infty} |c(n)|_v^{1/n} \le 1$, so $R_v \ge 1$.
+\end{proof}
+
+We also record the elementary closure properties of $k$-automaticity needed for Theorem~\ref{thm:collatz}.
+
+\begin{lemma}[Arithmetic Progressions and Pointwise Maps of $k$-Automatic Sequences]\label{lem:ap-closure}
+Let $k \ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $\omega : \NN \to S$ is $k$-automatic and $L \ge 1$, $0 \le r < L$, then $u_r(n) := \omega(Ln + r)$ is $k$-automatic with $|\calK_k(u_r)| \le L |\calK_k(\omega)|$.
+\item If $x_1, \dots, x_t$ are $k$-automatic sequences and $\Psi$ is any function on the product of their codomains, then $n \mapsto \Psi(x_1(n), \dots, x_t(n))$ is $k$-automatic with $k$-kernel size at most $\prod_{j=1}^t |\calK_k(x_j)|$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) For any $i \ge 0$ and $0 \le t < k^i$, we have $0 \le Lt + r \le L(k^i - 1) + L - 1 = L k^i - 1$, so Euclidean division gives $Lt + r = k^i s + v$ with $0 \le v < k^i$ and $0 \le s < L$. Thus
+\[
+u_r(k^i n + t) = \omega\bigl(k^i(Ln + s) + v\bigr) = g_{i, v}(Ln + s),
+\]
+where $g_{i, v}(m) := \omega(k^i m + v) \in \calK_k(\omega)$. Hence every element of $\calK_k(u_r)$ has the form $n \mapsto g(Ln + s)$ with $g \in \calK_k(\omega)$ and $0 \le s < L$, giving $|\calK_k(u_r)| \le L |\calK_k(\omega)| < \infty$.
+
+(ii) The $(i, r)$-th $k$-kernel element of $n \mapsto \Psi(x_1(n), \dots, x_t(n))$ is completely determined by the $t$-tuple $(n \mapsto x_1(k^i n + r), \dots, n \mapsto x_t(k^i n + r)) \in \prod_{j=1}^t \calK_k(x_j)$.
+\end{proof}
+
+%======================================================================
+\section{Proofs of Theorem~\ref{thm:pq-affine}, Corollaries~\ref{cor:rounding}--\ref{cor:floor}, and Theorem~\ref{thm:collatz}}\label{sec:applications}
+%======================================================================
+
+\begin{proof}[Proof of Theorem~\ref{thm:pq-affine}]
+Set $\alpha := p/q \in \QQ^\times$ and $G(z) := \sum_{n=0}^\infty d_n z^n \in \QQ[[z]]$. Since $v_\ell(p) > v_\ell(q)$ and $0 < p < q$, we have
+\[
+0 < |\alpha|_\ell = \ell^{-(v_\ell(p) - v_\ell(q))} < 1 \qquad \text{and} \qquad 0 < |\alpha|_\infty = \frac{p}{q} < 1.
+\]
+By Lemma~\ref{lem:B}, $G(z)$ is a scalar $k$-Mahler series over $\QQ$ converging on both $D_\ell(0, 1)$ and $D_\infty(0, 1)$ ($R_\ell \ge 1$ and $R_\infty \ge 1$).
+
+For every integer $N \ge 1$, the exact algebraic telescoping identity
+\begin{equation}\label{eq:pq-tel}
+\begin{aligned}
+\sum_{n=0}^{N-1} d_n \alpha^n &= \sum_{n=0}^{N-1} \bigl(p m_{n+1} - q m_n\bigr) \left(\frac{p}{q}\right)^n \\
+&= q \sum_{n=0}^{N-1} \left(m_{n+1}\alpha^{n+1} - m_n \alpha^n\right) = q\bigl(m_N \alpha^N - m_0\bigr)
+\end{aligned}
+\end{equation}
+holds simultaneously in $\Ql$ and in $\RR$.
+\begin{itemize}
+\item At $v = \ell$: because $m_N \in \ZZ_{(\ell)}$, we have $|m_N \alpha^N|_\ell \le |\alpha|_\ell^N \to 0$ as $N \to \infty$, so~\eqref{eq:pq-tel} yields $G_\ell(\alpha) = -q m_0 \in \QQ$ in $\Ql$.
+\item At $v = \infty$: convergence of $\sum_{n=0}^\infty d_n \alpha^n$ in $\RR$ forces the existence of $K := \lim_{N \to \infty} m_N \alpha^N \in \RR$, with $G_\infty(\alpha) = q(K - m_0)$ in $\RR$.
+\end{itemize}
+Applying Theorem~\ref{thm:dual-place} (with prime $\ell$ and $c = -q m_0 \in \QQ$) gives $G_\infty(\alpha) = -q m_0$ in $\RR$. Therefore $q(K - m_0) = -q m_0$, whence $K = 0$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rounding}]
+By assumption, $K = \lim_{n \to \infty} m_n (p/q)^n = x \neq 0$, so Theorem~\ref{thm:pq-affine} immediately implies that $(d_n)_{n \ge 0}$ is not $k$-regular for any $k \ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item For a $Z_{q/p}$-number $x > 0$, writing $\theta_n := \{x(q/p)^n\} \in [0, 1/p)$ and $m_n = \floor{x(q/p)^n} = x(q/p)^n - \theta_n$ gives $m_n = x(q/p)^n + O(1) = x(q/p)^n + o((q/p)^n)$ and
+\[
+d_n = p m_{n+1} - q m_n = q \theta_n - p \theta_{n+1} \in (-1, q/p) \cap \ZZ = \{0, 1, \dots, \floor{(q-1)/p}\}.
+\]
+When $q/p = 3/2$, $d_n \in \{0, 1\}$ and $d_n = 2 m_{n+1} - 3 m_n \equiv m_n \pmod{2}$, so $d_n = m_n \bmod 2$. Note that even when $0 < x < 1$ (so $m_0 = 0$), we directly have $G_\ell(p/q) = 0 \neq qx = G_\infty(p/q)$ without any shifting.
+\item For $(p, q) = (2, 3)$, $x = 1$, and $\theta = 1/2$, we have $m_0 = 1$, $m_n = (3/2)^n + \delta_n$ with $\delta_n \in (-1/2, 1/2]$, so $d_n = 2 m_{n+1} - 3 m_n = 2 \delta_{n+1} - 3 \delta_n \in (-5/2, 5/2) \cap \ZZ = \{-2, -1, 0, 1, 2\}$, $G_2(2/3) = -3$, and $G_\infty(2/3) = 3(1 - 1) = 0$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ceiling}]
+Note first that $2 \le p < q$ and $p \nmid q$ is equivalent to $p, q \in \ZZ_{>0}$ with $p < q$ and $p \nmid q$ (since $p = 1$ always divides $q$). By definition of ceiling, $q m_n / p \le m_{n+1} < q m_n / p + 1$, so $d_n = p m_{n+1} - q m_n \in \{0, \dots, p-1\}$ for all $n \ge 0$. An integer $m_0$ is a fixed point ($m_1 = m_0$) if and only if $q m_0 \le p m_0 < q m_0 + p$, i.e., $-(p-1) \le (q-p)m_0 \le 0$, equivalently $-\frac{p-1}{q-p} \le m_0 \le 0$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $-\frac{p-1}{q-p} \le m_0 \le 0$, induction gives $m_n = m_0$ and $d_n = -(q-p)m_0$ for all $n \ge 0$, so $K = \lim_{n \to \infty} m_0 (p/q)^n = 0$.
+\item Since $0 \le d_n \le p - 1$ for all $n \ge 0$, the exact telescoping identity~\eqref{eq:pq-tel} yields
+\[
+K = m_0 + \frac{1}{q} \sum_{n=0}^\infty d_n \left(\frac{p}{q}\right)^n \in \left[m_0,\; m_0 + \frac{p-1}{q-p}\right].
+\]
+If $m_0 \ge 1$, then $K \ge m_0 \ge 1 > 0$; if $m_0 < -\frac{p-1}{q-p}$, then $K \le m_0 + \frac{p-1}{q-p} < 0$. In every non-fixed-point case $K \neq 0$, so Theorem~\ref{thm:pq-affine} implies that $(d_n)_{n \ge 0}$ is not $k$-regular for any $k \ge 2$. \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:floor}]
+By definition of floor, $q m_n / p - 1 < m_{n+1} \le q m_n / p$, so $d_n = p m_{n+1} - q m_n \in \{-(p-1), \dots, 0\}$ for all $n \ge 0$. An integer $m_0$ is a fixed point ($m_1 = m_0$) if and only if $0 \le (q-p)m_0 \le p - 1$, equivalently $0 \le m_0 \le \frac{p-1}{q-p}$.
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item If $0 \le m_0 \le \frac{p-1}{q-p}$, then $m_n \equiv m_0$, $d_n \equiv -(q-p)m_0$, and $K = 0$.
+\item Since $-(p-1) \le d_n \le 0$ for all $n \ge 0$, telescoping~\eqref{eq:pq-tel} gives
+\[
+K = m_0 + \frac{1}{q} \sum_{n=0}^\infty d_n \left(\frac{p}{q}\right)^n \in \left[m_0 - \frac{p-1}{q-p},\; m_0\right].
+\]
+If $m_0 > \frac{p-1}{q-p}$, then $K \ge m_0 - \frac{p-1}{q-p} > 0$; if $m_0 \le -1$, then $K \le m_0 \le -1 < 0$. Hence $K \neq 0$ for every non-fixed-point $m_0 \in \ZZ$, and Theorem~\ref{thm:pq-affine} implies that $(d_n)_{n \ge 0}$ is not $k$-regular for any $k \ge 2$. (Alternatively, Corollary~\ref{cor:floor} also follows from Corollary~\ref{cor:ceiling} via the exact involution $m_n^{\mathrm{floor}}(-m_0) = -m_n^{\mathrm{ceil}}(m_0)$.) \qedhere
+\end{enumerate}
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:collatz}]
+Since $q \ge 3$ and $b \in \ZZ$ are both odd, $T_{q,b}(m) \in \ZZ$ for all $m \in \ZZ$, and for every $j \ge 0$ the transition~\eqref{eq:Tqb} reads
+\[
+2 m_{j+1} = q^{\omega_j} m_j + b \omega_j.
+\]
+Using $S(j+1) = S(j) + \omega_j$, multiplying by $2^j / q^{S(j+1)}$ yields the step telescoping identity
+\[
+\frac{2^{j+1}}{q^{S(j+1)}} m_{j+1} - \frac{2^j}{q^{S(j)}} m_j = b \omega_j \frac{2^j}{q^{S(j+1)}}.
+\]
+Set $e(n) := S(Ln) - a n \in [-E, E] \cap \ZZ$ and $\alpha := 2^L / q^a \in \QQ^\times$. Summing over $j = 0, \dots, LM - 1$ and grouping into $M$ blocks of length $L$ ($j = Ln + r$, where $S(Ln + r + 1) = a n + e(n) + \sum_{u=0}^r \omega_{Ln+u}$) gives the exact block telescoping identity for all $M \ge 0$:
+\begin{equation}\label{eq:collatz-tel}
+\begin{aligned}
+\alpha^M q^{-e(M)} m_{LM} - m_0 &= \sum_{n=0}^{M-1} c_n \alpha^n, \\
+c_n &:= b \sum_{r=0}^{L-1} \omega_{Ln+r} \frac{2^r}{q^{e(n) + \sum_{u=0}^r \omega_{Ln+u}}} \in \ZZ\!\left[\frac{1}{q}\right] \subset \ZZ_{(2)}.
+\end{aligned}
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 1: $k$-automaticity of $(c_n)_{n \ge 0}$.}
+By Lemma~\ref{lem:ap-closure}(i), each arithmetic-progression subsequence $u_r(n) := \omega_{Ln+r}$ ($0 \le r < L$) is $k$-automatic. By Lemma~\ref{lem:ap-closure}(ii), the block excess $B(m) := \sum_{r=0}^{L-1} \omega_{Lm+r} - a$ is $k$-automatic. Since $e(n) = \sum_{m=0}^{n-1} B(m)$ satisfies $|e(n)| \le E$ for all $n \ge 0$, Lemma~\ref{lem:A} implies that $e : \NN \to \ZZ$ is $k$-automatic. Applying Lemma~\ref{lem:ap-closure}(ii) once more shows that $c_n$, being an explicit function of the $(L+1)$-tuple $(e(n), u_0(n), \dots, u_{L-1}(n))$, is a finite-valued $\QQ$-valued $k$-automatic (hence $k$-regular) sequence.
+
+\smallskip
+\noindent\emph{Step 2: Dual-place evaluation.}
+Put $G(z) := \sum_{n=0}^\infty c_n z^n \in \QQ[[z]]$. By Lemma~\ref{lem:B}, $G(z)$ is a scalar $k$-Mahler function over $\QQ$ converging on both $D_2(0, 1)$ and $D_\infty(0, 1)$ ($R_2 \ge 1$, $R_\infty \ge 1$). Since $q$ is odd and $2^L < q^a$, we have
+\[
+0 < |\alpha|_2 = 2^{-L} < 1 \qquad \text{and} \qquad 0 < |\alpha|_\infty = \frac{2^L}{q^a} < 1.
+\]
+\begin{itemize}
+\item At $v = 2$: because $q$ is a $2$-adic unit and $m_{LM} \in \ZZ$, we have $|\alpha^M q^{-e(M)} m_{LM}|_2 \le 2^{-LM} \to 0$ as $M \to \infty$, so~\eqref{eq:collatz-tel} gives $G_2(\alpha) = -m_0 \in \QQ$ in $\QQ_2$.
+\item At $v = \infty$: convergence of $\sum_{n=0}^\infty c_n \alpha^n$ in $\RR$ ensures that $K_\omega := \lim_{M \to \infty} \alpha^M q^{-e(M)} m_{LM} = m_0 + G_\infty(\alpha) \in \RR$ exists.
+\end{itemize}
+By Theorem~\ref{thm:dual-place} (with $p = 2$ and $c = -m_0$), $G_\infty(\alpha) = G_2(\alpha) = -m_0$ in $\RR$, forcing
+\begin{equation}\label{eq:K-zero}
+K_\omega = m_0 + G_\infty(\alpha) = 0.
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3: Proof of \textup{(a)} and \textup{(b)}.}
+For part~\textup{(a)}, combining~\eqref{eq:collatz-tel} and~\eqref{eq:K-zero} gives $\alpha^M q^{-e(M)} m_{LM} = -\sum_{n=M}^\infty c_n \alpha^n$ for every $M \ge 0$. Since $|e(n)| \le E$, we have $C_{\max} := \max_{n \ge 0} |c_n|_\infty \le |b| 2^L q^E$, and the factors $\alpha^M$ cancel identically:
+\[
+|m_{LM}| \le q^{e(M)} \sum_{n=M}^\infty |c_n|_\infty \alpha^{n-M} \le \frac{C_{\max}\, q^E}{1 - \alpha} \qquad \forall M \ge 0.
+\]
+Thus $(m_{LM})_{M \ge 0}$ takes only finitely many integer values; by the pigeonhole principle $m_{LM_1} = m_{LM_2}$ for some $0 \le M_1 < M_2$. Determinism of $T_{q,b}$ forces the full orbit $(m_n)_{n \ge 0}$ to be eventually periodic and uniformly bounded.
+
+For part~\textup{(b)}, suppose $m_0 b > 0$. If $m_0 > 0$ and $b > 0$, then $c_n \ge 0$ for all $n \ge 0$, so $G_\infty(\alpha) \ge 0$ and $K_\omega = m_0 + G_\infty(\alpha) \ge m_0 \ge 1 > 0$, contradicting~\eqref{eq:K-zero}. Symmetrically, if $m_0 < 0$ and $b < 0$, then $c_n \le 0$ for all $n \ge 0$, so $K_\omega = m_0 + G_\infty(\alpha) \le m_0 \le -1 < 0$ (equivalently, applying the symmetry $(m_n, b) \mapsto (-m_n, -b)$ reduces to the positive case), again contradicting~\eqref{eq:K-zero}. Hence no such orbit exists.
+\end{proof}
+
+%======================================================================
+\section{Non-Tautological Numerical Litmus Controls}\label{sec:controls}
+%======================================================================
+
+To test every hypothesis, conclusion, and sharp boundary of Theorems~\ref{thm:dual-place}, \ref{thm:pq-affine}, and~\ref{thm:collatz} against independent computations, we implemented five non-tautological numerical controls in \texttt{scripts/verify\_mahler\_rigidity.py}. All rational identities are verified using exact arbitrary-precision rational arithmetic (\texttt{fractions.Fraction}), all $2$-adic evaluations are computed exactly modulo $2^{100}$ in $\ZZ_{(2)}$, and all real sums are evaluated to $60$ decimal digits (\texttt{decimal.Decimal}). The exact verbatim results produced by running \texttt{scripts/verify\_mahler\_rigidity.py} are summarized in Table~\ref{tab:controls} and detailed below.
+
+\begin{table}[ht]
+\centering
+\caption{Summary of the five non-tautological numerical litmus controls from \texttt{scripts/verify\_mahler\_rigidity.py}. Controls~1, 2, 4, and~5b use the unnormalized forcing $d_n = p m_{n+1} - q m_n$ of~\eqref{eq:pq-tel} (so $G_2 = -q m_0$), whereas Controls~3 and~5a use the normalized Collatz block coefficients $c_n$ of~\eqref{eq:collatz-tel} (dividing by $q^{S(j+1)}$, so $G_2 = -m_0$).}\label{tab:controls}
+\scriptsize
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Control & $\alpha$ & $G_2(\alpha) \bmod 2^{100}$ & Real sum $G_\infty(\alpha)$ & Gap / Outcome \\
+\midrule
+1.\ Ceiling $(2,3)$, $m_0=1$ ($g_{3/2}$) & $2/3$ & $-3$ & $1.866811508654301948$ & $4.866811508654301948$ ($= 3\omega_{3/2}$) \\
+2a.\ Floor $(2,3)$, $m_0=1$ (fixed) & $2/3$ & $-3$ & $-3.000000000000000$ & $0.000000000000000$ ($K = 0$) \\
+2a.\ Floor $(2,3)$, $m_0=2$ & $2/3$ & $-6$ & $-1.133188491345698$ & $4.866811508654302$ ($K = \omega_{3/2}$) \\
+2a.\ Floor $(2,3)$, $m_0=5$ & $2/3$ & $-15$ & $-2.322245986877725$ & $12.677754013122275$ ($K > 0$) \\
+2b.\ Steering $(3/2)^n$, $m_0=1$ & $2/3$ & $-3$ & $-3.402\times 10^{-36}$ & $3.000000000000000$ ($G_\infty = 0$) \\
+2c.\ Ceiling $(4,6)$, $m_0=1$ & $2/3$ & $-6$ & $3.733623017308604$ & $9.733623017308604$ ($K = \omega_{3/2}$) \\
+3.\ $3n-1$ cycle $5\to 7\to 10\to 5$ ($c_n$, Eq.~\eqref{eq:collatz-tel}) & $8/9$ & $-5$ & $-5.000000000000000000$ & $1.017\times 10^{-30}$ ($K_\omega = 0$) \\
+4.\ Thue--Morse $m_n = 3+t_n$ & $2/3$ & $-9$ & $-9.000000000000000000$ & $7.260\times 10^{-35}$ ($K = 0$) \\
+5a.\ Subcritical $1\to 2\to 1$ & $4/3$ & $-1$ & $S_{60} = 3.1356\times 10^{7}$ & Real diverges as $(4/3)^M$ \\
+5b.\ $p\mid q=(2,4)$, $d_n=2t_n$ & $1/2$ & diverges & $1.649816134560430$ & $K = 1.412454033640108$, finite div. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{enumerate}[label=\textbf{Control \arabic*.}, leftmargin=*]
+\item \emph{Positive target: ceiling map $m_{n+1} = \ceil{3 m_n / 2}$, $m_0 = 1$ ($g_{3/2}$).}
+The first $20$ digits of $g_{3/2}$ are \texttt{10110001101001101010}. Exact rational telescoping~\eqref{eq:pq-tel} holds with maximum error $0$ for $N = 1, \dots, 200$. At $N = 200$, the $2$-adic partial sum satisfies $S_{200} \equiv -3 \pmod{2^{100}}$, while the real sum is $S_{200} = 1.866811508654301948$ (giving $\omega_{3/2} = 1.622270502884767316$) and the dual-place gap is $4.866811508654301948 = 3\omega_{3/2}$. Counting distinct $k$-kernel prefixes of length $48$ confirms maximal growth without saturation: for $k = 2$, the cumulative distinct count reaches $511, 1023, 2047$ at $i = 8, 9, 10$; for $k = 3$, it reaches $121, 364, 1093$ at $i = 4, 5, 6$; and for $k = 5$, it reaches $156, 781$ at $i = 3, 4$.
+
+\item \emph{Positive targets: floor map $m_{n+1} = \floor{3 m_n / 2}$, nearest-integer steering word, and non-coprime $(4,6)$ ceiling.}
+\begin{itemize}
+\item \emph{Floor map $(2,3)$:} At the fixed-point threshold $m_0 = 1$, $G_2(2/3) = -3$, $G_\infty(2/3) = -3.000000000000000$, $K = 0.000000000000000$, and gap $= 0.000000000000000$. At $m_0 = 2$ (where $m_n^{\mathrm{floor}}(2) = m_n^{\mathrm{ceil}}(1) + 1$), both values are strictly negative yet distinct: $G_2(2/3) = -6$, $G_\infty(2/3) = -1.133188491345698$, $K = 1.622270502884767$, and gap $= 4.866811508654302$. At the genuinely distinct orbit $m_0 = 5$, $G_2(2/3) = -15$, $G_\infty(2/3) = -2.322245986877725$, $K = 4.225918004374092$, and gap $= 12.677754013122275$.
+\item \emph{Nearest-integer steering word $(3/2)^n$ ($m_0 = 1$):} Digits lie in $\{-2, -1, 0, 1, 2\}$, with $G_2(2/3) = -3$, $G_\infty(2/3) = -3.402\times 10^{-36}$ (exact $0$), and gap $= 3.000000000000000$.
+\item \emph{Non-coprime $(p,q) = (4,6)$ ceiling ($m_0 = 1$, $\gcd(4,6) = 2$, $4 \nmid 6$):} Digits lie in $\{0, 2\}$, with $G_2(2/3) = -6$, $G_\infty(2/3) = 3.733623017308604$, and $K = 1.622270502884767$, verifying Corollary~\ref{cor:ceiling} outside the coprime regime.
+\end{itemize}
+
+\item \emph{Negative control: $3n-1$ supercritical positive cycle $5 \to 7 \to 10 \to 5$.}
+Here $L = 3$, $a = 2$, $\alpha = 8/9$, $e(n) \equiv 0$, and under the normalized block-telescoping convention~\eqref{eq:collatz-tel} (which divides by $q^{S(j+1)}$, so $G_2(\alpha) = -m_0$ rather than $-q^a m_0$), simulating $600$ blocks ($1{,}800$ orbit steps) yields $c_n \equiv c_0 = -5/9$. The $2$-adic sum satisfies $G_2(8/9) \equiv -5 \pmod{2^{100}}$, the real sum over all $600$ simulated blocks is $S_{600} = -5.000000000000000000$, and the dual-place gap is $1.017\times 10^{-30}$ ($K_\omega = 0$), confirming Theorem~\ref{thm:collatz}(a).
+
+\item \emph{Negative control: aperiodic transcendental $2$-automatic bounded orbit via Thue--Morse.}
+Let $t_n = s_2(n) \bmod 2$ be the Thue--Morse sequence, $T(z) = \sum_{n=0}^\infty t_n z^n$, $m_n := 3 + t_n \in \{3, 4\}$ ($m_0 = 3$), and $d_n := 2 m_{n+1} - 3 m_n = -3 + 2 t_{n+1} - 3 t_n \in \{-6, -4, -3, -1\}$. Its generating series $G(z) = -\frac{3}{1-z} + \frac{2-3z}{z} T(z)$ is transcendental over $\QQ(z)$ and satisfies both the inhomogeneous order-$1$ equation $A(z)G(z) + B(z)G(z^2) = R(z)$ with
+\[
+A(z) = (2 - 3z^2)(1 - z^2), \qquad B(z) = -z(1 - z)(2 - 3z)(1 - z^2), \qquad R(z) = -2 - 6z - 12z^2 + 27z^3,
+\]
+and the homogeneous order-$2$ $2$-Mahler equation $P_0(z) G(z) + P_1(z) G(z^2) + P_2(z) G(z^4) = 0$ with $P_0(z) = R(z^2) A(z)$, $P_1(z) = R(z^2) B(z) - R(z) A(z^2)$, and $P_2(z) = -R(z) B(z^2)$. For $\alpha = 2/3$, both equations verify identically with coefficient error $0$ through $\deg < 200$. Moreover, $P_0(2/3) = -140/81$, $P_2(2/3) = -26000/59049$, and $P_0(\alpha^{2^r}) \neq 0$, $P_2(\alpha^{2^r}) \neq 0$ for all $r = 0, \dots, 5$ (and indeed for all $r \ge 0$, since $x = \alpha^{2^r} \in (0, 2/3]$ gives $R(2/3) = -10/3 \neq 0$ and $R(x) \le -2 < 0$ for $x \le 4/9$). Both places converge to the exact same rational value: $G_2(2/3) \equiv -9 \pmod{2^{100}}$, real $S_{200} = -9.000000000000000000$, dual-place gap $= 7.260\times 10^{-35}$ ($K = 0$), and the $2$-kernel saturates at size $6$ for $i = 3, \dots, 8$.
+
+\item \emph{Negative controls: sharp breakdown of dual-place contraction hypotheses.}
+\begin{itemize}
+\item \emph{Control 5a (failure of $|\alpha|_\infty < 1$):} For the subcritical $3n+1$ cycle $1 \to 2 \to 1$ ($L = 2, a = 1, \alpha = 4/3, c_n = 1/3$), the $2$-adic sum satisfies $G_2(4/3) \equiv -1 \pmod{2^{100}}$, whereas the real partial sum $S_{60} = 3.1356\times 10^7$ diverges as $(4/3)^M$.
+\item \emph{Control 5b (failure of $p \nmid q$):} For $(p, q) = (2, 4)$ and $m_{n+1} = 2 m_n + t_n$ ($m_0 = 1$, $2$-automatic digits $d_n = 2 t_n$, $\alpha = 1/2$), the real series converges to $G_\infty(1/2) = 1.649816134560430$ with strictly positive limit $K = 1.412454033640108 > 0$, while $v_2(d_n \alpha^n) = 1 - n \to -\infty$ whenever $t_n = 1$ (and $|\alpha|_\ell = 1$ for all odd primes $\ell$), so the series diverges at every finite place.
+\end{itemize}
+\end{enumerate}
+
+%======================================================================
+\section{Lean~4 Formalization and Honest Verification Boundary}\label{sec:lean}
+%======================================================================
+
+Alongside this manuscript, we formalized the combinatorial, algebraic, and reduction components of our framework in Lean~4.36.0 with Mathlib across four modules under \texttt{DualPlaceMahler/} plus the root audit module \texttt{DualPlaceMahler.lean}, exporting $52$ distinct machine-checked theorems audited via \texttt{\#print axioms} with \emph{zero} \texttt{sorry} declarations and \emph{zero} custom axioms (all theorems depend solely on standard Lean axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}):
+
+\begin{itemize}
+\item \texttt{DualPlaceMahler/AutomataAndKernel.lean} ($8$ audited theorems): machine-checked proof of Lemma~\ref{lem:A} via the choice-free Myhill--Nerode $k$-kernel construction (\texttt{bounded\_partial\_sum\_kAutomatic}), closure of $k$-automaticity under arithmetic progressions and pointwise maps (\texttt{arith\_prog\_kAutomatic}, \texttt{comp\_kAutomatic}, \texttt{pi\_kAutomatic}, \texttt{tuple\_kAutomatic}, \texttt{prod\_kAutomatic}; Lemma~\ref{lem:ap-closure}), and $k$-automaticity of the block discrepancy $e(n)$ and block coefficients $c_n$ in Theorem~\ref{thm:collatz} (\texttt{blockDiscrepancy\_kAutomatic}, \texttt{collatz\_block\_coeff\_kAutomatic}).
+\item \texttt{DualPlaceMahler/RegularToMahler.lean} ($12$ audited theorems): machine-checked proof of Lemma~\ref{lem:B}(i)--(ii) (\texttt{isKAutomatic\_implies\_isKRegular}, \texttt{kRegular\_exists\_scalar\_mahler} via Becker's backward matrix iteration without inverting $M(z)$ combined with minimal-order iterative mod-$k$ residue extraction \texttt{exists\_minimal\_mahler\_rel} for $A_0, A_d \not\equiv 0$, and both \texttt{kRegular\_archimedean\_poly\_growth} and universal \texttt{kRegular\_ultrametric\_poly\_growth}), together with the algebraic core of Theorem~\ref{thm:dual-place} (Steps~A, B, and~D: \texttt{minimal\_mahler\_p0\_ne\_zero}, \texttt{exists\_minimal\_mahler\_rel}, \texttt{companion\_matrix\_det}, \texttt{chainRulePoly\_diag}, \texttt{formal\_deriv\_substPow}, \texttt{blockLowerTriangular\_det}, \texttt{derivative\_mahler\_det}, and \texttt{derivative\_mahler\_det\_ratFunc}).
+\item \texttt{DualPlaceMahler/LiftingCore.lean} ($13$ audited theorems): machine-checked building blocks of Theorem~\ref{thm:lifting}, comprising Corollary~\ref{cor:descent} (\texttt{subfield\_descent\_linear\_form}), Lemma~\ref{lem:coeff-field} (\texttt{coeff\_field\_index\_bound}, \texttt{mahler\_coeff\_mem\_subfield}), Lemma~\ref{lem:linearity} (\texttt{eventual\_linearity\_subspace\_chain}), Lemma~\ref{lem:doubling} (\texttt{multideg\_doubling\_bound}, \texttt{multideg\_doubling\_iter}), Lemma~\ref{lem:left-mult} (\texttt{column\_wise\_degree\_bound}), the ultrametric branch majorant of Lemma~\ref{lem:branch} (\texttt{ultrametric\_branch\_majorant}), and the Step~(UB) Gauss-norm bounds and power-norm identity $\|(\xi + u)^s\|_\rho = |\xi|_p^s$ (\texttt{gauss\_norm\_nonneg}, \texttt{gauss\_norm\_cauchy}, \texttt{gauss\_norm\_add\_le}, \texttt{gauss\_norm\_mul\_le}, \texttt{gauss\_norm\_xi\_plus\_u\_pow}).
+\item \texttt{DualPlaceMahler/Applications.lean} ($19$ audited theorems): machine-checked open-disk convergence, prime-witness, and telescoping bridges (\texttt{poly\_growth\_tendsto\_padic}, \texttt{poly\_growth\_summable\_abs\_real}, \texttt{poly\_growth\_summable\_real}, \texttt{exists\_prime\_padicNorm\_lt\_one\_of\_not\_dvd}, \texttt{telescoping\_pq\_affine}, \texttt{padic\_hasSum\_of\_telescoping}, \texttt{collatz\_block\_telescoping}) and end-to-end derivations of Theorem~\ref{thm:pq-affine} (\texttt{supercritical\_affine\_rigidity}, \texttt{supercritical\_affine\_rigidity\_int}), Corollaries~\ref{cor:rounding}--\ref{cor:floor} (\texttt{rounding\_word\_not\_kRegular}, \texttt{nearest\_integer\_rounding\_not\_kRegular}, \texttt{ceilingOrbit\_fixed\_iff}, \texttt{ceiling\_map\_not\_kRegular}, \texttt{ceiling\_map\_not\_kAutomatic}, \texttt{floorOrbit\_fixed\_iff}, \texttt{floor\_map\_not\_kRegular}, \texttt{floor\_map\_not\_kAutomatic}), and Theorem~\ref{thm:collatz}(a)--(b) (\texttt{generalized\_collatz\_rigidity\_a} with full-orbit uniform boundedness and eventual periodicity, \texttt{generalized\_collatz\_rigidity\_b}), cleanly parameterized by the plain \texttt{Prop} hypothesis \texttt{DualPlaceSpecializationConsistency} matching Theorem~\ref{thm:dual-place} literally (including explicit open-disk convergence radii $R_p, R_\infty > 0$ discharged via \texttt{kRegular\_ultrametric\_poly\_growth} and \texttt{kRegular\_archimedean\_poly\_growth}).
+\end{itemize}
+
+\noindent\textbf{Honest Verification Boundary.}
+In keeping with strict formal-verification transparency, the full analytic, Nullstellensatz, and $p$-adic Liouville assembly of Theorem~\ref{thm:lifting}---including its invocation of Nishioka's theorem on algebraic Mahler functions~\cite[Theorem~5.1.7]{Nis96} in Lemma~\ref{lem:disjoint}---and the analytic convergence bridge completing Theorem~\ref{thm:dual-place} are proved in full in Sections~\ref{sec:lifting}--\ref{sec:dual-place} of this manuscript rather than formalized end-to-end inside Lean. Because \texttt{DualPlaceMahler/Applications.lean} passes Theorem~\ref{thm:dual-place} as an explicit hypothesis rather than declaring a global axiom, the Lean kernel independently verifies every reduction from Theorem~\ref{thm:dual-place} to Theorems~\ref{thm:pq-affine} and~\ref{thm:collatz} and Corollaries~\ref{cor:rounding}--\ref{cor:floor} without introducing any unverified axioms.
+
+%======================================================================
+\section*{Acknowledgments}
+%======================================================================
+
+The mathematical proofs, numerical verification suite (\texttt{scripts/verify\_mahler\_rigidity.py}), Lean~4 formalization, and manuscript were predominantly developed by Gemini~4 Neon under human direction by \texttt{FWB1997}. The author also acknowledges the value of independent cold-start adversarial review in catching subtle edge cases in the singular-matrix iteration, parity assumptions, and $p$-adic exposition.
+
+\begin{thebibliography}{AFS08}
+
+\bibitem[AF17]{AF17}
+B.~Adamczewski and C.~Faverjon,
+\emph{M\'ethode de Mahler : relations lin\'eaires, transcendance et applications aux nombres automatiques},
+Proc.\ Lond.\ Math.\ Soc.\ (3) \textbf{115} (2017), no.~1, 55--90. (\texttt{arXiv:1508.07158})
+
+\bibitem[AF23]{AF23}
+B.~Adamczewski and C.~Faverjon,
+\emph{A new proof of Nishioka's theorem in Mahler's method},
+C.\ R.\ Math.\ Acad.\ Sci.\ Paris \textbf{361} (2023), 1011--1028. (\texttt{arXiv:2210.14528})
+
+\bibitem[AF26]{AF26}
+B.~Adamczewski and C.~Faverjon,
+\emph{Mahler's method in several variables and finite automata},
+Ann.\ of Math.\ (2) \textbf{204} (2026), no.~2, 455--533. (\texttt{arXiv:2012.08283})
+
+\bibitem[AFS08]{AFS08}
+S.~Akiyama, C.~Frougny, and J.~Sakarovitch,
+\emph{Powers of rationals modulo $1$ and rational base number systems},
+Israel J.\ Math.\ \textbf{168} (2008), 53--91.
+
+\bibitem[AS92]{AS92}
+J.-P.~Allouche and J.~Shallit,
+\emph{The ring of $k$-regular sequences},
+Theoret.\ Comput.\ Sci.\ \textbf{98} (1992), no.~2, 163--197.
+
+\bibitem[Bec94]{Bec94}
+P.-G.~Becker,
+\emph{$k$-regular power series and Mahler-type functional equations},
+J.\ Number Theory \textbf{49} (1994), no.~3, 269--286.
+
+\bibitem[Ber94]{Ber94}
+D.~J.~Bernstein,
+\emph{A non-iterative $2$-adic statement of the $3N+1$ conjecture},
+Proc.\ Amer.\ Math.\ Soc.\ \textbf{121} (1994), no.~2, 405--408.
+
+\bibitem[BL96]{BL96}
+D.~J.~Bernstein and J.~C.~Lagarias,
+\emph{The $3x+1$ conjugacy map},
+Canad.\ J.\ Math.\ \textbf{48} (1996), no.~6, 1154--1169.
+
+\bibitem[Lag85]{Lag85}
+J.~C.~Lagarias,
+\emph{The $3x+1$ problem and its generalizations},
+Amer.\ Math.\ Monthly \textbf{92} (1985), no.~1, 3--23.
+
+\bibitem[Mah68]{Mah68}
+K.~Mahler,
+\emph{An unsolved problem on the powers of $3/2$},
+J.\ Austral.\ Math.\ Soc.\ \textbf{8} (1968), no.~2, 313--321.
+
+\bibitem[Nis96]{Nis96}
+K.~Nishioka,
+\emph{Mahler Functions and Transcendence},
+Lecture Notes in Mathematics, vol.~1631, Springer-Verlag, Berlin, 1996.
+
+\bibitem[Phi15]{Phi15}
+P.~Philippon,
+\emph{Groupes de Galois et nombres automatiques},
+J.\ Lond.\ Math.\ Soc.\ (2) \textbf{92} (2015), no.~3, 596--614.
+
+\bibitem[Ste26a]{Ste26a}
+R.~Stephan,
+\emph{Superlinear complexity of the $(3/2)^n$ steering word},
+preprint, July 2026. (\texttt{arXiv:2607.11648})
+
+\bibitem[Ste26b]{Ste26b}
+R.~Stephan,
+\emph{Transcendence criteria for the minimal word of the rational base $3/2$},
+preprint, September 2026. (\texttt{arXiv:2609.19007})
+
+\end{thebibliography}
+
+\end{document}

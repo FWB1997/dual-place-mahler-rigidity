@@ -1,0 +1,15 @@
+name = "dual_place_mahler_rigidity"
+defaultTargets = ["DualPlaceMahler"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "DualPlaceMahler"
+
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxHeartbeats = 800000

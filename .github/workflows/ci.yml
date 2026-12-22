@@ -1,0 +1,53 @@
+name: Verification CI (Python + Lean 4.36.0)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  python-and-docs:
+    name: Numerical Litmus Controls & Document Audit
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run static Lean, LaTeX, Markdown, and privacy audits
+        run: python scripts/verify_lean_audit.py --static-only
+
+      - name: Run 5 non-tautological numerical litmus controls
+        run: python scripts/verify_mahler_rigidity.py
+
+  lean4-formal-verification:
+    name: Lean 4.36.0 + Mathlib Verification
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install elan and pinned Lean 4.36.0 toolchain
+        shell: bash
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Fetch prebuilt Mathlib olean cache
+        working-directory: lean
+        shell: bash
+        run: lake exe cache get
+
+      - name: Build all Lean 4 libraries and verify axioms
+        shell: bash
+        run: |
+          cd lean
+          lean --version
+          lake build
+          cd ..
+          python3 scripts/verify_lean_audit.py
