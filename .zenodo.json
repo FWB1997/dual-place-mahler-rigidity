@@ -1,0 +1,22 @@
+{
+  "title": "Dual-Place Mahler-Bernstein Value-Rigidity: p-Adic Lifting, Singular Points, and Applications to (p,q)-Affine and Generalized Collatz Dynamics",
+  "description": "AMS-art manuscript, five non-tautological numerical litmus controls, and end-to-end Lean 4.36.0 formalization (18,408 lines, 98 audited theorems conditional solely on Nishioka's theorem on algebraic Mahler series passed as an explicit Prop hypothesis, zero sorry, standard axioms only) proving p-adic univariate linear Mahler lifting, singular-point dual-place specialization consistency between Q_p and R, supercritical (p,q)-affine rigidity (resolving non-k-regularity of the base-3/2 minimal word g_{3/2}), and generalized Collatz rigidity. Companion repository: https://github.com/FWB1997/dual-place-mahler-rigidity",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "FWB1997",
+      "orcid": "0009-0007-9713-4257"
+    }
+  ],
+  "keywords": [
+    "Mahler method",
+    "p-adic lifting",
+    "k-regular sequences",
+    "k-automatic sequences",
+    "Mahler 3/2 problem",
+    "generalized Collatz maps",
+    "Lean 4"
+  ],
+  "notes": "Authorship & AI Transparency Notice: Substantial mathematical conceptualization, proof construction, manuscript drafting, deterministic numerical verification, and Lean 4.36.0 formalization were carried out by Gemini 4 Neon under human research direction, audit protocol enforcement, and release stewardship. Independent machine verification is provided by the Lean 4.36.0 kernel (zero sorry, zero custom axioms, standard foundational axioms only) and automated GitHub Actions CI."
+}
