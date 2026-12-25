@@ -1,6 +1,7 @@
 {
   "title": "Dual-Place Mahler-Bernstein Value-Rigidity: p-Adic Lifting, Singular Points, and Applications to (p,q)-Affine and Generalized Collatz Dynamics",
-  "description": "AMS-art manuscript, five non-tautological numerical litmus controls, and end-to-end Lean 4.36.0 formalization (18,408 lines, 98 audited theorems conditional solely on Nishioka's theorem on algebraic Mahler series passed as an explicit Prop hypothesis, zero sorry, standard axioms only) proving p-adic univariate linear Mahler lifting, singular-point dual-place specialization consistency between Q_p and R, supercritical (p,q)-affine rigidity (resolving non-k-regularity of the base-3/2 minimal word g_{3/2}), and generalized Collatz rigidity. Companion repository: https://github.com/FWB1997/dual-place-mahler-rigidity",
+  "version": "1.1.0",
+  "description": "AMS-art manuscript (v1.1.0), five non-tautological numerical litmus controls, and end-to-end Lean 4.36.0 formalization (18,354 lines across 13 files, 98 audited theorems conditional solely on Nishioka's theorem on algebraic Mahler series passed as an explicit Prop hypothesis, zero sorry, standard axioms only) proving p-adic univariate linear Mahler lifting, singular-point dual-place specialization consistency between Q_p and R, supercritical (p,q)-affine rigidity (resolving non-k-regularity of the base-3/2 minimal word g_{3/2}), and generalized Collatz rigidity. Companion repository: https://github.com/FWB1997/dual-place-mahler-rigidity",
   "upload_type": "software",
   "license": "MIT",
   "creators": [

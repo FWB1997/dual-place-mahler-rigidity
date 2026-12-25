@@ -181,7 +181,7 @@ Let $p, q \in \ZZ_{>0}$ satisfy $p < q$ and $p \nmid q$, let $x \in \RR \setminu
 \end{enumerate}
 \end{corollary}
 
-In Corollary~\ref{cor:rounding}(ii), non-$k$-regularity for all $k \ge 2$ is \emph{orthogonal} to (rather than strictly stronger than) R.~Stephan's superlinear subword complexity bound $p_T(n)/n \to \infty$ in~\cite{Ste26a}: a word can have linear complexity without being $k$-automatic (e.g., Sturmian words) and conversely our result gives a Subspace-Theorem-free proof of non-$k$-regularity across all $k \ge 2$ that simultaneously covers every Mahler $Z_{q/p}$-number.
+Because every $k$-automatic sequence has linear subword complexity $p(n) = O(n)$ and finite-valued $k$-regularity reduces to $k$-automaticity by Allouche--Shallit~\cite[Theorem~2.3]{AS92}, non-$k$-automaticity (and hence non-$k$-regularity) of the $(3/2)^n$ nearest-integer steering word in Corollary~\ref{cor:rounding}(ii) is already implied by R.~Stephan's superlinear subword-complexity bound $p_T(n)/n \to \infty$ in~\cite{Ste26a}. Thus Corollary~\ref{cor:rounding}(ii) provides a shorter, Subspace-Theorem-free independent proof via Mahler's method---simultaneously covering every Mahler $Z_{q/p}$-number and unbounded $o((q/p)^n)$ rounding errors---rather than a strictly stronger statement than~\cite{Ste26a}.
 
 \begin{corollary}[Sharp Dichotomy for the Ceiling Map $m_{n+1} = \ceil{q m_n / p}$]\label{cor:ceiling}
 Let $2 \le p < q$ be integers with $p \nmid q$ (equivalently, $p, q \in \ZZ_{>0}$ with $p < q$ and $p \nmid q$). For $m_0 \in \ZZ$, define $m_{n+1} := \ceil{q m_n / p}$ and $d_n := p m_{n+1} - q m_n \in \{0, \dots, p-1\}$.
@@ -191,7 +191,7 @@ Let $2 \le p < q$ be integers with $p \nmid q$ (equivalently, $p, q \in \ZZ_{>0}
 \end{enumerate}
 \end{corollary}
 
-Taking $(p, q) = (2, 3)$ and $m_0 = 1$ in Corollary~\ref{cor:ceiling} yields the minimal word $g_{3/2} = (d_n)_{n \ge 0} \in \{0, 1\}^\NN$ of the rational base-$3/2$ numeration system~\cite{AFS08}. Corollary~\ref{cor:ceiling} unconditionally resolves the open automaticity question left untouched by R.~Stephan's conditional transcendence criterion~\cite[Theorem~B and Remark~1.7]{Ste26b} without assuming anything about the algebraicity or transcendence of the associated constant $\omega_{3/2} = \lim_{n \to \infty} m_n (2/3)^n \approx 1.6222705$, and upgrades non-automaticity to non-$k$-regularity for every $k \ge 2$.
+Taking $(p, q) = (2, 3)$ and $m_0 = 1$ in Corollary~\ref{cor:ceiling} yields the minimal word $g_{3/2} = (d_n)_{n \ge 0} \in \{0, 1\}^\NN$ of the rational base-$3/2$ numeration system~\cite{AFS08}. By contrast with Corollary~\ref{cor:rounding}(ii), Corollary~\ref{cor:ceiling} strictly improves~\cite[Theorem~B and Remark~1.7]{Ste26b}: it unconditionally resolves the open automaticity question for $g_{3/2}$ without assuming anything about the algebraicity or transcendence of the associated constant $\omega_{3/2} = \lim_{n \to \infty} m_n (2/3)^n \approx 1.6222705$.
 
 \begin{corollary}[Sharp Dichotomy for the Floor Map $m_{n+1} = \floor{q m_n / p}$]\label{cor:floor}
 Let $2 \le p < q$ be integers with $p \nmid q$ (equivalently, $p, q \in \ZZ_{>0}$ with $p < q$ and $p \nmid q$). For $m_0 \in \ZZ$, define $m_{n+1} := \floor{q m_n / p}$ and $d_n := p m_{n+1} - q m_n \in \{-(p-1), \dots, 0\}$.
@@ -203,6 +203,10 @@ Let $2 \le p < q$ be integers with $p \nmid q$ (equivalently, $p, q \in \ZZ_{>0}
 
 Note that in Corollary~\ref{cor:floor}(ii) when $m_0 > \frac{p-1}{q-p}$, both $G_\ell(p/q) = -q m_0 < 0$ and $G_\infty(p/q) = q(K - m_0) < 0$ share the same sign, yet remain strictly distinct ($K > 0$), illustrating that Theorem~\ref{thm:pq-affine} operates strictly beyond sign-comparison arguments.
 
+\begin{remark}[Finite-Alphabet Equivalence and Scope of $k$-Regularity]\label{rem:as92-scope}
+By Allouche--Shallit~\cite[Theorem~2.3]{AS92}, a $k$-regular sequence taking only finitely many values (in particular, any bounded integer-valued sequence) is automatically $k$-automatic. Consequently, for bounded integer-valued discrepancy or digit words such as those in Corollaries~\ref{cor:rounding}(i)--(ii), \ref{cor:ceiling}, and~\ref{cor:floor}, non-$k$-regularity is equivalent to non-$k$-automaticity. The genuine extra generality of Theorem~\ref{thm:pq-affine} (and the general $o((q/p)^n)$ form of Corollary~\ref{cor:rounding}) beyond $k$-automaticity applies to \emph{unbounded} rational or integer discrepancy sequences $(d_n)_{n \ge 0}$, where $k$-regularity is strictly more general than $k$-automaticity and Lemma~\ref{lem:B}(ii) still guarantees universal $\ell$-adic and archimedean unit-disk convergence.
+\end{remark}
+
 Finally, we apply dual-place value-rigidity and our $k$-kernel partial-sum lemma (Lemma~\ref{lem:A}) to generalized compressed Collatz maps. Let $q \ge 3$ and $b \in \ZZ$ be \emph{odd} integers (in particular, $b \neq 0$), and define $T_{q,b} : \ZZ \to \ZZ$ by
 \begin{equation}\label{eq:Tqb}
 T_{q,b}(m) := \begin{cases}
@@ -213,7 +217,7 @@ m/2 & \text{if } m \equiv 0 \pmod{2}, \\
 For $m_0 \in \ZZ$, let $m_{n+1} := T_{q,b}(m_n)$, let $\omega_n := m_n \bmod 2 \in \{0, 1\}$ be the parity word, and let $S(n) := \sum_{j=0}^{n-1} \omega_j$ be the odd-step count.
 
 \begin{theorem}[Supercritical Bounded-Discrepancy Rigidity for Generalized Collatz Maps]\label{thm:collatz}
-Let $q \ge 3$ and $b \in \ZZ$ be odd integers, and let $(m_n)_{n \ge 0}$ be an orbit of $T_{q,b}$ with parity word $(\omega_n)_{n \ge 0}$ and odd-step count $S(n) = \sum_{j=0}^{n-1} \omega_j$. Suppose there exist integers $1 \le a \le L$ and $E \in \NN$ such that:
+Let $q \ge 3$ and $b \in \ZZ$ be odd integers, and let $(m_n)_{n \ge 0}$ be an orbit of the compressed generalized Collatz map $T_{q,b}(m) = m/2$ ($m$ even), $(qm+b)/2$ ($m$ odd) in~\eqref{eq:Tqb}, with parity word $(\omega_n)_{n \ge 0}$ and odd-step count $S(n) = \sum_{j=0}^{n-1} \omega_j$. Suppose there exist integers $1 \le a \le L$ and $E \in \NN$ such that:
 \begin{enumerate}[label=\textup{(\arabic*)}]
 \item \emph{Supercriticality:} $2^L < q^a$ (equivalently, $\alpha := 2^L / q^a \in (0, 1)$, i.e., rational odd-step density $a/L > \log 2 / \log q$);
 \item \emph{Bounded discrepancy:} $|S(Ln) - a n| \le E$ for all $n \ge 0$ (equivalently, $|S(N) - \frac{a}{L} N| = O(1)$);
@@ -225,6 +229,8 @@ Then:
 \item If $m_0 b > 0$ (including $3n+1$ and $5n+1$ on $\ZZ_{>0}$), no orbit satisfies \textup{(1)}--\textup{(3)} at all (neither divergent nor periodic).
 \end{enumerate}
 \end{theorem}
+
+Note that part~\textup{(b)} also follows immediately from part~\textup{(a)}'s uniform boundedness by elementary exponential growth along supercritical blocks (see Step~3 of the proof).
 
 \begin{remark}[Scope of Theorem~\ref{thm:collatz}]\label{rem:collatz-scope}
 Theorem~\ref{thm:collatz} should be read soberly as a sharp rigidity theorem for \emph{bounded-discrepancy $k$-automatic} supercritical orbits. For $T_{5,1}$ ($5n+1$), the critical density $\log 2 / \log 5 \approx 0.43068 < 1/2$ makes generic orbits supercritical, yet generic divergent orbits of $5n+1$---as well as any hypothetical divergent orbit of $3n+1$---are heuristically expected to exhibit diffusive $\Omega(\sqrt{n})$ odd-step discrepancy rather than $O(1)$ discrepancy. By shift invariance of $k$-automaticity, Theorem~\ref{thm:collatz} applies identically to any orbit whose tail eventually satisfies (1)--(3), and the same proof extends verbatim to any divisor $p \ge 2$ coprime to $q$ via any prime $\ell \mid p$.
@@ -360,7 +366,7 @@ P\bigl(\bfphi A_j(z), z^{k^j}\bigr) = 0 \qquad \forall P \in \calI,\; \forall j 
 \end{lemma}
 
 \begin{proof}
-By Lemma~\ref{lem:ideal} and Hilbert's Nullstellensatz over the algebraically closed field $\Omega$, the zero locus $\calV(\calI) \subset M_m(\Omega)$ is nonempty; if $\det \bfphi = 0$ for all $\bfphi \in \calV(\calI)$, then $\det \bfY \in \sqrt{\calI} = \calI$, contradicting Lemma~\ref{lem:ideal}(ii). Hence there exists $\bfphi \in \GL_m(\Omega) \cap \calV(\calI)$. For any $P \in \calI$ and $j \ge 0$, set $Q(\bfY, z) := P(\bfY A_j(z), z^{k^j}) \in \Qbar(z)[\bfY]$. For all $\ell \gg 1$,
+Let $\calI_\Omega := \calI \cdot \Omega[\bfY]$ be the extended ideal in $\Omega[\bfY]$. Since the base change $\Qbar(z)[\bfY] \hookrightarrow \Omega[\bfY]$ is faithfully flat, contraction satisfies $\calI_\Omega \cap \Qbar(z)[\bfY] = \calI$, so $\calI_\Omega$ is a proper ideal of $\Omega[\bfY]$ by Lemma~\ref{lem:ideal}(ii). By Hilbert's Nullstellensatz over the algebraically closed field $\Omega$, the zero locus $\calV(\calI) = \calV(\calI_\Omega) \subset M_m(\Omega)$ is nonempty; if $\det \bfphi = 0$ for all $\bfphi \in \calV(\calI_\Omega)$, then $\det \bfY \in \sqrt{\calI_\Omega}$, so $(\det \bfY)^r \in \calI_\Omega \cap \Qbar(z)[\bfY] = \calI$ for some $r \ge 1$, whence $\det \bfY \in \sqrt{\calI} = \calI$ by Lemma~\ref{lem:ideal}(i), contradicting Lemma~\ref{lem:ideal}(ii). Hence there exists $\bfphi \in \GL_m(\Omega) \cap \calV(\calI)$. For any $P \in \calI$ and $j \ge 0$, set $Q(\bfY, z) := P(\bfY A_j(z), z^{k^j}) \in \Qbar(z)[\bfY]$. For all $\ell \gg 1$,
 \[
 Q(A_\ell(\alpha), \alpha^{k^\ell}) = P\bigl(A_\ell(\alpha) A_j(\alpha^{k^\ell}), \alpha^{k^{\ell+j}}\bigr) = P(A_{\ell+j}(\alpha), \alpha^{k^{\ell+j}}) = 0,
 \]
@@ -837,7 +843,7 @@ Comparing with the second identity in~\eqref{eq:dual-eval} gives $\nu! \widetild
 \end{proof}
 
 \begin{proof}[Proof of Corollary~\ref{cor:multi}]
-Discard any $f_t \equiv 0$. For each remaining $f_t$, construct its minimal companion matrix $A^{[t]}(z) \in \GL_{m_t}(\QQ(z))$ via Steps~A--B of Theorem~\ref{thm:dual-place}. Choose a single integer $M \ge 0$ large enough that $\beta := \alpha^{k^M}$ is simultaneously regular for every $A^{[t]}(z)$. For each $t$, obtain $\nu_t \ge 0$, $\widetilde{D}_t(\alpha) \in \QQ^\times$, rational coefficients $c_{t, s, j} \in \QQ$, and the derivative system $\bfG^{[t]}(z) = \widetilde{A}^{[t]}(z) \bfG^{[t]}(z^k)$ as in Steps~C--D. Form the block-diagonal $k$-Mahler system
+Discard any $f_t \equiv 0$ (if all $f_t \equiv 0$, then $\gamma_0 = 0$ immediately). For each remaining $f_t$, construct its minimal companion matrix $A^{[t]}(z) \in \GL_{m_t}(\QQ(z))$ via Steps~A--B of Theorem~\ref{thm:dual-place}. Choose a single integer $M \ge 0$ large enough that $\beta := \alpha^{k^M}$ is simultaneously regular for every $A^{[t]}(z)$. For each $t$, obtain $\nu_t \ge 0$, $\widetilde{D}_t(\alpha) \in \QQ^\times$, rational coefficients $c_{t, s, j} \in \QQ$, and the derivative system $\bfG^{[t]}(z) = \widetilde{A}^{[t]}(z) \bfG^{[t]}(z^k)$ as in Steps~C--D. Form the block-diagonal $k$-Mahler system
 \[
 \widehat{\bfG}(z) := \bigl(1, \bfG^{[1]}(z)^\top, \dots, \bfG^{[r]}(z)^\top\bigr)^\top = \diag\bigl(1, \widetilde{A}^{[1]}(z), \dots, \widetilde{A}^{[r]}(z)\bigr) \widehat{\bfG}(z^k),
 \]
@@ -1071,7 +1077,7 @@ For part~\textup{(a)}, combining~\eqref{eq:collatz-tel} and~\eqref{eq:K-zero} gi
 \]
 Thus $(m_{LM})_{M \ge 0}$ takes only finitely many integer values; by the pigeonhole principle $m_{LM_1} = m_{LM_2}$ for some $0 \le M_1 < M_2$. Determinism of $T_{q,b}$ forces the full orbit $(m_n)_{n \ge 0}$ to be eventually periodic and uniformly bounded.
 
-For part~\textup{(b)}, suppose $m_0 b > 0$. If $m_0 > 0$ and $b > 0$, then $c_n \ge 0$ for all $n \ge 0$, so $G_\infty(\alpha) \ge 0$ and $K_\omega = m_0 + G_\infty(\alpha) \ge m_0 \ge 1 > 0$, contradicting~\eqref{eq:K-zero}. Symmetrically, if $m_0 < 0$ and $b < 0$, then $c_n \le 0$ for all $n \ge 0$, so $K_\omega = m_0 + G_\infty(\alpha) \le m_0 \le -1 < 0$ (equivalently, applying the symmetry $(m_n, b) \mapsto (-m_n, -b)$ reduces to the positive case), again contradicting~\eqref{eq:K-zero}. Hence no such orbit exists.
+For part~\textup{(b)}, suppose $m_0 b > 0$. If $m_0 > 0$ and $b > 0$, then $c_n \ge 0$ for all $n \ge 0$, so $G_\infty(\alpha) \ge 0$ and $K_\omega = m_0 + G_\infty(\alpha) \ge m_0 \ge 1 > 0$, contradicting~\eqref{eq:K-zero}. Symmetrically, if $m_0 < 0$ and $b < 0$, then $c_n \le 0$ for all $n \ge 0$, so $K_\omega = m_0 + G_\infty(\alpha) \le m_0 \le -1 < 0$ (equivalently, applying the symmetry $(m_n, b) \mapsto (-m_n, -b)$ reduces to the positive case), again contradicting~\eqref{eq:K-zero}. Hence no such orbit exists. (Equivalently, part~\textup{(b)} follows directly from part~\textup{(a)}'s uniform boundedness, since $m_0 b > 0$ preserves sign and~\eqref{eq:collatz-tel} yields $|m_{LM}| \ge |m_0| q^{-E} (q^a / 2^L)^M \to \infty$ by elementary exponential growth along supercritical blocks.)
 \end{proof}
 
 %======================================================================
@@ -1094,7 +1100,7 @@ Control & $\alpha$ & $G_2(\alpha) \bmod 2^{100}$ & Real sum $G_\infty(\alpha)$ &
 2a.\ Floor $(2,3)$, $m_0=5$ & $2/3$ & $-15$ & $-2.322245986877725$ & $12.677754013122275$ ($K > 0$) \\
 2b.\ Steering $(3/2)^n$, $m_0=1$ & $2/3$ & $-3$ & $-3.402\times 10^{-36}$ & $3.000000000000000$ ($G_\infty = 0$) \\
 2c.\ Ceiling $(4,6)$, $m_0=1$ & $2/3$ & $-6$ & $3.733623017308604$ & $9.733623017308604$ ($K = \omega_{3/2}$) \\
-3.\ $3n-1$ cycle $5\to 7\to 10\to 5$ ($c_n$, Eq.~\eqref{eq:collatz-tel}) & $8/9$ & $-5$ & $-5.000000000000000000$ & $1.017\times 10^{-30}$ ($K_\omega = 0$) \\
+3.\ $3n-1$ cycle $5\to 7\to 10\to 5$ ($c_n$, \eqref{eq:collatz-tel}) & $8/9$ & $-5$ & $-5.000000000000000000$ & $1.017\times 10^{-30}$ ($K_\omega = 0$) \\
 4.\ Thue--Morse $m_n = 3+t_n$ & $2/3$ & $-9$ & $-9.000000000000000000$ & $7.260\times 10^{-35}$ ($K = 0$) \\
 5a.\ Subcritical $1\to 2\to 1$ & $4/3$ & $-1$ & $S_{60} = 3.1356\times 10^{7}$ & Real diverges as $(4/3)^M$ \\
 5b.\ $p\mid q=(2,4)$, $d_n=2t_n$ & $1/2$ & diverges & $1.649816134560430$ & $K = 1.412454033640108$, finite div. \\
@@ -1150,7 +1156,14 @@ Alongside this manuscript, we formalized the entire proof chain end-to-end in Le
 \end{itemize}
 
 \noindent\textbf{Honest Verification Boundary.}
-In keeping with strict formal-verification transparency, the \emph{sole} unformalized classical theorem in the entire repository is Nishioka's theorem on algebraic $k$-Mahler formal power series~\cite[Theorem~5.1.7]{Nis96}: every algebraic formal power series $g \in \Qbar[[z]]$ satisfying a nontrivial linear $k$-Mahler equation over $\Qbar[z]$ ($k \ge 2$) belongs to $\Qbar(z)$. This single classical input is encoded cleanly as the plain \texttt{Prop} hypothesis \texttt{NishiokaAlgebraicMahler} in \texttt{RelationMatrixAndDisjointness.lean} (never declared as a global \texttt{axiom}), and every end-to-end theorem in \texttt{Theorem1Lifting.lean} takes \texttt{hNishioka : NishiokaAlgebraicMahler} explicitly. In addition, the multi-function generalization Corollary~\ref{cor:multi} is proved in Section~\ref{sec:dual-place} of the manuscript rather than separately exported in Lean. Every other step of Theorems~\ref{thm:lifting}, \ref{thm:dual-place}, \ref{thm:pq-affine}, and~\ref{thm:collatz} and Corollaries~\ref{cor:descent} and~\ref{cor:rounding}--\ref{cor:floor}---including the $p$-adic analytic branch (Lemma~\ref{lem:branch}), Hilbert's Nullstellensatz relation matrix (Lemma~\ref{lem:rel-matrix}), Steps~(AF), (UB), (NV), and~(LB) of Key Lemma~\ref{lem:key}, the $p$-adic Identity Theorem (Lemma~\ref{lem:identity}), and singular-point derivative augmentation (Theorem~\ref{thm:dual-place})---is verified end-to-end by the Lean~4.36.0 kernel with zero \texttt{sorry} and zero custom axioms.
+In keeping with strict formal-verification transparency, we record the exact scope of the Lean~4.36.0 formalization:
+\begin{itemize}
+\item \emph{Sole unformalized classical input:} The \emph{only} unformalized classical theorem in the repository is Nishioka's theorem on algebraic $k$-Mahler formal power series~\cite[Theorem~5.1.7]{Nis96}: every algebraic formal power series $g \in \Qbar[[z]]$ satisfying a nontrivial linear $k$-Mahler equation over $\Qbar[z]$ ($k \ge 2$) belongs to $\Qbar(z)$. This single classical input is encoded cleanly as the plain \texttt{Prop} hypothesis \texttt{NishiokaAlgebraicMahler} in \texttt{RelationMatrixAndDisjointness.lean} (never declared as a global \texttt{axiom}), and every end-to-end theorem in \texttt{Theorem1Lifting.lean} takes \texttt{hNishioka : NishiokaAlgebraicMahler} explicitly.
+\item \emph{Faithful ambient fields for Theorem~\ref{thm:lifting}:} The theorem \texttt{theorem1\_padic\_mahler\_lifting} is formalized faithfully over Mathlib's full algebraic closure $\Qbar$ (\texttt{AlgebraicClosure} of $\QQ$) and $\Cp$ (not over a restricted subfield), modulo the explicit \texttt{Prop} hypothesis \texttt{NishiokaAlgebraicMahler}.
+\item \emph{Ceiling and floor dichotomies (Corollaries~\ref{cor:ceiling} and~\ref{cor:floor}):} In \texttt{Applications.lean} and \texttt{Theorem1Lifting.lean}, \texttt{ceilingOrbit\_fixed\_iff} and \texttt{floorOrbit\_fixed\_iff} formalize the exact fixed-point characterizations of part~\textup{(i)}, while \texttt{ceiling\_map\_not\_kRegular} and \texttt{floor\_map\_not\_kRegular} (and their end-to-end wrappers) formalize the non-$k$-regularity conclusion of part~\textup{(ii)} (proving $K \neq 0$ internally inside the same proof rather than exporting it as a separate lemma).
+\item \emph{Tier~2 (paper-only) result:} The multi-function linear-relations generalization Corollary~\ref{cor:multi} is classified as Tier~2 (paper-only, proved in Section~\ref{sec:dual-place} by direct block-diagonal multi-series assembly from Theorem~\ref{thm:dual-place}) and is not separately exported in Lean.
+\end{itemize}
+Every other step of Theorems~\ref{thm:lifting}, \ref{thm:dual-place}, \ref{thm:pq-affine}, and~\ref{thm:collatz} and Corollaries~\ref{cor:descent} and~\ref{cor:rounding}--\ref{cor:floor}---including the $p$-adic analytic branch (Lemma~\ref{lem:branch}), Hilbert's Nullstellensatz relation matrix (Lemma~\ref{lem:rel-matrix}), Steps~(AF), (UB), (NV), and~(LB) of Key Lemma~\ref{lem:key}, the $p$-adic Identity Theorem (Lemma~\ref{lem:identity}), and singular-point derivative augmentation (Theorem~\ref{thm:dual-place})---is verified end-to-end by the Lean~4.36.0 kernel with zero \texttt{sorry} and zero custom axioms.
 
 %======================================================================
 \section*{Acknowledgments}
@@ -1158,7 +1171,7 @@ In keeping with strict formal-verification transparency, the \emph{sole} unforma
 
 The mathematical proofs, numerical verification suite (\texttt{scripts/verify\_mahler\_rigidity.py}), Lean~4 formalization, and manuscript were predominantly developed by Gemini~4 Neon under human direction by \texttt{FWB1997}. The author also acknowledges the value of independent cold-start adversarial review in catching subtle edge cases in the singular-matrix iteration, parity assumptions, and $p$-adic exposition.
 
-\begin{thebibliography}{AFS08}
+\begin{thebibliography}{Ste26a}
 
 \bibitem[AF17]{AF17}
 B.~Adamczewski and C.~Faverjon,
